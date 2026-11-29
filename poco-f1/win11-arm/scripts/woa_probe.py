@@ -6,13 +6,17 @@
 默认参数取自 2026-11-29 病历；只读，不修改目标系统。
 依赖：pip install pywinrm
 """
+import os
 import re
 import sys
 import winrm
 
 HOST = sys.argv[1] if len(sys.argv) > 1 else "172.16.12.21"
 USER = sys.argv[2] if len(sys.argv) > 2 else "woa"
-PASS = sys.argv[3] if len(sys.argv) > 3 else "PocoF1win2026"
+PASS = sys.argv[3] if len(sys.argv) > 3 else os.environ.get("WINRM_PASSWORD")
+
+if not PASS:
+    sys.exit("缺少密码：请设 WINRM_PASSWORD 环境变量，或作为第 3 个参数传入")
 
 
 def strip_clixml(text: str) -> str:

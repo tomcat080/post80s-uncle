@@ -6,7 +6,7 @@
 
 - 地址 `http://172.16.12.21:5985/wsman`（IP 是 DHCP 拿的，重启可能变）
 - hostname `WIN11ONPOCOF1`，用户域 `win11onpocof1`
-- 账号 `woa` / 密码 `PocoF1win2026`，transport=`basic`
+- 账号 `woa` / 密码 `<WINRM_PASSWORD>`（不要写进仓库，运行时设环境变量），transport=`basic`
 - 前提：服务端已开 `auth Basic=true`（`winrm set winrm/config/service/auth '@{Basic="true"}'`）
 - 本地客户端：`pywinrm 0.5.0`（`pyspnego`/`requests_ntlm` 也在，ntlm 未必需要）
 

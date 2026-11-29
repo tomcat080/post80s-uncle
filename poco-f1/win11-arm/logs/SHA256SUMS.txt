@@ -1,0 +1,16 @@
+# POCO F1 Win11 ARM 镜像校验清单（2026-11-29）
+# 与 docs/05-镜像清单与出处.md 一致；在镜像目录执行 shasum -a 256 -c SHA256SUMS.txt
+# 前 6 个 = Release 发布资产；后 6 个 = 大镜像出处留档（不上传，仅校验本地副本）
+
+ccf4f27e6e55abcf8873364f5e8de1c3a198ef05d90569d35c0a71113ecb90d6  firstboot-tianma-nvt.img
+7f4fed910ad8fa5ac4044694067605d38ad8b27ecd0e93c5a48bb9649bc32343  New-boot-tianma-nvt.img
+b843655201870e4d2b7d4a8143cba389def594f9e2887ea62c6a20ed6ceb23a3  Modded-Ofox-R12.0_kernel_419.img
+7601715da00e016566661b24a653c358fa60afdba1ec305673a7d5fb4e49f442  Modded-Ofox-Ext.img
+20925603ebb83dbb8cf3c6c5539a7c81d4f782f0f8ff90f0bedd5d4a74c4146a  Modded-Ofox-Dynamic.img
+83d0668abd0e94c75087fcf4fac31bd4d92573a83f9f060b44ada6862456d9bf  Modded-twrp-A9.img
+9aada9e5fc7bf8a55e3a88fbae2f77df29a96832b0fa1414fdd7cf12c3728bc4  PocoF1_WinInstaller_070226.zip
+a68c8eabb9746dfbb10d60dbba389469c84877ec4b305ed0c979e4e8ed362692  Beryllium-Driver.zip
+26f8f4753760ae9c55374e52fcf18153145916e9316a050e6f254e52e2a7b77b  QCOM_Drivers.zip
+0176fa1b3ccea0171dce9af1dbfdaeaeb55e6484fa3b751de5dec1b6d809bbda  usb_driver.zip
+59bed60378289eb546796b299c2e6ae371bd41d0a61b16fb60a96dbea9d976b2  ARM_USB_DRIVER.zip
+7dc333e80ad05e81004204996c66c9d98ab3fc3b49ec0cf38444c532af1e07f1  DisplayLink_Driver.zip
