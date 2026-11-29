@@ -31,7 +31,7 @@ poco-f1/win11-arm/
 镜像（boot/UEFI/驱动/installer）一律走 Release，不进仓库：
 [`poco-f1-win11arm-images-v1`](https://github.com/tomcat080/post80s-uncle/releases/tag/poco-f1-win11arm-images-v1)
 
-展示线（Cloud 生成的只读记录页）：[zhengba-lab.pages.dev/#p/poco-f1](https://zhengba-lab.pages.dev/#p/poco-f1)
+展示线教程：[zhengba-lab.pages.dev/#p/poco-f1-win11](https://zhengba-lab.pages.dev/#p/poco-f1-win11)
 
 ## 状态
 
