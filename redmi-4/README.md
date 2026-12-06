@@ -166,7 +166,16 @@ pmos_boot_uuid=e3823ce3-f0bf-4b31-b14d-69d791950655 pmos_root_uuid=9de50237-4618
 | 模块 | 766 个 `.ko.zst`，`modules.dep` 766 行 |
 | 面板模块 | sha256 `f190376c17e31cc96271c0f2fc3dce0d6a143d4644c55612a126e3bdfc39c2a3` |
 
-### 5.3 刷写
+### 5.3 下载（GitHub Release）
+
+| 文件 | 大小 | 链接 |
+|---|---|---|
+| `pmos-debugH.sparse.img` | 2,038,222,432 B | [redmi4-pmos-v1](https://github.com/tomcat080/post80s-uncle/releases/tag/redmi4-pmos-v1) |
+| `SHA256SUMS.txt` | 89 B | 同一个 Release |
+
+> 单文件 1.9GiB，贴着 GitHub 2GiB 的单文件上限，所以单独发一个 Release；仓库历史里不放镜像。
+
+### 5.4 刷写
 
 ```bash
 fastboot flash boot lk2nd-msm8952.img
@@ -174,7 +183,7 @@ fastboot erase system
 fastboot flash userdata pmos-debugH.sparse.img     # 约 2.0GB，sparse，分 4 段
 ```
 
-### 5.4 校验与重建
+### 5.5 校验与重建
 
 ```bash
 shasum -a 256 pmos-debugH.sparse.img
