@@ -100,7 +100,7 @@
 
 | 类别 | 文件 | 备份位置 |
 |---|---|---|
-| ES 设置 | `es_settings.cfg`（grid / Kiosk / 网格尺寸 / UI 模式改动） | `~/.emulationstation/es_settings.cfg.bak-grid`、`.bak-grid2`、`.bak-mode`、`.bak3`、`.bak-uimode`、`.bak-parse` |
+| ES 设置 | `es_settings.cfg`（grid / Kiosk / 网格尺寸 / UI 模式改动） | `~/.emulationstation/es_settings.cfg.bak-grid`、`.bak-grid2`、`.bak-mode`、`.bak3`、`.bak-uimode`、`.bak-parse`、`.bak-theme` |
 | RetroArch 主 cfg | `retroarch.cfg`、音频相关 | `~/.config/retroarch/retroarch.cfg.bak`、`.bak2`、`.bak-audio` |
 | RetroArch32 cfg | 32 位备选 | `~/.config/retroarch32/retroarch.cfg.bak`、`.bak-audio` |
 | 核心选项 | `retroarch-core-options.cfg`（含 Palm 专项） | `.bak`、`.bak-palm`（两套目录各一） |
