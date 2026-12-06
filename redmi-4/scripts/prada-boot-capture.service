@@ -1,0 +1,11 @@
+[Unit]
+Description=prada cold-boot evidence capture (background)
+After=tinydm.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'nohup /usr/local/bin/prada-boot-capture-wrapper.sh >/dev/null 2>&1 &'
+
+[Install]
+WantedBy=graphical.target
