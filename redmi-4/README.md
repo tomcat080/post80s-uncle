@@ -194,7 +194,44 @@ shasum -a 256 pmos-debugH.sparse.img
 
 ---
 
-## 六、踩坑速查表（都是实测否定过的路，别再走）
+## 六、无线 SSH（拔掉数据线也能进）
+
+设备自己连 WiFi，不依赖 USB 网卡。现状：
+
+| 项 | 值 |
+|---|---|
+| SSID | `K2P`（NetworkManager 连接名同为 `K2P`） |
+| 地址 | `172.16.11.7/21`，网关 `172.16.10.1`，DNS `172.16.10.1, 223.5.5.5` |
+| 网卡 / 驱动 | `wlan0` / `wcn36xx`（1×1 802.11n） |
+| 登录 | `ssh root@172.16.11.7` |
+
+两条改动，都是为了让「拔线之后还能顺利用」：
+
+**① 关无线省电。** `wcn36xx` 默认省电，空闲时进入打盹，发包前要等它醒来。关之前 30 次 ping 平均 145.7 ms（max 575 ms，stddev 158），关之后平均 5.1 ms（min 2.2 / max 37.2，0 丢包）。
+
+```bash
+nmcli con modify K2P 802-11-wireless.powersave 2 && nmcli con up K2P
+```
+
+**② 地址改静态。** 原来是 DHCP，重启后可能换 IP；`avahi-daemon` 又是 inactive，`midori.local` 解析不了，换了地址就只能去路由器翻租约。
+
+```bash
+nmcli con modify K2P ipv4.method manual ipv4.addresses 172.16.11.7/21 \
+    ipv4.gateway 172.16.10.1 ipv4.dns "172.16.10.1,223.5.5.5"
+```
+
+配置落在 `/etc/NetworkManager/system-connections/K2P.nmconnection`（`powersave=2`、`address1=172.16.11.7/21`），重启后仍生效。
+
+实测吞吐：scp 取 20MB 用时 4.09 s，约 **4.89 MB/s**，已接近这颗 1×1 芯片的上限。结论是 SSH 管理和传日志够用，**传 2GB 级镜像仍然别走 WiFi**。
+
+两个注意点：
+
+- 静态地址写在手机侧，万一 K2P 把 `.7` 又分给别的设备就会撞车；最稳的还是路由器里按 MAC 绑定，设备侧退回 DHCP。
+- 无线连的是 `K2P`（2.4G），换 SSID 或换网络后需要重新配一遍。
+
+---
+
+## 七、踩坑速查表（都是实测否定过的路，别再走）
 
 | 坑 | 现象 | 结论 |
 |---|---|---|
@@ -211,14 +248,14 @@ shasum -a 256 pmos-debugH.sparse.img
 
 ---
 
-## 七、还没解决的
+## 八、还没解决的
 
 1. **内核根因**：为什么开机首次 modeset 的提交完成事件没生效。已写好一份只加 `pr_info` 的补丁（覆盖 `dsi_mgr_bridge_pre_enable` 的 power_on/host_enable 返回码、`dsi_mgr_bridge_post_disable`、`dpu_encoder_phys_vid_enable/disable` 的 `intf_status.is_en`、`dpu_crtc_atomic_flush` 的 `!enable` 跳过分支、`_dpu_crtc_complete_flip` 的 `event==NULL` 分支、`dpu_crtc_commit_kickoff` 的 first commit），**尚未应用**。下一步就是带上它做一次冷启动，看首次提交卡在哪一环。
 2. 一个可疑点：`prepare_prev_first=true`（保证 DSI host 先上电、面板后初始化）在这条链上是否被正确遵守。目前看 `pre_enable` 顺序是对的，但 `post_disable / disable` 的配对没验证过。
 
 ---
 
-## 八、文件清单
+## 九、文件清单
 
 ```
 redmi-4/
