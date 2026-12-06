@@ -171,7 +171,8 @@ pmos_boot_uuid=e3823ce3-f0bf-4b31-b14d-69d791950655 pmos_root_uuid=9de50237-4618
 | 文件 | 大小 | 链接 |
 |---|---|---|
 | `pmos-debugH.sparse.img` | 2,038,222,432 B | [redmi4-pmos-v1](https://github.com/tomcat080/post80s-uncle/releases/tag/redmi4-pmos-v1) |
-| `SHA256SUMS.txt` | 89 B | 同一个 Release |
+| `lk2nd-msm8952.img` | 323,600 B（lk2nd 0.5，standalone） | 同一个 Release |
+| `SHA256SUMS.txt` | 173 B（上面两个文件） | 同一个 Release |
 
 > 单文件 1.9GiB，贴着 GitHub 2GiB 的单文件上限，所以单独发一个 Release；仓库历史里不放镜像。
 
@@ -182,6 +183,8 @@ fastboot flash boot lk2nd-msm8952.img
 fastboot erase system
 fastboot flash userdata pmos-debugH.sparse.img     # 约 2.0GB，sparse，分 4 段
 ```
+
+`lk2nd-msm8952.img` 是 standalone 版（323,600 B，SHA256 `eea6c8c8764a055a8d1c1f705e2effc9fd09083bddbaf2fe0de67ffef93d0fba`），与镜像 P1 里内嵌的 `lk2nd.img`（315,408 B）不是同一个文件，刷 boot 用的是前者。
 
 ### 5.5 校验与重建
 
