@@ -1,0 +1,12 @@
+[Unit]
+Description=prada screen wake daemon (auto DPMS cycle after phoc comes up)
+After=tinydm.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/prada-screen-watch.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=graphical.target
