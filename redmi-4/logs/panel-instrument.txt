@@ -1,0 +1,20 @@
+### panel (dmesg)
+[   24.816842] PRADA-PANEL: probe enter
+[   24.993983] PRADA-PANEL: prepare enter (mode_flags=0x613 lanes=4)
+[   25.158509] PRADA-PANEL: prepare on() ret=0
+[   56.494424] PRADA-PANEL: unprepare enter
+[   56.619929] PRADA-PANEL: unprepare off() ret=0
+[   58.549668] PRADA-PANEL: prepare enter (mode_flags=0x613 lanes=4)
+[   58.709068] PRADA-PANEL: prepare on() ret=0
+
+### phoc (journal 全量过滤)
+Dec 06 08:01:17 midori phoc[2152]: [backend/drm/util.c:65] Failed to parse EDID
+Dec 06 08:01:27 midori phoc[2152]: [backend/drm/atomic.c:81] connector DSI-1: Atomic commit failed: Resource busy
+
+### tinydm 起来的时间
+Dec 06 08:00:18 midori systemd[1]: Started Tiny wayland / x11 session starter for single user machines.
+
+### prada-wake
+Dec 06 08:01:28 midori prada-wake[3082]: iface up (dpms=On) -> cycle
+Dec 06 08:01:38 midori prada-wake[3252]: cycle#1 off=Off on=On
+Dec 06 08:01:38 midori prada-wake[3254]: cycle-done dpms=On
