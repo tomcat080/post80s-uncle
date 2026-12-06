@@ -59,6 +59,10 @@ images/                     # 只放跨项目复用的素材
 │   ├── scripts/    # 自写脚本 + SSH/SCP expect 封装
 │   ├── docs/        # BIOS 清单 / 缺口扫描 / USB 拓扑
 │   └── assets/      # 板级 DTB + 脱敏配置快照（无整盘镜像）
+├── redmi-4/        # 红米 4（prada / MSM8937）postmarketOS + 自编 mainline 内核，黑屏排障
+│   ├── README.md
+│   ├── scripts/     # 开机现场抓日志、屏幕唤醒守护、镜像构建脚本
+│   └── logs/        # 面板实测日志
 ├── firmware/       # 跨机型通用原厂包 / 工具链
 └── images/         # 跨项目通用素材
 ```
@@ -77,6 +81,7 @@ images/                     # 只放跨项目复用的素材
 | TS240 | 本地 Ollama 模型流水线 | 在跑，已优化 13 轮 | 整理中 |
 | DOOV MT6771 | 安卓老机改家庭 NAS | 已落地 | 整理中 |
 | R36S / R40S PRO（RK3326） | ArkOS4Clone 双前端打通：ES + MinUI、BIOS/素材回填、无线 SSH 运维 | ES 为主可切 MinUI，SSH 直连传文件改配置；本机型无整盘镜像，自制脚本/配置/DTB 随仓库走 | [详情](r36s-arkos/README.md) |
+| 红米 4（prada / MSM8937） | postmarketOS v25.12 + 自编 mainline 内核 `7.1.3-msm89x7`；显示 / 触屏 / USB 网络可用，开机黑屏以用户态守护绕过 | pmOS 运行中，内核黑屏根因未解；含开机抓日志、屏幕唤醒守护与镜像构建脚本 | [详情](redmi-4/README.md) |
 
 ## 各机型 Release（刷机包都在这）
 
@@ -114,4 +119,4 @@ images/                     # 只放跨项目复用的素材
 
 ---
 
-*最后更新：2026-11-22*
+*最后更新：2026-12-06*

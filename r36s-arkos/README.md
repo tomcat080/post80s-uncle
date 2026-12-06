@@ -59,6 +59,8 @@
 | 只查一个 core 目录 | 误以为 core 缺失 | 两套目录：`retroarch/cores` 主（136）、`retroarch32/cores` 32 位备选（49）；查 core 是否存在两边都要看 |
 | 老 SSH 连不上 | KEX / 算法协商失败 | 需放宽 `KexAlgorithms=+diffie-hellman-group1-sha1,diffie-hellman-group14-sha1`、`HostKeyAlgorithms=+ssh-rsa`；用 expect 脚本免交互跑单条命令 |
 | 以为有 88G 整卡镜像可回填 | 想从镜像扒 ROM | 本地 Mac、两台 Linux 服务器、设备本身均无该整卡镜像文件（当时是插卡核对分区容量，没 dd 导出成文件）；无源镜像可回填，素材另从本地待补目录走 |
+| ES 游戏列表几乎为空，只剩几条 | 以为 ROM 没放对目录 | 根因是 `es_settings.cfg` 的 `ParseGamelistOnly=true`：该开关开启后 ES 不扫描 ROM 文件系统，只显示已抓进 `gamelist.xml` 的条目（本机当时仅 4 个 gamelist、共 6 条）。改为 `false` 重启后，界面实测 **858 款游戏可用**（文件系统按扩展名白名单口径 855 条） |
+| 主菜单只剩「声音设定 / 离开」两项 | 像进了精简模式 | 根因是 `UIMode=Kiosk`：Kiosk 把设置、刮削、退出等管理菜单藏起来。备份 `es_settings.cfg.bak-uimode` 后改为 `Full`，重启 ES 即恢复完整主菜单；注意与开机瞬间压到 A 键触发的 **BaRT 引导菜单**（黑底白字 9 项）区分开，后者不是 UI 模式 |
 
 ---
 
@@ -98,7 +100,7 @@
 
 | 类别 | 文件 | 备份位置 |
 |---|---|---|
-| ES 设置 | `es_settings.cfg`（grid / Kiosk / 网格尺寸改动） | `~/.emulationstation/es_settings.cfg.bak-grid`、`.bak-grid2`、`.bak-mode`、`.bak3` |
+| ES 设置 | `es_settings.cfg`（grid / Kiosk / 网格尺寸 / UI 模式改动） | `~/.emulationstation/es_settings.cfg.bak-grid`、`.bak-grid2`、`.bak-mode`、`.bak3`、`.bak-uimode`、`.bak-parse` |
 | RetroArch 主 cfg | `retroarch.cfg`、音频相关 | `~/.config/retroarch/retroarch.cfg.bak`、`.bak2`、`.bak-audio` |
 | RetroArch32 cfg | 32 位备选 | `~/.config/retroarch32/retroarch.cfg.bak`、`.bak-audio` |
 | 核心选项 | `retroarch-core-options.cfg`（含 Palm 专项） | `.bak`、`.bak-palm`（两套目录各一） |
@@ -158,6 +160,57 @@ r36s-arkos/
 ## 八、展示站（同源记录）
 
 同一份折腾记录也发布在展示站「80后大叔」：[#p/r36s-arkos](https://zhengba-lab.pages.dev/#p/r36s-arkos)，与本仓库 README 内容同源。
+
+---
+
+## 九、补充排查（2026-12-06）
+
+### 9.1 ES 游戏偏少根因与修复
+
+- **根因**：`~/.emulationstation/es_settings.cfg` 中 `ParseGamelistOnly=true`。开启后 ES 不遍历 ROM 目录，只显示已抓进 `gamelist.xml` 的条目；本机当时仅 4 个 gamelist、共 6 条，其余盘上 ROM 一律不显示。
+- **处置**：备份 `es_settings.cfg.bak-parse` 后改为 `false`，重启 `emulationstation`。修复后界面实测 **858 款游戏可用**；文件系统按 `es_systems.cfg` 扩展名白名单口径为 855 条（差额来自子目录递归与计数口径）。
+- **复核**：136 个系统定义无 `enabled=false` 禁用项、无空 path；PSX 三个中文子目录的 `.cue` 已被递归扫到；NDS 目录本身无 `.nds` ROM。
+
+### 9.2 UI 模式：Kiosk / Full 与 BaRT 引导菜单
+
+| 现象 | 机制 | 处置 |
+|---|---|---|
+| 图形界面 Start 呼出的主菜单只剩「声音设定 / 离开」 | `UIMode=Kiosk`（精简模式，隐藏管理菜单） | 备份 `es_settings.cfg.bak-uimode`，改为 `Full` 后重启 ES；Full 下也可在 Settings → UI Mode 界面内切换 |
+| 黑底白字、9 项的文本引导菜单（ES / RA / Wifi / 关机…） | **BaRT**（Boot and Recovery Tools）：开机 / 重启瞬间 A 键（`BTN_SOUTH`，`event2`）被按住即触发，与 UI 模式无关 | 菜单选 `1) Emulationstation` 回 ES；引导期别压 A、别连点 A |
+
+> `Quick Mode（快捷模式）`只管自动存读档与退出回上次游戏，不改变界面精简程度，与此现象无关。
+
+### 9.3 BIOS / 固件来源与本机计数
+
+- **公开补缺 / 校验来源**：
+  - GitHub：<https://github.com/Compulsivo/RetroBios>（fork 自 Abdess/retrobios）；项目站点 <https://abdess.github.io/retrobios/>
+  - 规模：520 个系统、22,235 个 BIOS / 固件；支持一行安装脚本或按平台下 ZIP；发布附 SHA-256 与签名。脚本 / 工具 MIT，**BIOS 固件本身为第三方系统软件**，仅作个人备份、归档与互操作，不进公开仓。
+- **本机存放（2026-12-06 实测）**：
+  - 主库 `/roms/bios`：顶层 **527** 个文件，含子目录全量 **6443** 个（fbneo 街机素材 4188、rtp 引擎资源 1150、MAME 机种定义 334 等）。
+  - `~/.config/retroarch/system/`：Palm 专用 ROM 2 个 + ScummVM 资源；`retroarch32/system/` 为空。
+  - 顶层文件名清单见 `docs/bios-filelist.txt`。
+
+### 9.4 主题现状与可扒入口
+
+- **本机已装**：`es-theme-carbon`（carbon v2.4，作者 Rookervik，基于 simple(c) Nils Bonenberger）；`es-theme-nes-box`（v1.8，Travis Wilson / Super RetroPie）。
+- **主题来源站 / 仓库**：
+  - carbon 本体：<https://github.com/RetroPie/es-theme-carbon>
+  - ArkOS / 小屏掌机主题管理器：GitHub Topic 搜 `emulationstation`，如 `JohnIrvine1433/ThemeMaster`（面向 ArkOS / TheRA / JELOS / ROCKNIX 等小屏设备）
+  - Batocera 主题画廊（82+ 主题，带截图 / 评分 / 体积）：<https://batocera.org/themes>
+  - RetroPie 官方主题文档：<https://retropie.org.uk/docs/Themes/>
+- **兼容性提醒**：本机是传统 EmulationStation 2.13（ArkOS4Clone），**不是 ES-DE**；优先选标注 RetroPie / Batocera / EmuELEC / ArkOS 的传统 ES 主题，带 `-es-de` 后缀的 ES-DE 专用主题引擎格式不通用。
+
+### 9.5 次级漏扫（非主因，多为早期 homebrew）
+
+以下条目因扩展名不在系统白名单、或压缩格式未解而未列出，数量小，不建议直接给 CD 类系统加 `.zip` 白名单（容易列出能看到但 core 加载失败的条目）：
+
+| 系统 | 漏扫 | 根因 / 建议 |
+|---|---|---|
+| Dreamcast | 7 个 homebrew `.zip` | 内混 `.cdi` / 裸 `.bin` + 数据目录；解压整理成 `.cdi/.gdi/.chd` 标准结构 |
+| PSP | 7 个 `.zip` + 1 个 `.rar` | RAR5，设备无 unrar；电脑端解压为 `.pbp/.iso/.cso/.chd` 回拷 |
+| Saturn | 2 个 homebrew `.zip` + 仙剑 `.mdf` | 裸 `.bin` 源码包，SS core 兼容性存疑；`.mdf` 可转 `.cue/.chd` |
+| Jaguar | 1 个 `.zip`；Vectrex | 1 个 `.bin` | 单文件 homebrew，可评估补扩展名并实测 |
+| Mega Drive | 3 个 `.rar` | RAR5 未解；电脑端解压为 `.md/.bin/.gen/.zip` 回拷 |
 
 ---
 
