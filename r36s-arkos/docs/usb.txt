@@ -1,0 +1,190 @@
+USB:
+
+    USB 3.1 Bus:
+
+      Host Controller Driver: AppleIntelICLUSBXHCI
+      PCI Device ID: 0x38ed 
+      PCI Revision ID: 0x0010 
+      PCI Vendor ID: 0x8086 
+
+        USB2.0 Hub:
+
+          Product ID: 0x0608
+          Vendor ID: 0x05e3  (Genesys Logic, Inc.)
+          Version: 85.36
+          Speed: Up to 480 Mb/s
+          Location ID: 0x14300000 / 2
+          Current Available (mA): 500
+          Current Required (mA): 100
+          Extra Operating Current (mA): 0
+
+            USB Storage:
+
+              Product ID: 0x0751
+              Vendor ID: 0x05e3  (Genesys Logic, Inc.)
+              Version: 14.04
+              Speed: Up to 480 Mb/s
+              Manufacturer: USB Storage
+              Location ID: 0x14340000 / 6
+              Current Available (mA): 500
+              Current Required (mA): 98
+              Extra Operating Current (mA): 0
+
+            Qualcomm msm8937-based device:
+
+              Product ID: 0xd001
+              Vendor ID: 0x18d1  (Google Inc.)
+              Version: 6.17
+              Serial Number: postmarketOS
+              Speed: Up to 480 Mb/s
+              Manufacturer: Qualcomm
+              Location ID: 0x14320000 / 33
+              Current Available (mA): 500
+              Current Required (mA): 2
+              Extra Operating Current (mA): 0
+
+        USB 2.0 Hub            :
+
+          Product ID: 0x8601
+          Vendor ID: 0x14cd  (MOAI ELECTRONICS CORPORATION)
+          Version: 0.00
+          Speed: Up to 480 Mb/s
+          Manufacturer: USB Device  
+          Location ID: 0x14200000 / 4
+          Current Available (mA): 500
+          Current Required (mA): 100
+          Extra Operating Current (mA): 0
+
+            Generic Billboard Device:
+
+              Product ID: 0x7102
+              Vendor ID: 0x1d5c  (Fresco Logic Inc.)
+              Version: 1.00
+              Speed: Up to 12 Mb/s
+              Manufacturer: Fresco Logic, Inc
+              Location ID: 0x14230000 / 44
+              Current Available (mA): 500
+              Current Required (mA): 0
+              Extra Operating Current (mA): 0
+
+    USB 3.1 Bus:
+
+      Host Controller Driver: AppleIntelICLUSBXHCI
+      PCI Device ID: 0x8a13 
+      PCI Revision ID: 0x0003 
+      PCI Vendor ID: 0x8086 
+
+        JMicron :
+
+          Product ID: 0x0583
+          Vendor ID: 0x152d  (JMicron Technology Corp.)
+          Version: 32.02
+          Serial Number: DD564198838A1
+          Speed: Up to 5 Gb/s
+          Manufacturer: JMicron 
+          Location ID: 0x0d300000 / 1
+          Current Available (mA): 900
+          Current Required (mA): 896
+          Extra Operating Current (mA): 0
+          Media:
+            Tech:
+              Capacity: 750.16 GB (750,156,374,016 bytes)
+              Removable Media: No
+              BSD Name: disk2
+              Logical Unit: 0
+              Partition Map Type: GPT (GUID Partition Table)
+              S.M.A.R.T. status: Verified
+              USB Interface: 0
+              Volumes:
+                EFI:
+                  Capacity: 209.7 MB (209,715,200 bytes)
+                  File System: MS-DOS FAT32
+                  BSD Name: disk2s1
+                  Content: EFI
+                  Volume UUID: 0E239BC6-F960-3107-89CF-1C97F78BB46B
+                disk2s2:
+                  Capacity: 431.3 GB (431,296,610,304 bytes)
+                  BSD Name: disk2s2
+                  Content: Apple_CoreStorage
+                Recovery HD:
+                  Capacity: 650 MB (650,002,432 bytes)
+                  File System: Journaled HFS+
+                  BSD Name: disk2s3
+                  Content: Apple_Boot
+                  Volume UUID: D4D702CB-1A48-3FA9-B1D6-EA4682194493
+                BOOTCAMP:
+                  Capacity: 318 GB (317,998,497,792 bytes)
+                  Free: 171.98 GB (171,978,440,704 bytes)
+                  Writable: Yes
+                  File System: Tuxera NTFS
+                  BSD Name: disk2s4
+                  Mount Point: /Volumes/BOOTCAMP
+                  Content: Microsoft Basic Data
+
+    Apple T2 Bus:
+
+      Host Controller Driver: AppleUSBVHCIBCE
+
+        Touch Bar Backlight:
+
+          Product ID: 0x8102
+          Vendor ID: 0x05ac (Apple Inc.)
+          Version: 2.01
+          Serial Number: 0000000000000000
+          Manufacturer: Apple Inc.
+          Location ID: 0x80700000
+
+        Touch Bar Display:
+
+          Product ID: 0x8302
+          Vendor ID: 0x05ac (Apple Inc.)
+          Version: 2.01
+          Serial Number: 0000000000000000
+          Manufacturer: Apple Inc.
+          Location ID: 0x80600000
+
+        Apple Internal Keyboard / Trackpad:
+
+          Product ID: 0x027e
+          Vendor ID: 0x05ac (Apple Inc.)
+          Version: 9.33
+          Serial Number: FM7030304Z1N1R1A6+RWZ
+          Manufacturer: Apple Inc.
+          Location ID: 0x80500000
+
+        Headset:
+
+          Product ID: 0x8103
+          Vendor ID: 0x05ac (Apple Inc.)
+          Version: 2.16
+          Serial Number: 000000000000
+          Manufacturer: Apple
+          Location ID: 0x80400000
+
+        Ambient Light Sensor:
+
+          Product ID: 0x8262
+          Vendor ID: 0x05ac (Apple Inc.)
+          Version: 2.01
+          Serial Number: 000000000000
+          Manufacturer: Apple Inc.
+          Location ID: 0x80300000
+
+        FaceTime HD Camera (Built-in):
+
+          Product ID: 0x8514
+          Vendor ID: 0x05ac (Apple Inc.)
+          Version: 2.01
+          Serial Number: CC20273H082J3Y32R
+          Manufacturer: Apple Inc.
+          Location ID: 0x80200000
+
+        Apple T2 Controller:
+
+          Product ID: 0x8233
+          Vendor ID: 0x05ac (Apple Inc.)
+          Version: 2.01
+          Serial Number: 0000000000000000
+          Manufacturer: Apple Inc.
+          Location ID: 0x80100000
+

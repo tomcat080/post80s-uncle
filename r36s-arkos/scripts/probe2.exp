@@ -1,0 +1,12 @@
+#!/usr/bin/expect -f
+set timeout 20
+set host [lindex $argv 0]
+set user [lindex $argv 1]
+set pass [lindex $argv 2]
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=10 $user@$host "grep PRETTY /etc/os-release; uname -r; echo tools:; which git python3 pip3 sudo docker clang 2>/dev/null; echo sudo:; sudo -n true 2>&1 && echo SUDO_NOPASS || echo SUDO_NEEDS_PASS; echo net:; curl -sI --max-time 8 https://github.com | head -1; echo pmbootstrap:; which pmbootstrap"
+expect {
+  -re "(?i)password" { send "$pass\r"; exp_continue }
+  -re "yes/no" { send "yes\r"; exp_continue }
+  eof
+}
+expect eof

@@ -1,0 +1,120 @@
+total=136 ready=14 empty=122
+有内容 macintosh         1  BIOS-OK
+有内容 alg               1  -
+有内容 nes               1  -
+有内容 snes              1  -
+有内容 gba               1  BIOS-OK
+有内容 doom              2  -
+有内容 wolf              1  -
+有内容 easyrpg           1  -
+有内容 pymo              1  -
+有内容 pico-8            5  -
+有内容 j2me             12  -
+有内容 scummvm           2  -
+有内容 options          30  -
+有内容 retroarch         2  -
+atarixegs|0|-
+jaguar|0|-
+atarilynx|0|BIOS-OK
+wonderswan|0|-
+wonderswancolor|0|-
+odyssey2|0|-
+pcengine|0|-
+pcenginecd|0|BIOS-OK
+turbografx16|0|-
+turbografxcd|0|BIOS-OK
+supergrafx|0|-
+famicom|0|-
+famicom disk system|0|-
+fbneo|0|BIOS-OK
+sfc|0|-
+nes|1|-
+snes|0|-
+satellaview|0|-
+snes|1|-
+snesmsu|0|-
+snes-hacks|0|-
+n64|0|-
+n64dd|0|-
+love2d|0|-
+virtualboy|0|-
+gb|0|-
+gbc|0|-
+gba|1|BIOS-OK
+gameandwatch|0|-
+sgb|0|-
+nds|0|-
+sg-1000|0|-
+mastersystem|0|-
+megadrive|0|BIOS-OK
+megadrivemsu|0|-
+genesis|0|BIOS-OK
+segacd|0|BIOS-OK
+sega32x|0|-
+saturn|0|BIOS-OK
+dreamcast|0|BIOS-OK
+vmu|0|-
+gamegear|0|-
+pico|0|BIOS-OK
+neogeo|0|BIOS-OK
+neogeocd|0|BIOS-OK
+ngp|0|-
+ngpc|0|-
+openbor|0|-
+psx|0|BIOS-OK
+ppsspp|0|-
+pspminis|0|-
+intellivision|0|BIOS-OK
+coleco|0|BIOS-MISS:coleco.rom
+tic-80|0|-
+vectrex|0|-
+msx|0|BIOS-OK
+msx2|0|BIOS-OK
+zx81|0|-
+zxspectrum|0|-
+x1|0|BIOS-OK
+x68000|0|BIOS-OK
+c16|0|-
+c64|0|-
+c128|0|-
+vic20|0|-
+videopac|0|-
+pc98|0|BIOS-OK
+pcfx|0|BIOS-OK
+msdos|0|-
+ti99|0|-
+supervision|0|-
+doom|2|-
+wolf|1|-
+arduboy|0|-
+easyrpg|1|-
+scv|0|-
+microvision|0|-
+onscripter|0|-
+native32|0|-
+spmp8000|0|-
+flash|0|-
+krkr2|0|-
+bbk|0|-
+pymo|1|-
+pico-8|5|-
+palm|0|-
+piece|0|-
+puzzlescript|0|-
+j2me|12|-
+enterprise|0|-
+videoton|0|-
+vircon32|0|-
+thomson|0|-
+dragon32|0|-
+coco|0|-
+gametank|0|-
+wasm-4|0|-
+lowresnx|0|-
+solarus|0|-
+ports|0|-
+scummvm|2|-
+uzebox|0|-
+videos|0|-
+options|30|-
+retroarch|2|-

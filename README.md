@@ -54,6 +54,11 @@ images/                     # 只放跨项目复用的素材
 ├── mac-local-translation/  # Mac 本机 7B GGUF 进程内翻译搭建方案（含 local.sh 启动器）
 │   ├── README.md
 │   └── tutorial-g5s-plus-ubuntutouch.html
+├── r36s-arkos/     # R36S / R40S PRO（RK3326）ArkOS4Clone 双前端打通 + 无线 SSH 运维
+│   ├── README.md
+│   ├── scripts/    # 自写脚本 + SSH/SCP expect 封装
+│   ├── docs/        # BIOS 清单 / 缺口扫描 / USB 拓扑
+│   └── assets/      # 板级 DTB + 脱敏配置快照（无整盘镜像）
 ├── firmware/       # 跨机型通用原厂包 / 工具链
 └── images/         # 跨项目通用素材
 ```
@@ -71,6 +76,7 @@ images/                     # 只放跨项目复用的素材
 | Mac 本机（Intel / Sonoma） | 本地翻译模型：large-v3 识别 + Qwen2.5-7B GGUF 进程内翻译，`wsp 音频` 一行出片 | 已落地，不装 Ollama、不占端口 | [详情](mac-local-translation/README.md) |
 | TS240 | 本地 Ollama 模型流水线 | 在跑，已优化 13 轮 | 整理中 |
 | DOOV MT6771 | 安卓老机改家庭 NAS | 已落地 | 整理中 |
+| R36S / R40S PRO（RK3326） | ArkOS4Clone 双前端打通：ES + MinUI、BIOS/素材回填、无线 SSH 运维 | ES 为主可切 MinUI，SSH 直连传文件改配置；本机型无整盘镜像，自制脚本/配置/DTB 随仓库走 | [详情](r36s-arkos/README.md) |
 
 ## 各机型 Release（刷机包都在这）
 

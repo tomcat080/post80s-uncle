@@ -1,0 +1,16 @@
+#!/usr/bin/expect -f
+set timeout 25
+set ip [lindex $argv 0]
+set pw [lindex $argv 1]
+set cmd [lindex $argv 2]
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=12 \
+  -o KexAlgorithms=+diffie-hellman-group1-sha1,diffie-hellman-group14-sha1 \
+  -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa \
+  ark@$ip $cmd
+expect {
+  -re "(yes/no|Are you sure)" { send "yes\r"; exp_continue }
+  "password:" { send "$pw\r"; exp_continue }
+  timeout { puts "TIMEOUT"; exit 1 }
+  eof { }
+}
+catch wait result

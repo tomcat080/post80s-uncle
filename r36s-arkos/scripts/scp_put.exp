@@ -1,0 +1,17 @@
+#!/usr/bin/expect -f
+# 上传单文件到掌机。用法: ./scp_put.exp <本地路径> <远程路径> <主机IP> <密码>
+set timeout 60
+set lf [lindex $argv 0]
+set rf [lindex $argv 1]
+set ip [lindex $argv 2]
+set pw [lindex $argv 3]
+spawn scp -O -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+  -o KexAlgorithms=+diffie-hellman-group1-sha1,diffie-hellman-group14-sha1 \
+  -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa \
+  $lf ark@$ip:$rf
+expect {
+  -re "(yes/no|Are you sure)" { send "yes\r"; exp_continue }
+  "password:" { send "$pw\r"; exp_continue }
+  eof { }
+}
+catch wait result

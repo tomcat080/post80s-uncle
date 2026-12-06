@@ -1,0 +1,12 @@
+#!/usr/bin/expect -f
+set timeout 20
+set host [lindex $argv 0]
+set user [lindex $argv 1]
+set pass [lindex $argv 2]
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=10 $user@$host "uname -a; grep PRETTY /etc/os-release; nproc; free -h; df -h /; which pmbootstrap docker gcc make clang aarch64-linux-gnu-gcc 2>/dev/null; df -h /home 2>/dev/null"
+expect {
+  -re "(?i)password" { send "$pass\r"; exp_continue }
+  -re "yes/no" { send "yes\r"; exp_continue }
+  eof
+}
+expect eof

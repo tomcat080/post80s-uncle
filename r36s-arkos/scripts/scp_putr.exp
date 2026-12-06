@@ -1,0 +1,17 @@
+#!/usr/bin/expect -f
+# 递归上传目录到掌机。用法: ./scp_putr.exp <本地目录> <远程路径> <主机IP> <密码>
+set timeout 120
+set lf [lindex $argv 0]
+set rf [lindex $argv 1]
+set ip [lindex $argv 2]
+set pw [lindex $argv 3]
+spawn scp -r -O -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+  -o KexAlgorithms=+diffie-hellman-group1-sha1,diffie-hellman-group14-sha1 \
+  -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa \
+  $lf ark@$ip:$rf
+expect {
+  -re "(yes/no|Are you sure)" { send "yes\r"; exp_continue }
+  "password:" { send "$pw\r"; exp_continue }
+  eof { }
+}
+catch wait result
