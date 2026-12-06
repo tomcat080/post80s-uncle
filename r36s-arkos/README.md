@@ -192,13 +192,28 @@ r36s-arkos/
 
 ### 9.4 主题现状与可扒入口
 
-- **本机已装**：`es-theme-carbon`（carbon v2.4，作者 Rookervik，基于 simple(c) Nils Bonenberger）；`es-theme-nes-box`（v1.8，Travis Wilson / Super RetroPie）。
+- **本机已装**：`es-theme-carbon`（carbon v2.4，作者 Rookervik，基于 simple(c) Nils Bonenberger）；`es-theme-nes-box`（v1.8，Travis Wilson / Super RetroPie）；2026-12-06 另部署三个高人气测试主题（见下）。
 - **主题来源站 / 仓库**：
   - carbon 本体：<https://github.com/RetroPie/es-theme-carbon>
   - ArkOS / 小屏掌机主题管理器：GitHub Topic 搜 `emulationstation`，如 `JohnIrvine1433/ThemeMaster`（面向 ArkOS / TheRA / JELOS / ROCKNIX 等小屏设备）
   - Batocera 主题画廊（82+ 主题，带截图 / 评分 / 体积）：<https://batocera.org/themes>
   - RetroPie 官方主题文档：<https://retropie.org.uk/docs/Themes/>
 - **兼容性提醒**：本机是传统 EmulationStation 2.13（ArkOS4Clone），**不是 ES-DE**；优先选标注 RetroPie / Batocera / EmuELEC / ArkOS 的传统 ES 主题，带 `-es-de` 后缀的 ES-DE 专用主题引擎格式不通用。
+
+#### 9.4.1 本次新增测试主题（2026-12-06）
+
+公开主题站无真实下载计数，按 GitHub star 数 + Batocera 评分作热度代理，挑三个传统 ES 主题部署到 `/etc/emulationstation/themes/`，待掌机端逐个切换实测：
+
+| 设备目录 | 主题名 / 作者 | 仓库 | star | 文件数 | 备注 |
+|---|---|---|---:|---:|---|
+| `es-theme-snes-mini` | SNES Mini v1.3，ruckage | <https://github.com/ruckage/es-theme-snes-mini> | 117 | 2050 | formatVersion 3；theme.xml / base.xml / config.xml 齐全 |
+| `es-theme-epicnoir` | Epic Noir，Nico La Rosa (Chicuelo) 美术 + Nick L (c64-dev) 编码 | <https://github.com/c64-dev/es-theme-epicnoir> | 118 | 519 | theme.xml 齐全 |
+| `es-theme-super-retroboy` | Super Retroby v2.4，Travis Wilson | <https://github.com/KALEL1981/es-theme-Super-Retroboy> | 57 | 321 | formatVersion 4，小屏 GPi 优化；原主 xml 为 `SuperRetroboy.xml` 且 `<?xml?>` 声明写在注释之后（严格解析器报错），已补标准 `theme.xml` 并把声明移到首行 |
+
+- **排除项**：ES-DE 专用主题（`-es-de` 后缀）引擎格式不通用；超大体积仓库不下——PlayStation-X 约 1.6GB、next-pixel 约 5.5GB，WiFi 下载与 11G 根分区都吃不消。
+- **下载路径**：直连 GitHub 60s 超时不通，走 Mac 代理 `http://127.0.0.1:12334` + `aria2c -x 8 -s 8` 分段；实测均速约 200–240 KiB/s。
+- **切换入口**：Full 模式下 Settings → Theme（主题）列表选择，ES 自动重载。
+- **待实测**：retroboy formatVersion 4 在本机 ES 2.13 的兼容性；三套主题的网格 / 列表视图与小屏排版。
 
 ### 9.5 次级漏扫（非主因，多为早期 homebrew）
 
