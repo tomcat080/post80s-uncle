@@ -222,9 +222,10 @@ redmi-4/
 │   ├── prada-boot-capture.service
 │   └── build-image-h.sh              # 镜像 H 构建脚本
 └── logs/
-    ├── boot-cc96c77e-early.log       # 12-06 冷启动现场（T+40s 抓的原始档）
     └── panel-instrument.txt          # 面板插桩 + phoc 报错 + 守护日志节选
 ```
+
+> 完整的冷启动档（689 行，含 dmesg / trace / dri state）留在设备 `/var/log/prada-boot/boot-cc96c77e-0e04-4d49-9382-5cb8b4c05b85-early.log`，机器相关噪音多，没往仓库塞。
 
 镜像不进仓库历史（1.9GiB，接近 GitHub 单文件 2GB 上限），走 Release / 冷备。
 
