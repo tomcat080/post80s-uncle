@@ -474,6 +474,47 @@ Android 10 GApps 装成后继续向上冲，b 槽刷 phh v312 Android 11 GSI，*
 - **退路完好**：a 槽原厂 + boot_b stock 镜像（~/Downloads）+ phh v123/v222 镜像（本目录）三重载；`fastboot set_active a` 回原厂，重刷 v222 回 Android 10+GApps。
 - **证据**：`bq-x3/android11-desktop-proof.png`（中文桌面）、`camera-android11-proof.png`（取景器）、`camera-android11-shot.jpg`（4032×3016 实拍）。
 
+### 12.8 系统镜像容量跨代对比 + vendor 约束调研（2026-12-12）
+
+为判断"能否改 super 分区冲 A16"做的专题调研，结论是**分区不是真瓶颈，内核才是**。
+
+**① 各代 GSI 镜像容量实测 + 官方数据**
+
+| Android | 项目/版本 | vanilla 下载 | gapps 下载 | sparse 文件系统真实大小 | 来源 |
+|---|---|---|---|---|---|
+| 9 | phh v123 | 430MB | 574MB | **2048MB** | 本机镜像 sparse header 实测 |
+| 10 | phh v222 | 493MB | 714MB | **1692MB** | 本机实测 |
+| 11 | phh v312 | 468MB | 746MB | **1535MB** | 本机实测 |
+| 12 | phh v416 | 578MB | 891MB | — | GitHub releases API |
+| 13–15 | phh 停更（末版 v416 / 2022-11） | — | — | — | 无统一基线 |
+| 16 | Infinity X 3.x | ~950–1100MB | ~1250–1400MB | — | GitHub releases API |
+| 17 | Infinity X 4.3 | 987MB | 1574MB | — | GitHub releases API |
+
+- **反直觉点**：A9→A11 的 vanilla 下载体积一直 430–493MB，但 phh 把稀疏镜像的 apparent size 从 2048MB **主动缩到 1535MB**，为兼容小分区老机。所以"下载包变大"≠"要占更大分区"——A11 只剩 32MB 是系统本体（1.4GB）撑满 1.5GB 容器所致，不是镜像变大。
+- **真实拐点在 A13**：phh 停更后第三方 ROM 接盘，vanilla 跳到 ~1GB、GApps ~1.4GB；厂商完整系统更夸张（如 ColorOS 17 镜像展开后 12GB）。现代机 super 分区普遍 4–8GB 就是为此。
+- **tapion 物理约束**：`system_a`/`system_b`（mmcblk0p15/p16）各 2684354560 B = 2.5GB 固定分区；vendor 488MB；data 50GB。A16 镜像虽下载 1GB，刷进去要占 2.5GB+，本机放不下。
+
+**② 改 super 分区可行性（未执行，仅侦察）**
+
+- ✅ 设备上 `/system/bin/sgdisk` 现成可用，GPT 可直接改；
+- ✅ `/init` 含 liblp 动态分区符号（`CreateLogicalPartitions`/`ReadCurrentMetadata`），软件层认得 super；
+- ✅ EDL 全量备份在 GitHub Release `tapion-edl-v1`（`tapion-edl-full.zip` 分卷），救命绳完好；
+- ⚠️ vendor fstab 写死 `by-name/system` + `ext4` + `slotselect`，无 `super`/`logical`，需 patch boot ramdisk 的 fstab 绕过；
+- ❌ **致命墙：内核 4.4.153-perf+（2019 年 BQ 编译）**。新版 GSI（如 v4.2+）要求内核 ≥4.19，A13+ 普遍 ≥4.14。tapion 机型太小众，无第三方内核维护。**改 super 只能解决"分区墙"，A13+ 撞的是"内核墙"，两者独立**。最现实成果是 A12/A12.1 装 GApps。
+
+**③ 在线 resize2fs 救 A11 GApps：已证伪**
+
+- `resize2fs` 报 `Read-only file system`；`mount -o rw,remount /` 返回 0 但无效——GSI system-as-root 的 `/dev/root` 被内核锁死只读，在线扩展无解。
+- 设备上有 `resize2fs 1.45.4`，但离线扩展需先把 system dd 出来到电脑改（macOS 已有 `e2fsprogs 1.47.4` via brew）。**未执行**。
+
+**④ 同芯片机型 vendor 手段借鉴（小米 6X wayne / 小米 A2 jasmine，均 SDM660）**
+
+- 用户指正关键点：**小米 6X 是 A-only，小米 A2 才是 A/B（与 tapion 一致）**。
+- **Mi A2（A/B，XDA 教程）**：标准流程只 `fastboot erase system` + `flash system system-arm64.img`（AB Arm64 GSI）+ `fastboot -w` + reboot；**不刷 vendor / 不刷 vbmeta / 不切槽位**；相机/WiFi/声音/充电作者实测可用；跨度仅 A8.1 vendor → A9 GSI（一代）。与 tapion 已走的路一致，tapion 甚至更完整（额外处理了 vbmeta、中文、相机、GApps）。
+- **Mi 6X（A-only）**：`treble_fix_for_wayne` 补丁仓库修双摄/VoLTE/手电筒，手法是**刷厂商较新版本的 vendor/firmware**（换更新底包），而非改 vendor 结构；本质是同 SDM660 平台通用 blob 替换。
+- **借鉴结论**：tapion 的 `ro.treble.enabled=true`、`namespace.default.isolated=true`、`ro.vndk.version=28`（锁定 A9）。"换更新 vendor"这条路对 tapion 是断的——BQ 破产、OTA 域名下线，没有更新的官方 vendor 可用。vendor 路线已到尽头。
+- **总判**：A12 静态分区测试是验证本机上限的最直接方式；A16/A13 的 hope 应寄托在内核而非 vendor。
+
 ## 十三、待办与遗留
 
 - [x] K2P Wi-Fi：已连接。SSID `K2P`，BSSID `82:8f:d4:79:c2:69`，5GHz（5220MHz），IP `172.16.11.36/21`，网关 `172.16.10.1`，DNS `114.114.114.114`，外网 ping 0% 丢包；网络代理 `172.16.14.227:12334`。
