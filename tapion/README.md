@@ -556,11 +556,62 @@ system_b 69 秒刷完，**48 秒开机完成**（比 A11 的 2 分钟 dexopt 还
 - **内核 4.4.153 是 A13+ 的硬墙**（行业门槛 A13≥4.14、新版 GSI≥4.19），tapion 无第三方内核维护。A12 是本机在静态分区 + 现有内核下能稳定运行的最高版本，也是"新系统可玩性"与"折腾成本"的最优平衡点。
 - 退路三重叠加完好：a 槽原厂、`tapion_boot_b_stock.img`、v123/v222/roar/A12 全系镜像。
 
+### 12.10 离线 resize 盘活闲置分区 + debugfs 内嵌 GApps（2026-12-12）
+
+**这是本次折腾最有价值的一战**：破解了"A11/A12 system 只剩 32MB、装不下 GApps"的死局。核心思路——物理分区 2.5GB，但 phh 镜像文件系统只做到 1.66GB，**中间约 830MB 闲置**。设备端在线 resize 被内核锁死（`/dev/root` ro，remount 无效，见 12.8），那就**离线改镜像再刷回**。
+
+**① 离线 resize2fs 扩展文件系统**
+
+macOS 的 e2fsprogs 1.47.4 在 `/usr/local/Cellar/e2fsprogs/1.47.4/sbin/`（不在 PATH）。A12 是 **raw ext4**（非 sparse），可直接对镜像文件操作：
+
+```sh
+E=/usr/local/Cellar/e2fsprogs/1.47.4/sbin
+cp system-squeak-arm64-ab-vanilla.img system-squeak-arm64-ab-vanilla.img.orig  # 留退路
+$E/e2fsck -fn system-squeak-arm64-ab-vanilla.img          # 确认 clean
+$E/resize2fs system-squeak-arm64-ab-vanilla.img 520000    # 4K块，从 436163 → 520000
+```
+
+- **关键坑 1**：第一次 resize 到 600000 块（2.46GB）→ `fastboot flash` 报 `Failed reading from system_b`。根因：**macOS fastboot 刷 >2GB 的 raw 镜像会失败**（A9 时代踩过）。520000 块 = 2129920000 字节 < 2GB（2147483648），刷写成功。
+- 效果：文件系统 1.66GB → 1.98GB，空闲从 8219 块（32MB）→ 91988 块（**359MB**）。
+- fastboot 自动把 raw ext4 当 sparse 分 4 片刷（`Sending sparse 4/4`），无需转换。
+
+**② debugfs 把 GApps 内嵌进镜像（绕开设备端只读）**
+
+设备端 `/system` 无法 remount rw（A12 用 stock boot、无 Magisk `--unlock-blocks`），Docker loop mount 也失败。最终用 `debugfs` 直接往 ext4 镜像写文件——**比 Android 10 的 pm install 路线更干净**（文件开机即被扫描为系统应用，零签名权限坑）。
+
+用 Python 生成 204 条 debugfs 命令（23 目录 + 27 文件），每文件三步：
+```sh
+mkdir /system/priv-app/Phonesky
+write <本地apk> /system/priv-app/Phonesky/Phonesky.apk
+sif <dst> mode 0100644      # 关键坑 2：必须带类型位 0100（普通文件），写 0644 会被 e2fsck 认成坏 inode 删除
+sif <dst> uid 0 / gid 0
+ea_set <dst> security.selinux "u:object_r:system_file:s0\0"   # SELinux context
+```
+写完跑 `$E/e2fsck -fy` 修正 i_blocks（debugfs `write` 不自动更新该字段）。
+
+- **关键坑 2（最坑）**：mode 写成 `0644` 缺类型位 → stat 显示 `Type: bad type` → e2fsck 修复时**直接清空文件 inode（inode 变 0，数据丢失）**。必须写 `0100644`（文件）/ `040755`（目录）。
+- **关键坑 3**：设置 `sif blocks N` 手工填 i_blocks 是错的（e2fsck 期待值含 extent 元数据，算不准），交给 `e2fsck -fy` 自动重算最稳。
+- phh vanilla 镜像无 `Provision`，省去删除步骤（A10 那次需要删）。
+- 每次大改前先在**镜像副本**上全流程测试 + e2fsck 校验，通过后才应用到正式镜像。
+
+**③ 结果（全过）**
+
+| 项目 | 结果 |
+|---|---|
+| system 空间 | 32MB → **109MB**（装完 GApps 后仍剩，峰值为 359MB） |
+| GMS 注册 | 5 核心包自动注册，`codePath=/system/priv-app/...`（真·系统应用身份） |
+| Play 商店 | **中文欢迎页完整打开**（"登录即可查找..."+绿色登录按钮），零 READ_GSERVICES 崩溃 |
+| 稳定性 | 二次启动 45s，中文 / GMS / Open Camera / root 全保持 |
+| 退路 | `.orig` 原始镜像 + `.resized-nogapps` 中间镜像双备份 |
+
+- 日志噪音：GMS 的 `FlpThread` FATAL（融合定位线程），Play 商店主进程正常、界面正常，不影响功能。
+- **意义**：证明了"静态分区 + 内核 4.4"下，A12 也能同时拥有 GApps——把 phh 浪费的 830MB 闲置空间盘活，等价于一次无风险的"逻辑分区扩容"。A13+ 仍受内核墙限制，但 A12 已是可玩性完整的稳定终点。
+
 ## 十三、待办与遗留
 
 - [x] K2P Wi-Fi：已连接。SSID `K2P`，BSSID `82:8f:d4:79:c2:69`，5GHz（5220MHz），IP `172.16.11.36/21`，网关 `172.16.10.1`，DNS `114.114.114.114`，外网 ping 0% 丢包；网络代理 `172.16.14.227:12334`。
 - [x] 整机分区离线备份（方向 1）：`dumps/partitions/`，64 分区 + 双 GPT，清单 `MANIFEST.sha256.txt`；仅排除 userdata。
-- [x] GSI 实测（方向 3）：Android 9 / phh v123 vanilla 点亮，中文 / ADB / Wi-Fi 持久化；Android 10 / v222 一次点亮 + GApps 装成；Android 11 / v312 跨两代一次点亮；Android 12 / v416 跨三代一次点亮（raw ext4 镜像，相机 4032×3016 零降级，45s 二次启动）；A11/A12 均 system 仅剩 32MB 装不下 GApps；Android 14 跨五代 bootloop（预期内）。详见第十二节 12.6/12.7/12.9。
+- [x] GSI 实测（方向 3）：Android 9 / phh v123 vanilla 点亮，中文 / ADB / Wi-Fi 持久化；Android 10 / v222 一次点亮 + GApps 装成；Android 11 / v312 跨两代一次点亮；Android 12 / v416 跨三代一次点亮（raw ext4 镜像，相机 4032×3016 零降级，45s 二次启动）；**A12 经离线 resize2fs + debugfs 内嵌 GApps 成功，Play 商店中文界面可开，system 剩 109MB**（见 12.10）；Android 14 跨五代 bootloop（预期内）。详见第十二节 12.6/12.7/12.9/12.10。
 - [x] 相机：左侧 Safety Switch 拨到第 1 档 Normal → Open Camera 前后摄出图 + 4032×3016 JPEG 拍照成功（见 12.4）。
 - [x] Magisk 普通 shell root 修复：GSI 预置老 `/system/xbin/su` 触发 Magisk"异常状态"→ 拒绝所有 su。三步修复：① `magisk --unlock-blocks` + `mount -o rw,remount /`（本机 / 即 system），备份后 `rm /system/xbin/su`；② Magisk app 弹"修复运行环境"点确定（重装+重启）；③ 超级用户标签把 `[SharedUID] Shell` 开关打开。最终 `su -c id` → `uid=0(root) context=u:r:magisk:s0`。
 - [ ] secure fork 锁机逻辑离线分析（方向 2）。
