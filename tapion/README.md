@@ -405,6 +405,62 @@ i2c-msm-v2: NACK: slave not responding, ensure its powered   ← sensor 没供�
 - **退路完好**：EDL 64 分区全备份（see 第四节）+ a 槽原厂 system/boot 完好；`fastboot set_active a` 可随时切回。
 - **配套镜像已上传仓库 Release**：[tapion-gsi-v1](https://github.com/tomcat080/post80s-uncle/releases/tag/tapion-gsi-v1)（`phh-v123-arm64-ab-vanilla-nosu.img.xz` 451MB + `magisk_patched_boot-29.0.img` 67MB + `SHA256.txt`）；EDL 全分区 6.8GB 备份见 [tapion-edl-v1](https://github.com/tomcat080/post80s-uncle/releases/tag/tapion-edl-v1)。
 
+### 12.6 Android 10 GSI 一次点亮（phh v222，2026-11-22）
+
+在 Android 9 v123 收官后转向 Android 10，b 槽一次点亮，体验整体优于 Android 9。
+
+- **镜像**：phh v222 `system-quack-arm64-ab-vanilla.img.xz`（AOSP 10.0，2020-08-06，压缩 493MB，解压 1.6GB，sparse 魔数 `3aff26ed`）。GitHub 直连 2KB/s 死水，走代理 `172.16.14.227:12334` 达 1.14MB/s，10 分 19 秒下完，`xz -t` 校验通过。
+- **刷机**：`fastboot flash boot_b tapion_boot_b_stock.img` → `flash system_b phh-v222-arm64-ab-vanilla.img`（sparse 4 片 46s）→ `erase vbmeta_b` → `format:ext4 userdata` → `reboot`。**Android 9 vendor 跑 Android 10 GSI 完全可行（跨 1 代）**，对比 Android 14 跨 5 代 bootloop 差别明显。
+- **系统身份**：Android 10 / SDK 29 / 安全补丁 2020-08-05 / b 槽 / `Aquaris_X3` / `tapion` / flavor `treble_arm64_bvS-userdebug`。中文 `persist.sys.locale=zh-Hans-CN` 重启后生效。
+- **root**：v222 是 userdebug，`adb root` 直通，`uid=0 context=u:r:su:s0`；Magisk 29.0（29000）+ Magisk app 亦在，systemless 挂载可用。SELinux Enforcing。
+- **相机**：Open Camera 1.56.2 装好授权后，后摄 ID:0、前摄 ID:1 均出图；拍照 `IMG_20200805_202603.jpg` 4032×3016 / 2.2MB。**Android 9 的"快速连点切换弹窗"雷区在 v222 消失**：快速连点 5 次切换，event log 全程干净 DISCONNECT→CONNECT，无 EVICT/REJECT，进程存活。证实该竞态是 phh v123 HAL 层问题，v222 已修好。
+- **回退**：`fastboot set_active a` 回原厂；或重刷 phh v123（Release `tapion-gsi-v1`）；boot_b stock 镜像已归档。
+
+**硬件侦察（2026-12-12 续折腾）**：当前 b 槽 Android 10 稳定运行，逐项清点硬件底牌——
+- **NFC**：NXP HAL `vendor.nxp.hardware.nfc@1.1-service` + `com.android.nfc` 均 running，`nfc.initialized=true`，chip `0x41` / fw `11.01.18`；`svc nfc enable` 后 `mState=on`。feature 含 `android.hardware.nfc.hce` + `hcef`，HCE 硬件支持确认。`Default route: secure element`，但 HCE 服务列表为空（需装卡模拟 App 注册 AID 才激活路由）。
+- **指纹**：`android.hardware.biometrics.fingerprint@2.1-service` running，feature 声明有，但 `dumpsys biometrics` 无 sensor/enroll 记录 → 服务在、传感器未见响应，可用性待实机验证。
+- **蓝牙**：`bluetooth@1.0-service-qti` + `com.android.bluetooth` running，`state: ON`。
+- **GPS/GNSS**：`vendor.qti.gnss@2.0-service` + `qti_gnss_service` running；室内触发定位见 `GNSS_KPI_START/END`（引擎启动），`Gnss Location Data:: not valid` 系室内未搜到星，冷启动待户外验证。
+- **性能**：小核/大核 governor 均 `interactive`；小核 available governors 含 `conservative/ondemand/userspace/powersave/performance`，小核当前 1843MHz / 大核 1114MHz。电池 74% / 22°C 健康。
+- **Google 服务**：vanilla 版零 GMS（仅 4 个 AOSP cutout 包），可补 GApps。
+
+**NFC 卡模拟（门禁/公交）可行性真相**：
+- 硬件层完全支持——NFC 控制器 `0x41`（NXP）、固件 `11.01.18`，feature 声明 `android.hardware.nfc.hce` + `hcef`，系统 `/dev` 有 `qseecom`（高通 TrustZone 安全环境）+ `seemplog`，`dumpsys nfc` 显示 `Default route: secure element`。即 eSE/HCE 两条路都具备物理条件。
+- 但 **`mTechMask=0`、HCE 服务列表为空**：HCE 路由默认不激活，须由 App 注册 AID 才开启。这是 Android 正常设计，不是故障。
+- **现实结论**：门禁卡能否模拟，取决于门禁读头类型，不是纯软件问题——
+  - 若门禁是 **Mifare Classic / 纯 UID 卡**（老小区常见）：需模拟卡片 UID，Android 标准 HCE 做不到，须 root 下改 NFC 固件/hook（GSI 上风险极高，且 eSE 通常不开放写入）。
+  - 若门禁是 **CPU 卡 / 读 AID 的应用**（部分新门禁、公交）：HCE 可尝试，但需拿到卡片的 AID + APDU 交互脚本，且很多系统校验 SE 硬件而非 HCE。
+  - 公交卡基本依赖厂商 SE + 证书，HCE 无法凭空模拟。
+- 本机 `dumpsys nfc` 出现疑似 AID/密钥字串（已模糊处理），但无有效服务绑定。**不建议为门禁模拟 root hook NFC 固件**——投入产出比低，且可能触发 EDL。若确实要玩，先在备用机验证门禁类型，再决定是否在本机尝试。
+
+**GApps 安装成功（2026-12-12）**：vanilla GSI 补上完整 Google 服务，Play 商店实测可开、界面中文。
+
+- **镜像**：MindTheGapps-10.0.0-arm64（133.3MB，`arch=aarch64` / `version=29`，匹配 SDK 29）。archive.org 备份源 `MindTheGapps-10.0.0-arm64-20220224_161733.zip`，直连 ~250KB/s；用 curl 分 8 段并行下载再 `/bin/cat` 合并（`unzip -t` 校验通过）。
+- **⚠️ aria2 踩坑**：WorkBuddy 环境的 aria2c 1.37 有配置坑——`--proxy-method` 报 must be get/tunnel、`--conf-path=/dev/null` 报配置文件不存在，反复秒退。**改用 curl 分段并行**，稳。
+- **安装踩坑（关键，两条都踩了）**：
+  1. **路径坑**：phh GSI 是 system-as-root，`/`（rootfs，inode 2）与 `/system`（inode 69）是**不同目录**。framework 只扫描 `/system/priv-app`。第一次 `adb push` 到 `/priv-app` → 系统不认，包没注册。
+  2. **pm install 坑**：用 `pm install` 装 GMS apk 会装到 `/data/app` 成普通用户 app，缺签名级权限 → Play 商店启动崩 `SecurityException: reading GservicesProvider requires READ_GSERVICES`（`READ_GSERVICES` 是 prot=normal，`pm grant` 也拒："not a changeable permission type"）。**必须装成系统应用**。
+- **正确做法（已验证）**：
+  ```sh
+  adb root
+  # 卸载之前误装的普通版
+  for p in com.android.vending com.google.android.gms com.google.android.gsf \
+           com.google.android.googlequicksearchbox com.google.android.partnersetup \
+           com.google.android.feedback; do pm uninstall $p; done
+  magisk --unlock-blocks
+  mount -o rw,remount /
+  # 解压 zip，把 system/ 内容推到【/system/】而非 /
+  cd <extracted>/system && adb push ./ /system/
+  # 权限：目录 755；.sh 和无扩展名 755；其余 644；全部 root:root + system_file context
+  # 删除 /system/product/priv-app/Provision 避免 SetupWizard 冲突
+  mount -o ro,remount /
+  adb reboot
+  # 重启后 framework 自动扫描 /system/priv-app，codePath=系统路径，签名权限齐全
+  ```
+- **验收结果**：重启后 GMS 全家桶自动注册（`pm path com.android.vending` → `/system/priv-app/Phonesky/Phonesky.apk`）；8 个进程稳定（gms.persistent / gms / gservices / gapps / vending / 搜索 / PartnerSetup）；Play 商店 `com.google.android.finsky.unauthenticated.UnauthenticatedMainActivity` 正常 Resume，中文欢迎页 + 登录按钮完整显示，无崩溃。截图 `gapps/playstore-proof2.png`。Play 商店版本 15.2.67。
+- **未装**：SetupWizardPrebuilt / AndroidMigratePrebuilt / MarkupGoogle（可选，避免触发首次设置向导）。`PrebuiltExchange3Google` 用 pm install 时装失败（v2 签名被剥离），走系统应用路径不影响。
+- **root / 相机 / NFC 均未回退**：重启后 `adb root` 仍直通（`context=u:r:su:s0`），Open Camera 在，NFC `mState=on`。
+
 ## 十三、待办与遗留
 
 - [x] K2P Wi-Fi：已连接。SSID `K2P`，BSSID `82:8f:d4:79:c2:69`，5GHz（5220MHz），IP `172.16.11.36/21`，网关 `172.16.10.1`，DNS `114.114.114.114`，外网 ping 0% 丢包；网络代理 `172.16.14.227:12334`。
