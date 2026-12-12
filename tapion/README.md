@@ -461,11 +461,24 @@ i2c-msm-v2: NACK: slave not responding, ensure its powered   ← sensor 没供�
 - **未装**：SetupWizardPrebuilt / AndroidMigratePrebuilt / MarkupGoogle（可选，避免触发首次设置向导）。`PrebuiltExchange3Google` 用 pm install 时装失败（v2 签名被剥离），走系统应用路径不影响。
 - **root / 相机 / NFC 均未回退**：重启后 `adb root` 仍直通（`context=u:r:su:s0`），Open Camera 在，NFC `mState=on`。
 
+### 12.7 Android 11 GSI 跨两代一次点亮（phh v312，2026-12-12）
+
+Android 10 GApps 装成后继续向上冲，b 槽刷 phh v312 Android 11 GSI，**跨 2 代（vendor 仍是 Android 9）一次点亮，无 bootloop**。
+
+- **镜像**：phh v312 `system-roar-arm64-ab-vanilla.img.xz`（AOSP 11.0「roar」，2021-08-11 发布，490MB，解压 1.575GB，sparse 魔数 `3aff26ed`）。GitHub 直连/代理均 ~350KB/s 单线程，8 段并发下载。
+- **下载踩坑**：8 段中第 6 段中途断连只剩 31MB（应 61MB），合并后 `xz -t` 报 corrupt。**只补下坏的那一段**（`curl -r 起止`）再重新合并即可，不必整体重下。
+- **刷机**：`flash boot_b tapion_boot_b_stock.img` → `flash system_b system-roar-arm64-ab-vanilla.img`（4 片 56s）→ `erase vbmeta_b` → `format:ext4 userdata` → `set_active b` → `reboot`。首次开机 dexopt 慢，约 2 分钟才 `boot_completed=1`；二次重启 42s。
+- **身份**：Android 11 / SDK 30 / 安全补丁 2021-08-05 / b 槽 / `phhgsi_arm64_ab`（v312 build.prop 未继承 vendor 的 device 名，正常）。
+- **验收全过**：`adb root` 直通（`uid=0 context=u:r:su:s0`，userdebug/debuggable=1）；桌面 launcher3 QuickstepLauncher 正常；中文 `persist.sys.locale=zh-Hans-CN` 重启后生效（桌面"图库"等中文可见）；NFC `mState=on` + NXP HAL running；相机 Open Camera 1.56.2 后摄 ID:0 取景器出图、拍照 `IMG_20210811_083523.jpg` **4032×3016 全分辨率 2.39MB**，跨代无降级。
+- **⚠️ 限制**：v312 vanilla 解压后 1.575GB，`/system` 仅剩 **32MB**——**装不下 MindTheGapps**（需 ~234MB）。本代 GApps 放弃（Android 10 v222 上已实现完整 GApps，可随时回退）。若强要 GApps，改刷 v312 的 `gapps` 变体（743MB）。
+- **退路完好**：a 槽原厂 + boot_b stock 镜像（~/Downloads）+ phh v123/v222 镜像（本目录）三重载；`fastboot set_active a` 回原厂，重刷 v222 回 Android 10+GApps。
+- **证据**：`bq-x3/android11-desktop-proof.png`（中文桌面）、`camera-android11-proof.png`（取景器）、`camera-android11-shot.jpg`（4032×3016 实拍）。
+
 ## 十三、待办与遗留
 
 - [x] K2P Wi-Fi：已连接。SSID `K2P`，BSSID `82:8f:d4:79:c2:69`，5GHz（5220MHz），IP `172.16.11.36/21`，网关 `172.16.10.1`，DNS `114.114.114.114`，外网 ping 0% 丢包；网络代理 `172.16.14.227:12334`。
 - [x] 整机分区离线备份（方向 1）：`dumps/partitions/`，64 分区 + 双 GPT，清单 `MANIFEST.sha256.txt`；仅排除 userdata。
-- [x] GSI 实测（方向 3）：Android 9 / phh v123 vanilla 点亮，中文 / ADB / Wi-Fi 持久化；Android 14 跨代 bootloop。详见第十二节。
+- [x] GSI 实测（方向 3）：Android 9 / phh v123 vanilla 点亮，中文 / ADB / Wi-Fi 持久化；Android 10 / v222 一次点亮 + GApps 装成；Android 11 / v312 跨两代一次点亮（相机 4032×3016，system 仅剩 32MB 装不下 GApps）；Android 14 跨五代 bootloop（预期内）。详见第十二节 12.6/12.7。
 - [x] 相机：左侧 Safety Switch 拨到第 1 档 Normal → Open Camera 前后摄出图 + 4032×3016 JPEG 拍照成功（见 12.4）。
 - [x] Magisk 普通 shell root 修复：GSI 预置老 `/system/xbin/su` 触发 Magisk"异常状态"→ 拒绝所有 su。三步修复：① `magisk --unlock-blocks` + `mount -o rw,remount /`（本机 / 即 system），备份后 `rm /system/xbin/su`；② Magisk app 弹"修复运行环境"点确定（重装+重启）；③ 超级用户标签把 `[SharedUID] Shell` 开关打开。最终 `su -c id` → `uid=0(root) context=u:r:magisk:s0`。
 - [ ] secure fork 锁机逻辑离线分析（方向 2）。
