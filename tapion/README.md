@@ -616,3 +616,33 @@ ea_set <dst> security.selinux "u:object_r:system_file:s0\0"   # SELinux context
 - [x] Magisk 普通 shell root 修复：GSI 预置老 `/system/xbin/su` 触发 Magisk"异常状态"→ 拒绝所有 su。三步修复：① `magisk --unlock-blocks` + `mount -o rw,remount /`（本机 / 即 system），备份后 `rm /system/xbin/su`；② Magisk app 弹"修复运行环境"点确定（重装+重启）；③ 超级用户标签把 `[SharedUID] Shell` 开关打开。最终 `su -c id` → `uid=0(root) context=u:r:magisk:s0`。
 - [ ] secure fork 锁机逻辑离线分析（方向 2）。
 - [ ] Magisk App 提示可升 30.6：建议保持 29.0；若升级需重新走"修补文件"流程并备份当前镜像。
+
+### 12.11 榨干最后 500MB：镜像撑满物理分区 + sparse 刷写（2026-12-12）
+
+**动机**：12.10 把 filesystem 从 1.66GB 扩到 1.98GB（520000 块），但 system 物理分区实为 **2684354560 字节 = 655360 块（2.5GB）**，中间还躺着 **135360 块 ≈ 529MB** 没吃。用户原话「整机才 64GB，能折腾的话也折腾起来」——继续挖。
+
+**① 满格 resize（本地 CPU，零积分）**
+```sh
+E=/usr/local/Cellar/e2fsprogs/1.47.4/sbin
+cp system-squeak-arm64-ab-vanilla.img system-squeak-arm64-ab-vanilla.img.pre-full   # 第四重退路
+$E/e2fsck -fn system-squeak-arm64-ab-vanilla.img
+$E/resize2fs system-squeak-arm64-ab-vanilla.img 655360    # 4K块，2.5GB 物理满格
+$E/e2fsck -fy system-squeak-arm64-ab-vanilla.img
+```
+- 结果：空闲块 **32025（125MB）→ 167249（653MB）**，翻了 5 倍多；文件变 2.5GB raw。
+
+**② 绕开 macOS fastboot 的 2GB 魔咒 → sparse 路线**
+- 12.10 踩过：raw 镜像 2.46GB 刷写报 `Failed reading from system_b`。这次 2.5GB 更大，必须转 sparse。
+- `img2simg` 就在 `/usr/local/bin`（和 `simg2img` 一起）。转换后 sparse 只有 **1.8GB**，过了 2GB 红线。
+- **无损验证**：`simg2img` 回读成 raw，完整 md5 与源镜像一致（`f3b324c922148a7a9aadfe12e3779901`）——sparse 转换零损失。
+- 刷写：`fastboot flash system_b system-squeak-full.sparse.img`，4 片 sparse 全部 OKAY，48.9 秒完成。
+- 警告 `skip copying system_b image avb footer due to sparse image` 属正常（本机一贯 erase vbmeta，不依赖 AVB footer）。
+
+**③ 意外：bootloader 卡在 fastboot 假死（未解决，待物理断电）**
+- `fastboot continue` / `fastboot reboot` 指令能发出（显示 `Resuming boot` / `Rebooting`），但设备反复回到 fastboot，`getvar` 全部空返回，`fastboot devices` 仍能见到。
+- 排查排除项：电量 100% + USB 供电正常、两台 Android 设备（MI 5s Plus 旁观者）曾抢 USB 通道（已 adb kill-server 清场）、所有残留 fastboot 进程已 pkill。
+- 定性：**bootloader 层假死，软件放行指令执行不了**，需物理长按电源 20 秒断电唤醒。
+- **验收未完成**，不虚报。刷写数据本身 md5 无损已确认，退路四重完好（a 槽原厂 / boot_b stock / `.orig` / `.pre-full` / `.resized-nogapps`）。
+- 待用户物理断电重启后补验收：期望 `df -h /` 总量约 2.3G、可用约 600MB。
+
+**意义**：即使 A13 暂时上不去，把 system 撑到物理满格也为后续大体积 GSI（A13 GSI 普遍 2GB+）铺好了路，属于零风险、零积分的基础设施升级。
