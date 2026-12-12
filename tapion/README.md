@@ -515,11 +515,52 @@ Android 10 GApps 装成后继续向上冲，b 槽刷 phh v312 Android 11 GSI，*
 - **借鉴结论**：tapion 的 `ro.treble.enabled=true`、`namespace.default.isolated=true`、`ro.vndk.version=28`（锁定 A9）。"换更新 vendor"这条路对 tapion 是断的——BQ 破产、OTA 域名下线，没有更新的官方 vendor 可用。vendor 路线已到尽头。
 - **总判**：A12 静态分区测试是验证本机上限的最直接方式；A16/A13 的 hope 应寄托在内核而非 vendor。
 
+### 12.9 Android 12 GSI 跨三代一次点亮（phh v416，2026-12-12）
+
+在 A11 基础上继续验证本机上限：b 槽刷 phh **v416** `system-squeak-arm64-ab-vanilla.img.xz`（AOSP 12，vendor 仍是 Android 9），**跨 3 代一次点亮，无 bootloop**。这是 phh 项目最后一代（A12.1 后停更），也是静态分区下 tapion 能舒服运行的最高版本。
+
+**镜像与下载**
+
+- 镜像：v416 `system-squeak-arm64-ab-vanilla.img.xz`，下载 578MB，解压 **1.8GB**。
+- **格式差异**：与 A9/A10/A11 的 sparse 镜像（`3aff26ed`）不同，v416 是 **raw ext4**（`file` 识别 `ext2/ext3/ext4 filesystem`，superblock magic `0xef53` 在偏移 1080，文件系统约 1.7GB）；fastboot 两种格式通吃，无需转换。
+- 下载：代理 `172.16.14.227:12334` 8 段并行时 4 段被挤断，改**串行补段**（`--retry 3`）成功；合并 606191932 字节，`xz -t` 通过。教训：代理并发 8 路不稳，坏段串行补比并行重下快。
+
+**刷机步骤（与 A11 完全一致）**
+
+```sh
+adb reboot bootloader
+fastboot flash boot_b tapion_boot_b_stock.img   # 原厂 stock boot
+fastboot flash system_b system-squeak-arm64-ab-vanilla.img
+fastboot erase vbmeta_b
+fastboot format:ext4 userdata
+fastboot set_active b
+fastboot reboot
+```
+system_b 69 秒刷完，**48 秒开机完成**（比 A11 的 2 分钟 dexopt 还快）。
+
+**验收结果（全过）**
+
+| 项目 | 结果 |
+|---|---|
+| 系统身份 | Android **12** / SDK **32** / 补丁 2022-07-05 / b 槽 / `phhgsi_arm64_ab` |
+| root | `adb root` 直通，`uid=0 context=u:r:su:s0` |
+| 桌面 | launcher3 QuickstepLauncher 正常 |
+| 服务 | camera-provider + cameraserver + NXP NFC HAL + zygote64 全 running |
+| 中文 | `persist.sys.locale=zh-Hans-CN`，重启后保持 |
+| 相机 | Open Camera 1.56.2 后摄 ID:0 出图 + 拍照 **IMG_20221109_224522.jpg，4032×3016 / 2.2MB**（跨 3 代零降级）；前后摄切换无 A9 的 EVICT/REJECT 雷区 |
+| 二次启动 | 45 秒开机，中文/root 保持，稳定 |
+
+**限制与结论**
+
+- `/system` 同样只剩 **32MB**（99% 占用）——phh 把文件系统做小塞进 2.5GB 分区、系统本体撑满，A11/A12 同病。GApps（234MB）依然装不下，静态分区下无解（在线 resize 已被 A11 证伪，见 12.8）。
+- **内核 4.4.153 是 A13+ 的硬墙**（行业门槛 A13≥4.14、新版 GSI≥4.19），tapion 无第三方内核维护。A12 是本机在静态分区 + 现有内核下能稳定运行的最高版本，也是"新系统可玩性"与"折腾成本"的最优平衡点。
+- 退路三重叠加完好：a 槽原厂、`tapion_boot_b_stock.img`、v123/v222/roar/A12 全系镜像。
+
 ## 十三、待办与遗留
 
 - [x] K2P Wi-Fi：已连接。SSID `K2P`，BSSID `82:8f:d4:79:c2:69`，5GHz（5220MHz），IP `172.16.11.36/21`，网关 `172.16.10.1`，DNS `114.114.114.114`，外网 ping 0% 丢包；网络代理 `172.16.14.227:12334`。
 - [x] 整机分区离线备份（方向 1）：`dumps/partitions/`，64 分区 + 双 GPT，清单 `MANIFEST.sha256.txt`；仅排除 userdata。
-- [x] GSI 实测（方向 3）：Android 9 / phh v123 vanilla 点亮，中文 / ADB / Wi-Fi 持久化；Android 10 / v222 一次点亮 + GApps 装成；Android 11 / v312 跨两代一次点亮（相机 4032×3016，system 仅剩 32MB 装不下 GApps）；Android 14 跨五代 bootloop（预期内）。详见第十二节 12.6/12.7。
+- [x] GSI 实测（方向 3）：Android 9 / phh v123 vanilla 点亮，中文 / ADB / Wi-Fi 持久化；Android 10 / v222 一次点亮 + GApps 装成；Android 11 / v312 跨两代一次点亮；Android 12 / v416 跨三代一次点亮（raw ext4 镜像，相机 4032×3016 零降级，45s 二次启动）；A11/A12 均 system 仅剩 32MB 装不下 GApps；Android 14 跨五代 bootloop（预期内）。详见第十二节 12.6/12.7/12.9。
 - [x] 相机：左侧 Safety Switch 拨到第 1 档 Normal → Open Camera 前后摄出图 + 4032×3016 JPEG 拍照成功（见 12.4）。
 - [x] Magisk 普通 shell root 修复：GSI 预置老 `/system/xbin/su` 触发 Magisk"异常状态"→ 拒绝所有 su。三步修复：① `magisk --unlock-blocks` + `mount -o rw,remount /`（本机 / 即 system），备份后 `rm /system/xbin/su`；② Magisk app 弹"修复运行环境"点确定（重装+重启）；③ 超级用户标签把 `[SharedUID] Shell` 开关打开。最终 `su -c id` → `uid=0(root) context=u:r:magisk:s0`。
 - [ ] secure fork 锁机逻辑离线分析（方向 2）。
