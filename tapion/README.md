@@ -714,7 +714,6 @@ $E/e2fsck -fy lineage-20.0-20251021-UNOFFICIAL-arm64_bvN.img
 **③ 刷写成功，bootloader 假死（同 12.11 老剧本）**
 - `fastboot flash system_b lineage-20-bvN-full.sparse.img` 5 片全 OKAY，53.5s；`erase vbmeta_b`；`reboot`。
 - 放行后设备弹回 fastboot，`getvar` 全空、`reboot`/`continue` 指令能发但执行不了 → bootloader 层假死，需物理长按电源 20 秒断电（上次 A12 满格同症状，断电即愈）。
-- **验收未完成，不虚报**。数据刷写完整无损已验，退路三重完好（`.pre-expand` / 原始 `.gz` / A12 满格镜像）。
-- 待用户物理断电重启后补验收：期望 `df -h /` 可用约 480MB。
+- **✅ 验收通过（用户物理断电重启后）**：`df -h /` 总量 **2.4G**、可用 **471MB**（精确 482288 KB）、使用率 82%；A13 / b 槽 / `boot_completed=1`，6 个关键服务在，`zh-Hans-CN` 中文就位。从 16MB → 471MB，半句容量刨出。退路三重完好（`.pre-expand` / 原始 `.gz` / A12 满格镜像）。
 
 **意义**：再次证明「系统撑满但物理有空」是可挖的矿——resize2fs 扩大是安全操作（不像缩小受 inode 表铁壁限制）。挖到的 ~480MB 正好够 debugfs 内嵌 GApps。
