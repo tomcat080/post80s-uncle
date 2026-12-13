@@ -646,3 +646,51 @@ $E/e2fsck -fy system-squeak-arm64-ab-vanilla.img
 - 待用户物理断电重启后补验收：期望 `df -h /` 总量约 2.3G、可用约 600MB。
 
 **意义**：即使 A13 暂时上不去，把 system 撑到物理满格也为后续大体积 GSI（A13 GSI 普遍 2GB+）铺好了路，属于零风险、零积分的基础设施升级。
+
+### 12.12 路线 A 成功：4.4.153 原内核直上 Android 13（2026-12-13）⭐历史性突破
+
+**结论先行**：A13 GSI 在 **不动 boot_b、保留 4.4.153-perf+ 原内核** 的前提下成功点亮并稳定运行。**「内核墙」判断被证伪**——至少对 Andy Yan 的 TrebleDroid(td) 系 GSI，4.4 内核完全够用。tapion 的天花板从 A12 一举抬到 **A13**。
+
+**① 镜像选择（用户自行下载，960MB 压缩）**
+- 文件：`lineage-20.0-20251021-UNOFFICIAL-arm64_bvN.img.gz`（996480399 字节）
+- 变体解读：`bvN` = A/B + **vanilla（无 GApps）** + 无 root，`td` = TrebleDroid 系（对老内核/老 vendor 有兼容处理）
+- 上次踩坑的 `bgN-vndklite-signed` 已弃用（超分区 131MB + inode 表下限不可破，见补记文档）
+- 解压后 raw ext4 = 2242465792 字节 = 538818 块 × 4KB = **2.055GiB**，物理分区 655360 块（2.5GiB），**天生装得下、无需任何镜像手术**
+
+**② 刷写（sparse 分段绕过 macOS 2GB 魔咒）**
+```sh
+gunzip -k lineage-20.0-20251021-UNOFFICIAL-arm64_bvN.img.gz
+img2simg lineage-20.0-20251021-UNOFFICIAL-arm64_bvN.img lineage-20-bvN.sparse.img
+# sparse 2.056GB，分 5 片，每片 ~524MB
+fastboot flash system_b lineage-20-bvN.sparse.img    # 5/5 全 OKAY，80.6s
+fastboot erase vbmeta_b                               # 关 AVB
+fastboot reboot
+```
+- 关键澄清：macOS fastboot 的 2GB 限制只卡**单文件读取**，sparse 分段后每片 524MB，2GB+ 镜像照样刷得进。上次 bgN 卡 2.4GB sparse 是因为数据塞满、稀疏化无效；这次 vanilla 数据少，但 sparse 仍 2.056GB——**真相是分段本身绕过了限制，与稀疏率无关**。
+- sparse 头：`magic=ed26ff3a total_blks=547477 chunks=89`（逻辑 2.088GiB）。刷写警告 `skip copying avb footer due to sparse image` 属正常。
+- **三台设备同挂 USB 未再假死**：本次未 kill-server，直接 `adb -s ad75c25f reboot bootloader`，fastboot 只认 b 槽设备，干净放行。上次的假死教训是反复 continue/reboot 叠加多个 fastboot 进程导致，非多设备本身。
+
+**③ 验收（全部通过）**
+| 项目 | 结果 |
+|---|---|
+| 系统 | LineageOS 20 / Android 13 / SDK 33 / `lineage_arm64_bvN-userdebug` |
+| 内核 | `4.4.153-perf+`（原内核，未换） |
+| 槽位 | b |
+| locale | `zh-Hans-CN` 中文已就位 |
+| 包 | 20 个 Google/LineageOS 包 |
+| 服务 | cameraserver / nfc / zygote64 / surfaceflinger 共 6 项在 |
+| NFC | `android.hardware.nfc.hce` 刷卡能力在 |
+| 稳定性 | 开机 1min+ 二次确认 `boot_completed=1` 不跳水 |
+| 空间 | `df /` 2.0G 用满剩 16MB（bvN 紧凑镜像，正常；塞 GApps 走 debugfs 内嵌） |
+
+**④ 重大认知修正：eBPF 不是死墙**
+- 侦察时 `CONFIG_BPF=y` 但 `CONFIG_BPF_SYSCALL is not set`，曾判定「A13 init 加载 `/system/etc/bpf/*.o` 会 ENOSYS → bootloop」。
+- **实测打脸**：系统正常点亮、服务齐全。说明 td GSI 内置了 eBPF 缺失的兼容处理（或 A13 对老内核有 fallback 路径）。**上一轮的"判死刑"结论作废**。
+- 结合同门 X2/X2 Pro 官方 4.4 内核跑 A13 的先例，结论坐实：**4.4 内核可撑 A13，真正的门槛是 GSI 兼容性而非内核版本本身**。
+
+**⑤ 后续可玩**
+- A13 上 GApps：bvN 无 GApps，可用 A12 验证过的 debugfs 手法把 MindTheGapps 13 内嵌（需先腾空间，2.0G 已塞满）
+- A14 试探：同法刷 `lineage-21` td GSI 试亮，继续摸天花板
+- 回退：a 槽原厂 + A12 满格镜像（`.pre-full`）+ 本次 `.gz` 原件全在
+
+**意义**：这是 tapion 折腾史的里程碑——从「A12 是山顶」到「A13 稳如老狗」，仅靠换 GSI、不动内核。路线 B（4.19 内核移植）降级为「仅在冲 A14+ 失败时才考虑」。

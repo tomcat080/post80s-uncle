@@ -116,7 +116,7 @@ adb shell getprop ro.boot.slot_suffix    # 当前 b 槽
 
 ## 五、待办
 
-- [ ] 路线 A：确认 ro.treble.enabled / eBPF backport，下载 A13 GSI 试亮（最快验证内核墙真伪）
-- [ ] 本轮 500MB 挖矿：设备硬断电重启后验收 df 空间（见 README 12.11）
-- [ ] 路线 B 仅在路线 A 失败且决定长期投入时启动
+- [x] 路线 A：**已成功（2026-12-13）**！4.4.153 原内核 + Andy Yan td A13 GSI 点亮，`boot_completed=1` 稳定。内核墙证伪，eBPF 缺失未致 bootloop（td GSI 有兼容）。见 README 12.12
+- [x] 500MB 挖矿验收通过：断电重启后 `df /` 可用 637MB（见 README 12.11）
+- [ ] 路线 B（4.19 移植）：路线 A 已成功，降级为「仅冲 A14+ 失败时才考虑」
 - [ ] 源码仓库备份到知识库（用户已提过「最后备份」）
