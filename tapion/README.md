@@ -717,3 +717,47 @@ $E/e2fsck -fy lineage-20.0-20251021-UNOFFICIAL-arm64_bvN.img
 - **✅ 验收通过（用户物理断电重启后）**：`df -h /` 总量 **2.4G**、可用 **471MB**（精确 482288 KB）、使用率 82%；A13 / b 槽 / `boot_completed=1`，6 个关键服务在，`zh-Hans-CN` 中文就位。从 16MB → 471MB，半句容量刨出。退路三重完好（`.pre-expand` / 原始 `.gz` / A12 满格镜像）。
 
 **意义**：再次证明「系统撑满但物理有空」是可挖的矿——resize2fs 扩大是安全操作（不像缩小受 inode 表铁壁限制）。挖到的 ~480MB 正好够 debugfs 内嵌 GApps。
+
+### 12.14 A13 内嵌 GApps 成功：debugfs 手术再下一城（2026-12-13）⭐
+
+**动机**：用户要给 A13 补上 Google 服务。A13 的 bvN 是 vanilla 纯净版，只有 1 个 Google 相机包，无 Play 商店/GMS。12.13 已把 filesystem 撑到物理满格，腾出 471MB——正好够塞 GApps。
+
+**① 选包：用现成的 MindTheGapps 10（不下载）**
+- 目录里只有 `gapps/MindTheGapps-10.0.0-arm64.zip`（A10 时代），没有 GApps 13 包。
+- 判断：GApps 10 的 GmsCore 是 19.2.75（2019），但 ABI=arm64 匹配、签名权限 XML 自带、A12 上已用同包内嵌成功——**值得一试，副本验证即可，无需下载**。
+- 解包结构：23 目录 + 27 文件，合计 234.4MB（GmsCore 100MB / Velvet 77MB / Phonesky 31MB 为三大件）。
+
+**② debugfs 内嵌（复用 12.10 手艺，副本全流程验证）**
+```sh
+E=/usr/local/Cellar/e2fsprogs/1.47.4/sbin
+cp lineage-20.0-20251021-UNOFFICIAL-arm64_bvN.img /tmp/a13-gapps-test.img
+$E/debugfs -w /tmp/a13-gapps-test.img < /tmp/gapps-debugfs.cmd   # 217条命令
+$E/e2fsck -fy /tmp/a13-gapps-test.img
+```
+- A13 是 **system-as-root**，但 GApps 仍落 `/system/priv-app`（探镜像确认该目录存在且为空，非 `/priv-app`）。
+- 坑：debugfs `mkdir` 不支持 `-p`，必须逐层建；`/system` 下顶层目录（app/priv-app/etc/framework/lib/lib64/addon.d）已存在，需跳过。
+- 每文件五步：`write` + `sif mode 0100644`（类型位）+ `sif uid/gid 0` + `ea_set security.selinux "u:object_r:system_file:s0\0"`；目录用 `040755`。
+- e2fsck 全 5 遍 clean（7985/9600 files，590638/655360 blocks）；三个核心 APK 镜像内 MD5 与本地逐一吻合。
+- 结果：空闲 124668 → 64722 块（吃 234MB，剩 253MB）。
+
+**③ sparse 刷写 + 一次成功（这次没假死）**
+- `img2simg` → 2.2514GiB sparse，回读 md5 一致（`f52452af…`）。
+- `fastboot flash system_b` 5 片全 OKAY、65.6s；`erase vbmeta_b`；`fastboot reboot`。
+- **关键**：这次 reboot 报 `GetVar Variable Not found` 后弹回 fastboot，`pkill -9 -f fastboot` 清场 + 单次 reboot 即 OKAY 放行——印证 12.12 判断：假死是多个 fastboot 进程叠加所致，非刷写问题。GApps 首次扫描 45 秒开机。
+
+**④ 验收（全过）**
+| 项目 | 结果 |
+|---|---|
+| GMS 包注册 | 12 个 Google 包（此前仅 1 个） |
+| Play 服务 | `com.google.android.gms` → `/system/priv-app/PrebuiltGmsCore` ✅ |
+| Play 商店 | `com.android.vending` → `/system/priv-app/Phonesky` ✅ |
+| Google 搜索 | `com.google.android.googlequicksearchbox` → Velvet ✅ |
+| GSF | `com.google.android.gsf` → GoogleServicesFramework ✅ |
+| Play 商店启动 | `AssetBrowserActivity` 成功，中文欢迎页 + 登录按钮，进程常驻不崩 |
+| 崩溃 | 当前时间零 FATAL（logcat 里的 10-22 异常是包构建时的历史残留） |
+| 空间 | `df /` 剩 **237MB**（471→237，吃 234MB，账本吻合） |
+| 证据 | `gapps/playstore-a13-proof.png` |
+
+**结论**：GApps 10 完全兼容 A13 td GSI——**A13 + GApps = tapion 在 2.5G 分区下的满配终点**。剩余 237MB 是安全垫，A14 若上（本体 ~2.4G）则 GApps 无处安放，需权衡。
+
+**回退**：`lineage-20-bvN.img.pre-gapps`（内嵌前满格纯净版）+ 原始 `.gz` + a 槽原厂 + A12 满格镜像，四重退路完好。
