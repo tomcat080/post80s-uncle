@@ -694,3 +694,27 @@ fastboot reboot
 - 回退：a 槽原厂 + A12 满格镜像（`.pre-full`）+ 本次 `.gz` 原件全在
 
 **意义**：这是 tapion 折腾史的里程碑——从「A12 是山顶」到「A13 稳如老狗」，仅靠换 GSI、不动内核。路线 B（4.19 内核移植）降级为「仅在冲 A14+ 失败时才考虑」。
+
+### 12.13 A13 再挖「半句容量」：filesystem 撑到物理满格（2026-12-13）
+
+**动机**：用户点破——A13 的 `df /` 显示 2.0G 用满仅剩 16MB，但那是 bvN 紧凑镜像的 filesystem（538818 块 = 2.055GiB）自己画的小圈；物理分区 system_b 实为 655360 块（2.5GiB），中间 117098 块 ≈ 455MB 压根没纳入 fs。用户原话「咱之前说的我的半句容量」（半 G 容量）——继续挖。
+
+**① 离线扩大（本地 CPU，零积分）**
+```sh
+E=/usr/local/Cellar/e2fsprogs/1.47.4/sbin
+cp lineage-20.0-20251021-UNOFFICIAL-arm64_bvN.img lineage-20-bvN.img.pre-expand   # 退路
+$E/resize2fs lineage-20.0-20251021-UNOFFICIAL-arm64_bvN.img 655360
+$E/e2fsck -fy lineage-20.0-20251021-UNOFFICIAL-arm64_bvN.img
+```
+- 结果：块数 **538818 → 655360**（物理满格），空闲 **8236 块（32MB）→ 124668 块（487MB）**，比预估的 455MB 还多。e2fsck clean。
+
+**② sparse 无损验证**
+- `img2simg` → 2.056G sparse（5 片），`simg2img` 回读完整 md5 与源一致（`9cc6b79fca95cf4357c14bfee67f71dc`）。
+
+**③ 刷写成功，bootloader 假死（同 12.11 老剧本）**
+- `fastboot flash system_b lineage-20-bvN-full.sparse.img` 5 片全 OKAY，53.5s；`erase vbmeta_b`；`reboot`。
+- 放行后设备弹回 fastboot，`getvar` 全空、`reboot`/`continue` 指令能发但执行不了 → bootloader 层假死，需物理长按电源 20 秒断电（上次 A12 满格同症状，断电即愈）。
+- **验收未完成，不虚报**。数据刷写完整无损已验，退路三重完好（`.pre-expand` / 原始 `.gz` / A12 满格镜像）。
+- 待用户物理断电重启后补验收：期望 `df -h /` 可用约 480MB。
+
+**意义**：再次证明「系统撑满但物理有空」是可挖的矿——resize2fs 扩大是安全操作（不像缩小受 inode 表铁壁限制）。挖到的 ~480MB 正好够 debugfs 内嵌 GApps。
