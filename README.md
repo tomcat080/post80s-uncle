@@ -122,7 +122,7 @@ images/                     # 只放跨项目复用的素材
 - **POCO F1 / iOS 16**：启动镜像（shim boot.img ×4）+ AKS 内核走 [Release poco-f1-ios16-boot-v1](https://github.com/tomcat080/post80s-uncle/releases/tag/poco-f1-ios16-boot-v1)，附 `SHA256SUMS.txt`。
   - 音频/WiFi 封存后另发 [aud_stable](https://github.com/tomcat080/post80s-uncle/releases/tag/poco-f1-ios16-aud-stable-v1)：`sweetwlan=0`，不启动音频 stage；sha256 `b7475097…`，含 `SHA256SUMS.txt`。
   - 12.1GB 根文件系统与 21.4GB raw 镜像**不进 GitHub**（单文件上限 2GB，且体积/带宽不划算），冷备在 `rock-tom@172.16.14.177:~/backups/beryllium-poco-f1-ios16-20261119/`（67GiB / 165 文件，SHA 逐件核对通过）；重建方法见 [ios16/docs/04](poco-f1/ios16/docs/04-内核重建通道.md)。
-- **Fire HD 8 2018（karnak）**：840 MB LOS24 ROM 不重复托管，直接引用原编译者 `sonseh` 的 [GitHub 仓库](https://github.com/sonseh/fire-hd8-karnak-lineage) 与 [24.0-20261212 Release](https://github.com/sonseh/fire-hd8-karnak-lineage/releases/tag/24.0-20261212)；amonet、mtk-su 和应用 APK 等小型原始包已归档在 [`fire-hd8-karnak/artifacts/`](fire-hd8-karnak/artifacts/)。646 MiB TWRP 数据备份与 207 MiB 完整工作目录归档已上传到[私有备份仓库 Release](https://github.com/tomcat080/fire-hd8-karnak-backup/releases/tag/fire-hd8-karnak-data-20261214)，公开仓库只保留元数据和哈希。
+- **Fire HD 8 2018（karnak）**：840 MB LOS24 ROM 不重复托管，直接引用原编译者 `sonseh` 的 [GitHub 仓库](https://github.com/sonseh/fire-hd8-karnak-lineage) 与 [24.0-20261212 Release](https://github.com/sonseh/fire-hd8-karnak-lineage/releases/tag/24.0-20261212)；amonet、mtk-su 和应用 APK 等小型原始包已归档在 [`fire-hd8-karnak/artifacts/`](fire-hd8-karnak/artifacts/)。646 MiB TWRP 数据备份、207 MiB 完整工作目录归档与 53 MiB LOS24 可访问数据备份已上传到[私有备份仓库 Release](https://github.com/tomcat080/fire-hd8-karnak-backup/releases/tag/fire-hd8-karnak-data-20261214)，公开仓库只保留元数据和哈希。
 
 ## 关于这些记录
 

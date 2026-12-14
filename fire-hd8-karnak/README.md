@@ -272,11 +272,14 @@ adb connect 172.16.11.97:5555
 - mtk-su：`r18`、`r19`、`r20`
 - 应用商店：华为初始 APK、OPPO 32 位旧包、OPPO arm64-only 新包
 
-840 MB LOS ROM 不重复上传，可从原编译者 Release 下载；646 MiB TWRP 数据备份和 207 MiB 完整工作目录归档已上传到**私有 GitHub Release**：
+840 MB LOS ROM 不重复上传，可从原编译者 Release 下载；646 MiB TWRP 数据备份、207 MiB 完整工作目录归档和 53 MiB LOS24 可访问数据备份已上传到**私有 GitHub Release**：
 
 - 私有备份仓库：<https://github.com/tomcat080/fire-hd8-karnak-backup>
 - Release：<https://github.com/tomcat080/fire-hd8-karnak-backup/releases/tag/fire-hd8-karnak-data-20261214>
 - 发布元数据、哈希和上传脚本：[`backup-release/`](backup-release/)
+- LOS24 阶段备份说明：[`backup-release/accessible-backup-20261214.md`](backup-release/accessible-backup-20261214.md)
+
+当前 fastboot 为锁定状态，不能直接 `fastboot boot/flash recovery`；若后续要补 TWRP 全分区镜像或清数据刷 GApps，需要重新 CLK 短接进入 amonet hacked fastboot。
 
 哈希、原路径和说明见 [`manifest/large-artifacts.md`](manifest/large-artifacts.md)。
 

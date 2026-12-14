@@ -15,8 +15,11 @@
 |---|---:|---|
 | `twrp-data-data.tar.gz` | 677,477,209 字节（约 646 MiB） | `5451ec280c7007771bb0e0e31b497b4e67aa6468965dc204bd141f3c3cb82c76` |
 | `fire-hd8-karnak-workdir-excl-rom-and-data-20261214.tar.gz` | 216,694,316 字节（约 207 MiB） | `6ae9fa2604327579c45fda213ec27797ffaca94574aba96c28c8829190b1f302` |
+| `fire-hd8-karnak-accessible-backup-20261214.tar.gz` | 55,177,907 字节（约 53 MiB） | `241b5f2f96aa194f2309a67a63e912884fc1c44a22aeec0d1dbf9ac00322cf9e` |
 | `SHA256SUMS.release.txt` | 234 字节 | 见 Release 资产摘要 |
 | `SHA256SUMS.source.txt` | 137,540 字节 | `24a78cddfc5a22ba4f3c92fdf7607bec8a8c7830159f17a2e77a6bde71d9105b` |
+
+`fire-hd8-karnak-accessible-backup-20261214.tar.gz` 是 LOS24 阶段的可访问数据备份，包含 `/sdcard` 回传（96 个文件）、当前包列表/属性、ROM 哈希和备份说明。它不是 TWRP 全分区镜像；当时 fastboot 处于锁定状态，`fastboot boot/flash recovery` 被拒绝，`adb/fastboot reboot recovery` 也回到系统。若需要完整 TWRP 分区镜像，需重新 CLK 短接进入 amonet hacked fastboot。
 
 工作目录归档包含 971 个源文件，排除：
 

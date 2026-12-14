@@ -1,5 +1,5 @@
 2e44411f1684834d40759c65dfe470ce5cec2c8aac2ffc94f77791d2328eb784  ./.gitignore
-9825e71c0698543d71f18596d25c1aaa638c733183949041a358e1b4331262f0  ./README.md
+e3701f9c9570d0f39d38ab7b971fb083680e9089094b98fada6b3efd05704730  ./README.md
 519a602dda186e2ab576d661852cea7b81e57d15fcefd8c962d909cc24c6a147  ./app-store-screenshots/appgallery-after-agree-20261214-204051.png
 385160deaf927730acfef85aa2712c8943077e6531d9fca1c81e705e5a6fd6a2  ./app-store-screenshots/hms-done-20261214-204815.png
 51c1bb4849efef6559bdf993dce286fe5d08d2c6a9c85630a9f27327e79b75fc  ./app-store-screenshots/latest-home-20261214-204311.png
@@ -49,9 +49,12 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./backup-metad
 faf64aeca01c311b01dba902be84616f0233c0a82722ec2e6c9f86ca56900101  ./backup-metadata/sdcard/Android/data/com.audible.application.kindle/files/Audible.log
 f378f9bcec9a5a031eb5200bac7de955dc725fc74abe97df1428f60da99083a8  ./backup-metadata/sdcard/Android/data/com.audible.application.kindle/files/AudibleLph.log
 0c9e97550a20fd39d293982cf2fd0d74641bc1d480ee8ddd9d0d7a2ae7e11436  ./backup-metadata/third-party-apk-paths.txt
-8f46f47bcd5b464cbb606aa72fa4de7b05d6b258740e9e23f6966612d03d1f33  ./backup-release/README.md
+0e028f50bd74a22e524c13d7c2e835ebb9ea437e8a4fce03293bea01ebdfd842  ./backup-release/README.md
+c9287457b3170b77ea7bc9f2948a1f340918d7a3512ffcea3e1dca84534211af  ./backup-release/SHA256SUMS.accessible.txt
 d8595adeaaa40e319c834c155419a64e9c8ebb3437c0a9301e71a6e5ec3050e1  ./backup-release/SHA256SUMS.release.txt
 24a78cddfc5a22ba4f3c92fdf7607bec8a8c7830159f17a2e77a6bde71d9105b  ./backup-release/SHA256SUMS.source.txt
+cb869aa39af432d901ba0f0c425ac9ab11d12e471686a830ce90ae83712f5b80  ./backup-release/accessible-backup-20261214.md
+8a65340c1e3af332b43a78c5b50b3700481ffd2d1374fd21e5181089a1d580ed  ./backup-release/accessible-backup-release-asset.json
 844c820c446da65ed1051dedc64f0a43317da833414bb1af31f1a5ea14ee4d49  ./backup-release/release-notes.md
 188cbbd1c19bc23e87b61d8005ac15c294ba48c815abdac1b794560282207fb8  ./backup-release/release.json
 4a857b3b38dde4006f5670c8eb2d7ccaa1bcb5ccd1b3e418281fd450f507344b  ./backup-release/upload-release.sh
