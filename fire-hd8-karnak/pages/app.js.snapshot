@@ -1,0 +1,664 @@
+/* ============================================================
+ * 站点数据 —— 想加项目/工具，改下面两个数组即可，无需动 HTML。
+ * 每个项目字段：slug 网址标识 / title 标题 / tag 大标签 / desc 简介
+ *              tags 小标签数组 / hw 硬件 / status 状态
+ *              detail 详情页（可选）：intro / specs / steps / fixes / links
+ *   steps[]  : { date, title, body, img?, caption?, wantImg? }
+ *   fixes[]  : { date, body }
+ *   links[]  : { label, url }
+ * 想让某条折腾记录能"点进去"，给它加 detail 字段 + slug 即可。
+ * ============================================================ */
+
+const PROJECTS = [
+  {
+    slug: "tapion-suro-carbon",
+    title: "BQ Aquaris X3 工程机",
+    tag: "工程机 / 刷机",
+    desc: "BQ Aquaris X3（工程机代号 tapion，机身标 SURO CARBON），IMEI 全 0 的西班牙 BQ 定制厂测机。从身份鉴定、BL 解锁、Magisk root、EDL 全分区 6.8GB 备份，一路把 GSI 从 Android 9 连跨到 Android 13——原厂 4.4 内核不动，靠 TrebleDroid GSI 直上，中途修相机、抠 GApps、把系统分区撑到物理满格挖出 470MB。全部自己动手。",
+    tags: ["SDM660", "EDL 9008", "Magisk", "GSI", "Android 13", "厂测机"],
+    hw: "BQ Aquaris X3 / tapion",
+    status: "GSI Android 13 · 4.4 内核直上 · 已挖 470MB",
+    detail: {
+      intro: "接手一台连型号都查不到的安卓机：IMEI 全是 0，开机画面写着 Android One，Google 机型库里却没有它。顺着 adb 读到的属性一路追，确认它是 Mundo Reader（BQ）给加密通讯客户 Suro 定制、从未零售的工程机 tapion，机身标 SURO CARBON。厂商已破产、OTA 后端随域名出售下线，网上没有它的任何固件。那就自己来：解锁、root、再用 EDL 把整片 eMMC 原样备份一份——将来无论把系统改成什么样，都能刷回今天这一步。定位是收藏 / Wi-Fi 玩具，不做写号、不改 IMEI。",
+      specs: [
+        { k: "对外型号", v: "BQ Aquaris X3" },
+        { k: "内部代号", v: "tapion / tapion_bq · SURO CARBON" },
+        { k: "SoC", v: "高通 SDM660 · Adreno 512（eMMC 版）" },
+        { k: "系统", v: "a 槽原厂 Android 9 · b 槽 Android 13 GSI（LineageOS 20 / Andy Yan td）" },
+        { k: "内核", v: "4.4.153-perf+ 原内核不动，直上 Android 13" },
+        { k: "槽位 / 架构", v: "A/B 双槽 · arm64-v8a · Treble" },
+        { k: "基带 / 身份", v: "IMEI 全 0，未写号；Wi-Fi / 蓝牙正常" },
+        { k: "FCC ID", v: "2AN87CARBON" },
+      ],
+      steps: [
+        {
+          date: "第一步",
+          title: "身份鉴定：这不是 Aquaris X3",
+          body: "adb devices 连上 ad75c25f，IMEI 读出来是 15 个 0，但基带正常加载。继续读完整指纹：brand=bq、model=Aquaris X3、device=tapion、board=sdm660。查下来这是 BQ 为 Suro 定制的加密通讯定制机，2020 年 Europol 拆掉 Encrochat 平台后合作终止，BQ 母公司 2021 年破产清算——所以网上搜不到它的资料，只有一台二手在卖。",
+          wantImg: true,
+          caption: "adb 属性 / 设备背面 SURO CARBON 标识",
+        },
+        {
+          date: "第二步",
+          title: "先对时，才有后面的解锁",
+          body: "设备时间停在旧日期，NTP 开机拉了一次没成功；shell 无 SYS_TIME 权限，手动改时间被拒。重启设备，让它在开机联网时重新对时，时间与主机对齐到 2026-11-17。有意思的是：开发者选项里原本灰着的 OEM 解锁开关，时间对上之后就能点了。",
+        },
+        {
+          date: "第三步",
+          title: "BL 解锁：命令挂起与选错菜单",
+          body: "先确认 oem_unlock_supported=1 / oem_unlock_allowed=1，进 fastboot 读到解锁变量。跑 flashing unlock 与 unlock_critical 时命令一直挂起——其实是在等手机屏幕上用音量键选解锁、电源键确认。中间还因为数据线不对，解锁没真正生效（flash.locked 仍为 1）。重来一次、选对菜单后 get_unlock 状态翻绿：flash.locked=0、verifiedbootstate=orange，普通与 critical 分区全解锁。",
+          wantImg: true,
+          caption: "fastboot getvar 解锁状态 / orange 状态",
+        },
+        {
+          date: "第四步",
+          title: "顺手解决乱跳的西班牙语键盘",
+          body: "系统默认输入法藏在系统包 BqAccScan.apk 里的 com.limbika.ahud，界面上一直乱弹。adb 把它切到谷歌拉丁键盘，再 pm disable 掉 BQ 自带那个，世界清净了。解锁擦除会重置设置，这项在解锁后重做了一遍。",
+        },
+        {
+          date: "第五步",
+          title: "Root：没有官方 boot.img 也要上",
+          body: "fastboot 不支持读分区，adb root 被拒（production build）、SELinux Enforcing、user 构建，常规路全堵死。转去同平台 X2 Pro 找官方固件想借 boot.img，BQ 的 OTA 桶已 404，HalabTech / Needrom 直链又被 JS 门控。最终走离线方案：拿到可用 boot 镜像后用 Magisk 29.0 修补，fastboot 回刷——双槽都刷，su -c id 返回 uid=0，magisk -V = 29000，root 到手。",
+        },
+        {
+          date: "第六步",
+          title: "EDL 全分区备份：留好回滚点",
+          body: "adb reboot edl 进 9008（VID 05c6 / PID 9008），用通用 SDM660 firehose 跑 edl rl 批量导出：64 个分区镜像 + 双 GPT 共 6.8GB，只排除 userdata。日志无错误、无零字节文件，与 65 个 GPT 分区逐一对账。system_a/b 各 2.5GB、vendor_a/b 各 512MB、modem、dsp、persist、factory 全部落盘，生成 66 条 SHA256 清单。当前 Magisk 补丁 boot 在 partitions 里，原厂 boot 单独保留在 dumps 根目录——双通道回滚齐备。最后 edl reset 复位回系统，复核 root 完好。",
+          wantImg: true,
+          caption: "EDL 9008 枚举 / 分区导出进度 / SHA256 清单",
+        },
+        {
+          date: "第七步",
+          title: "GSI 闯关：从 bootloop 到 Android 9 点亮",
+          body: "原厂 Android 9 玩腻了，盯上 Treble GSI。先冲 Android 14 跨 5 代——预期内 bootloop，靠 fastboot set_active a 秒退原厂，未撞密码门。换同代 phh v123 后点亮，但卡开机动画：原厂 FDE 加密的 /data 与 GSI 明文 fstab 不匹配，erase userdata 无效，fastboot format:ext4 userdata 才解决。中文、联网、root、全屏动画逐一验收。Android 9 vendor 跑同代 GSI，可行。",
+        },
+        {
+          date: "第八步",
+          title: "相机黑屏真相：机身侧面的物理开关",
+          body: "GSI 自带相机 App 崩溃、Open Camera 黑屏，日志报 sensor 没供电、I2C 全 NACK。root 抓 dmesg 看到关键一行：Camera slider disabled。翻 BQ 官方手册，机身左侧藏着一加式三档 Safety Switch——之前拨在隐私档，摄像头被硬件断电。拨回第 1 档 Normal，前后摄立刻出图，4032×3016 全分辨率拍照成功。折腾半天，真凶是物理开关，软件无从绕过。",
+          wantImg: true,
+          caption: "dmesg Camera slider disabled / 实拍 4032×3016 JPEG",
+        },
+        {
+          date: "第九步",
+          title: "Android 10 一次点亮 + GApps 装成",
+          body: "转 phh v222 Android 10 GSI，跨 1 代一次点亮，中文直接生效，相机切换竞态反而消失了。vanilla 版没 Google 服务，补 MindTheGapps 10 arm64 时踩了两个坑：一是 system-as-root 下 / 与 /system 是两个目录，push 错地方系统不认；二是 pm install 装成普通 app 缺签名权限，Play 商店启动就崩 READ_GSERVICES。正解是把 apk 放进真正的 /system/priv-app 当系统应用，重启让 framework 扫描注册。最终 Play 商店中文界面正常打开，GMS 全家桶 8 进程稳定运行。",
+          wantImg: true,
+          caption: "Play 商店中文欢迎页 / GMS 进程全 running",
+        },
+        {
+          date: "第十步",
+          title: "Android 11 / 12 连跨 + 相机定版",
+          body: "phh v312（A11）、v416（A12）接力点亮，跨代一次成。A12 的 raw ext4 镜像天生 1.66GB，system 物理分区却有 2.5GB——离线 resize2fs 扩到 1.98GB、再用 debugfs 把 MindTheGapps 写进 /system/priv-app 并补上 SELinux 标签，破解了 A12 只剩 32MB 的死局。相机最终定版 Open Camera 1.56.2：真凶是机身左侧三档 Safety Switch 拨到了隐私档，硬件断电，软件无从绕过。",
+          wantImg: true,
+          caption: "camera-android12-proof / Play 商店 A12 中文欢迎页",
+        },
+        {
+          date: "第十一步",
+          title: "内核墙证伪：4.4 原内核直上 Android 13 ⭐",
+          body: "一度以为 A12 是山顶——理由是内核 4.4.153 缺 CONFIG_BPF_SYSCALL，A13 的 init 会 ENOSYS。换了 Andy Yan 的 TrebleDroid 系 GSI（lineage-20-td，bvN 变体）实测：不动 boot_b、原内核原封不动，sparse 分 5 片刷进 system_b，60 秒 boot_completed=1。eBPF 缺失压根没致 bootloop——td GSI 自带兼容。同门 BQ X2/X2 Pro 官方就是 4.4 内核跑 A13，坐实「4.4 可撑 A13，门槛是 GSI 兼容性而非内核版本」。tapion 天花板从 A12 抬到 A13。",
+          wantImg: true,
+          caption: "getprop 显示 Android 13 / uname 仍是 4.4.153-perf+",
+        },
+        {
+          date: "第十二步",
+          title: "再挖半句容量：system 撑到物理满格",
+          body: "发现 A13 的 df 显示 2.0G 用满只剩 16MB——但那是 bvN 紧凑镜像的文件系统（538818 块）自己画的小圈，物理分区 655360 块（2.5GB）里还躺着 117098 块≈455MB 没被纳入。离线 resize2fs 扩到 655360 块，空闲从 32MB 涨到 487MB，sparse 回读 md5 无损后刷回。断电救回假死的 bootloader 后验收：df 可用 471MB、总量 2.4G。这块空地正好够 debugfs 内嵌 GApps——系统撑满但物理有空，是可挖的矿。",
+          caption: "df 可用 16MB→471MB / 物理分区 2.5GB 示意",
+        },
+      ],
+      fixes: [
+        { date: "坑 1", body: "设备时间不对会导致 OEM 解锁开关灰色 —— 先让 NTP 对时成功，再谈解锁。" },
+        { date: "坑 2", body: "fastboot 解锁命令挂起不一定失败，可能只是在等手机屏幕按键确认；充电线接触不良也会让操作假成功，务必回读 flash.locked。" },
+        { date: "坑 3", body: "解锁 ≠ root。user 构建、SELinux Enforcing、adb root 被拒是常态，得靠修补 boot 镜像。" },
+        { date: "坑 4", body: "无 root 时 adb 写不了 Wi-Fi 配置 —— 拉起系统设置界面手动选网络更省事。" },
+        { date: "坑 5", body: "厂商破产 + OTA 域名出售下线后，固件站全是 SEO 垃圾页；能救场的只有 EDL 全量备份和同平台镜像。" },
+        { date: "坑 6", body: "GSI 卡开机动画别只 erase userdata——原厂 FDE 加密的数据分区要 fastboot format:ext4 userdata 重新格式化才认。" },
+        { date: "坑 7", body: "system-as-root 的 GSI 里，/ 与 /system 是两个不同目录，framework 只扫 /system/priv-app；apk push 到 /priv-app 等于白放。" },
+        { date: "坑 8", body: "GMS 绝不能 pm install 装成普通 app——缺签名级权限，Play 商店崩 READ_GSERVICES；必须放进 /system/priv-app 当系统应用重启扫描。另：永远别读 /sys/kernel/debug/gpio，内核 panic 直接掉 EDL。" },
+        { date: "坑 9", body: "resize2fs 缩小有 inode 表布局铁壁：镜像超分区 76 块时，删再多文件也突破不了下限，改 inodes_count 会让 e2fsck 误删一半文件。选对变体（bvN）远比事后手术重要；扩大则安全得多。" },
+        { date: "坑 10", body: "macOS fastboot 的 >2GB 魔咒只卡单文件读取——转 sparse 分 5 片（每片 524MB）就绕过了，与稀疏率无关。" },
+        { date: "坑 11", body: "sparse 刷完 bootloader 假死（reboot/continue 指令能发但执行不了、getvar 全空）时，软件层招数用尽就物理长按电源 20 秒断电，数据不丢，一按就醒。" },
+      ],
+      downloads: [
+        { label: "EDL 全分区备份 · 分卷① z01 · 1.8GB（4 卷需全部下载放同一目录）", url: "https://github.com/tomcat080/post80s-uncle/releases/download/tapion-edl-v1/tapion-edl-full.z01" },
+        { label: "EDL 全分区备份 · 分卷② z02 · 1.8GB", url: "https://github.com/tomcat080/post80s-uncle/releases/download/tapion-edl-v1/tapion-edl-full.z02" },
+        { label: "EDL 全分区备份 · 分卷③ z03 · 1.8GB", url: "https://github.com/tomcat080/post80s-uncle/releases/download/tapion-edl-v1/tapion-edl-full.z03" },
+        { label: "EDL 全分区备份 · 分卷④ zip（末卷）· 1.8GB（合并方法见链接说明）", url: "https://github.com/tomcat080/post80s-uncle/releases/download/tapion-edl-v1/tapion-edl-full.zip" },
+        { label: "Android 9 GSI 实验包 · phh v123（Release tapion-gsi-v1）", url: "https://github.com/tomcat080/post80s-uncle/releases/tag/tapion-gsi-v1" },
+        { label: "Android 13 GSI · lineage-20-td bvN（Andy Yan，SourceForge）", url: "https://sourceforge.net/projects/andyyan-gsi/files/lineage-20-td/" },
+      ],
+      links: [
+        { label: "完整折腾档案 · tapion/README.md（GSI + 相机 + GApps 全过程）", url: "https://github.com/tomcat080/post80s-uncle/tree/main/tapion" },
+        { label: "分卷合并与回滚方法（仓库 README）", url: "https://github.com/tomcat080/post80s-uncle#镜像备份存放位置可回滚" },
+        { label: "GitHub Release 页 · tapion-edl-v1", url: "https://github.com/tomcat080/post80s-uncle/releases/tag/tapion-edl-v1" },
+        { label: "豆包完整折腾对话（原始记录）", url: "https://www.doubao.com/thread/xrRGMblAtQEpfieNO" },
+        { label: "同机型二手参考页（price.com.hk）", url: "https://www.price.com.hk/product.php?p=579474" },
+      ],
+    },
+  },
+  {
+    slug: "ollama-pipeline",
+    title: "TS140 本地模型流水线",
+    tag: "AI / ML",
+    desc: "在 TS240 上用 Ollama 跑本地大模型，自建反代做 token 鉴权与视觉/文本分流。已连续优化 13 轮，视频理解提速 2.2 倍。",
+    tags: ["Ollama", "Python", "反代", "视觉模型"],
+    hw: "TS240",
+    status: "在跑 · 已优化 13 轮",
+  },
+  {
+    slug: "doov-nas",
+    title: "DOOV 手机家庭 NAS",
+    tag: "网络存储",
+    desc: "把一台安卓老机改造成跨 macOS / Windows 的局域网共享盘，rclone 起 WebDAV，手机内部存储直接当网络硬盘。",
+    tags: ["rclone", "WebDAV", "Android", "SMB"],
+    hw: "DOOV MT6771",
+    status: "已落地",
+  },
+  {
+    slug: "iriver-d8",
+    title: "iRiver D8 固件恢复",
+    tag: "固件 / NAND",
+    desc: "用 PyUSB 重写 4GB NAND，恢复原厂 YAFFS2 根文件系统与 Linux 2.6 启动链，单页读取规避块读上限。",
+    tags: ["PyUSB", "YAFFS2", "NAND", "Linux 2.6"],
+    hw: "iRiver D8",
+    status: "刷机包已自制成功",
+    detail: {
+      intro: "一台老 iRiver D8 的 NAND 里固件损坏，开不了机。这台机器的资料在网上几乎绝迹，能找到的线索主要来自司徒大哥（steward-fu）分享的固件包与教程。我在他的包基础上，自己重新做出了可用的刷机包，一步一步把 4GB NAND 写回去，最终让机器重新跑起 Linux。这一篇把整个过程按时间顺序记下来，顺便留个底——下次再救同型号，不用从头摸索。",
+      specs: [
+        { k: "存储", v: "4 GB NAND" },
+        { k: "根文件系统", v: "248 MB ROOTFS 分区 · YAFFS2" },
+        { k: "内核", v: "Linux 2.6.24.3（2010-03-31 构建）" },
+        { k: "刷写方式", v: "USB + PyUSB，页级读写" },
+        { k: "资料来源", v: "司徒大哥分享的固件包" },
+      ],
+      steps: [
+        {
+          date: "第一步",
+          title: "先鉴定身份，别刷错机",
+          body: "古董机最容易踩的坑就是型号认错——同一个型号号可能跨品类。先把铭牌、摄像头像素、实体键字形这些硬证据对齐，确认手里的确实是 iRiver D8，而不是长得很像的别的机器。身份没搞清之前，一个字节都不要往里写。",
+          wantImg: true,
+          caption: "机器铭牌 / 正面照",
+        },
+        {
+          date: "第二步",
+          title: "摸清 NAND 布局",
+          body: "把 4GB NAND 的分区结构读出来：其中 248MB 是 ROOTFS 分区，放的是 YAFFS2 根文件系统；内核是 Linux 2.6.24.3，编译日期 2010-03-31。布局清楚了，才知道该往哪个地址写什么。这一步是后面所有操作地图。",
+          wantImg: true,
+          caption: "NAND 布局 / 分区表截图",
+        },
+        {
+          date: "第三步",
+          title: "发现块读取有 512KB 上限",
+          body: "实测发现一个要命的限制：一次性块读取超过 512KB 就失败。改用单页读取后稳定可靠。于是整个刷写策略从『整块读写』改成『逐页读写』——慢是慢一点，但每一步都可验证。",
+          wantImg: true,
+          caption: "单页读取实测 / 报错记录",
+        },
+        {
+          date: "第四步",
+          title: "用司徒大哥的包，自制刷机包",
+          body: "这是整件事的关键转折。网上现成的包对不上，我在司徒大哥分享的固件包基础上，按这台机器实际的 NAND 布局重新组织、调整，自己做出了一个能用的刷机包。感谢司徒大哥把资料和包分享出来——没有这些底子，从零逆向一个 2010 年的固件几乎不可能。",
+          wantImg: true,
+          caption: "自制刷机包 / 文件清单",
+        },
+        {
+          date: "第五步",
+          title: "逐页写入 + 页级校验",
+          body: "用 PyUSB 通过 USB 把刷机包按页写进 NAND。每写一页就读回来比对，页级校验确认无误再进下一页。整个写入过程不追求快，只追求每一页都对得上。",
+          wantImg: true,
+          caption: "写入过程 / 校验输出",
+        },
+        {
+          date: "第六步",
+          title: "启动链排查：/linuxrc 与 init",
+          body: "写完之后机器还是 panic。顺着启动日志追下去，发现卡在 /linuxrc 失败、init 缺失——根文件系统虽然写进去了，但启动链上少了关键的一环。这段还在继续排查，也是目前剩下的最后一道坎。",
+          wantImg: true,
+          caption: "启动 panic 日志截图",
+        },
+      ],
+      fixes: [
+        { date: "坑 1", body: "块读取超过 512KB 会失败 → 全程改单页读取，宁慢勿错。" },
+        { date: "坑 2", body: "型号号容易跨品类认错 → 先靠铭牌/按键/屏幕比例鉴定身份，再动手。" },
+        { date: "坑 3", body: "写完不等于能启动 → 还要单独查 /linuxrc 和 init 这两个启动链环节。" },
+      ],
+      downloads: [
+        { label: "刷机用这个 · 原厂恢复包 158MB（成品 ROOTFS + U-Boot + 内核 + 脚本）", url: "https://github.com/tomcat080/post80s-uncle/releases/download/d8-restore-v1/iRiver-D8-.-20261116.zip" },
+        { label: "整片 NAND dump 分卷① z01 · 1200MB（留档用，刷机不需要）", url: "https://github.com/tomcat080/post80s-uncle/releases/download/d8-restore-v1/mtdblock4-full.z01" },
+        { label: "整片 NAND dump 分卷② zip · 970MB（两卷放同一目录，合并方法见 README）", url: "https://github.com/tomcat080/post80s-uncle/releases/download/d8-restore-v1/mtdblock4-full.zip" },
+        { label: "SHA256 校验值", url: "https://github.com/tomcat080/post80s-uncle/releases/download/d8-restore-v1/SHA256.txt" },
+      ],
+      links: [
+        { label: "司徒大哥的教学站（资料来源）", url: "https://steward-fu.github.io/website/index.htm" },
+      ],
+    },
+  },
+  {
+    slug: "poco-f1",
+    title: "POCO F1 刷 Kupfer Linux",
+    tag: "刷机 / Linux",
+    desc: "在已解锁、刷过 TWRP 的 POCO F1 上刷入 Kupfer Linux Phosh，USB NCM 网卡联网，天马屏适配。",
+    tags: ["TWRP", "Phosh", "SDM845", "NCM"],
+    hw: "POCO F1",
+    status: "已刷入",
+  },
+  {
+    slug: "poco-f1-ios16",
+    title: "POCO F1 刷 iOS 16.7.16",
+    tag: "移植 / 内核",
+    desc: "在 POCO F1（SDM845）上跑 iOS 16.7.16 用户空间 + xnu-8796 开发内核，纯 CPU 渲染。真机进过锁屏与桌面，USB 网络与 SSH 可完全操作；蓝牙用户态还在推进，内核重建通道已打通。",
+    tags: ["SDM845", "xnu-8796", "shim boot", "纯 CPU", "GitHub Actions"],
+    hw: "POCO F1 / beryllium",
+    status: "已进桌面 · 蓝牙推进中",
+    detail: {
+      intro: "一台 POCO F1，装上 iOS 16.7.16 的用户空间——iPhone X（d22ap）的那套，没改一行用户态代码，配自编的 xnu-8796 开发内核，纯 CPU 渲染，没有 GPU 驱动。它真的亮过锁屏、进过桌面，USB 网卡起来后能 SSH 进去干活。这篇记录从黑屏排查、USB 断链、自编 shell，一直写到蓝牙硬件链打通、内核重建通道跑通，坑比结论多。",
+      specs: [
+        { k: "设备", v: "Xiaomi POCO F1（beryllium）· SDM845 · 1080×2246" },
+        { k: "移植谱系", v: "ry-diffusion/Bergamota main · iOS 16.7.16（iPhone X d22ap 用户空间）" },
+        { k: "内核", v: "xnu-8796.141.3 · Darwin 22.6.0 · DEVELOPMENT / SWEET" },
+        { k: "渲染", v: "纯 CPU（无 GPU 驱动），sweetfb 直写帧缓冲" },
+        { k: "接入方式", v: "USB ECM 网卡：Mac 192.168.7.1 ↔ 设备 192.168.7.2 · dropbear SSH" },
+        { k: "启动方式", v: "shim boot.img（header v1）→ SWEETXNU payload → xnu" },
+        { k: "当前状态", v: "进桌面 + SSH 可用；蓝牙用户态未接管 HCI；Wi-Fi/音频未开工" },
+      ],
+      steps: [
+        { date: "第一步", title: "先被双布局 IOMFB 补丁坑死", body: "最早走的是 AKS 内核 + 双布局 IOMFB 方案，结果每一帧都 kIOReturnBadArgument，屏幕全黑。根因是结构体错配：补丁按 0x514 布局写，iOS 16 实际是 0x46c。那段折腾最伤的地方不是报错，是我一度以为\"进过界面\"——其实从来没有，UI 只认真机屏幕。" },
+        { date: "第二步", title: "换谱系：上游 main 才亮起来", body: "切到 ry-diffusion/Bergamota main 之后，真机上第一次看到锁屏和桌面。这台机器的 boot 分区从此固化 shim boot.img：ABL 只认 Android 内核格式，所以要让 shim 先把 xnu 的段平铺进内存、再跳 entry_va。" },
+        { date: "第三步", title: "USB 断链：不是线的问题", body: "进了系统却抓不到 USB，SSH 一直连不上。用 TWRP 持久日志逐条比对，根因是两处硬件状态没被拉起来：GDSC usb30_prim off、clk master off——stock 内核在自己的 USB PHY 里补了这一步，我们的 shim 没有。把上电序列塞进 shim 之后 ECM 才真的起来。" },
+        { date: "第四步", title: "设备上没有 sh，就自己写一个", body: "root 是 sparse HFS+ 镜像刷进 userdata，dropbear 与 toybox 都是 adhoc 重签过的。但 /bin/sh 指向 toybox，而这套 toybox 根本没有 sh applet，大量脚本与 popen 直接失败。于是自己写 minish：V1 到 V3 逐版修，补上 $(...) 展开、glob、fd 前缀重定向、单引号哨兵、16KiB 行缓冲，本地回归 19/19 + 29/29 全绿，最后覆盖成 /usr/local/bin/sh。顺手确认了一件事：fork() 在这台 iOS 上可用。" },
+        { date: "第五步", title: "蓝牙硬件链：从 0 到 HCI status 0", body: "蓝牙与 Wi-Fi 共用 WCN3990，但它是唯一能在一次重启里看到结果的入口。内核侧把上电、crbtfw21.tlv/crnv21.bin 固件下载、3 Mbaud 变速、BD_ADDR 改写全打通，注册出 com.apple.uart.bluetooth 与 .sk. 两个 kctl。自编 hcitest 从用户态验证：HCI Reset、Read Local Version（manufacturer 0x001d / LMP 0x02be）、Read BD_ADDR，三条全部 status 0。" },
+        { date: "第六步", title: "bluetoothd 的死亡链，六个否证", body: "硬件通了，bluetoothd 还是 0.2 秒退出、rc=1。逐一否证：把传输指向不存在的 kctl，输出一模一样（说明死在打开传输之前）；设 BT_DEVICE_ADDRESS 会走另一条路并直接判定\"本机没蓝牙\"（这条路绝对不能走）；DYLD 注入 exit 钩子被平台二进制剥掉；改 plist 注入传输变量重启后行为不变；偏好子系统实测正常；反汇编确认它其实通过了设备树判据。最后从内核 console 抓到关联：它卡在 AKS。" },
+        { date: "第七步", title: "AKS 缺口：一次修好一大片", body: "console 里 securityd 调用 AKS 的 sel 10（kAKSWrapKey）返回 0xe00002c7=kIOReturnUnsupported，而补丁里只实现了 Open/Unlock/GetLockState 那几个。这个错误每个启动周期出现 132 次，chronod、CloudKeychainProxy、adprivacyd 全在列——不是蓝牙专属问题。补上 WrapKey/UnwrapKey 之后，sel 10 全部返回 0x0，bluetoothd 不再秒退，开始拉起 BlueTool。新的卡点转到沙盒特权与 sel 8（LoadBag）。" },
+        { date: "第八步", title: "内核重建通道：10 分钟一轮", body: "后面 Wi-Fi P3、音频、AKS 剩余项全要改内核，而本机只有 CommandLineTools、没有 Xcode，编不了。于是走 GitHub Actions：踩了两个坑——macos-14 镜像被 GitHub 下线（报 configuration not supported）；fork 错仓库（sweet 线的内核\"编译成功\"但 sweetbt 字符串从 21 条变 0 条，刷上去等于没蓝牙）。最后自建最小构建仓 tomcat080/ios-xnu：本地 135 个补丁 + 新增 AKS 补丁，macos-15 上约 10 分钟出内核，下载、打包 boot.img、验证一条龙。" },
+      ],
+      fixes: [
+        { date: "坑 1", body: "UI 只认真机屏幕。别人机器/QEMU/截图上的表现都不作数，我在这上面浪费过一整轮。" },
+        { date: "坑 2", body: "不要设 BT_DEVICE_ADDRESS。iOS 16.7 的 bluetoothd 会 sscanf 后清零，然后判定本机没有蓝牙。" },
+        { date: "坑 3", body: "构建完先比字符串条数：sweetbt 应为 21、sweetwlan 6。数字不对说明补丁谱系错了，别急着刷。" },
+        { date: "坑 4", body: "设备没有 launchctl / ps / pkill / dmesg / scp。改守护进程配置只能重启生效；传文件用 ssh 'toybox cat > …'。" },
+        { date: "坑 5", body: "GitHub 单线程下载 artifact 只有 38 KB/s，必须 aria2 多线程；上传 Releases 反而能到 1 MB/s。" },
+      ],
+      downloads: [
+        { label: "shim-boot-aks2.img · 当前验证版（AKS WrapKey 内核 + 全 BT 参数）· 17.3MB", url: "https://github.com/tomcat080/post80s-uncle/releases/download/poco-f1-ios16-boot-v1/shim-boot-aks2.img" },
+        { label: "shim-boot-bt2.img · 回滚首选（AKS 修复前，蓝牙链已验证）· 17.3MB", url: "https://github.com/tomcat080/post80s-uncle/releases/download/poco-f1-ios16-boot-v1/shim-boot-bt2.img" },
+        { label: "shim-boot-usbpow2.img · panic / 显示异常时的最小回滚 · 17.3MB", url: "https://github.com/tomcat080/post80s-uncle/releases/download/poco-f1-ios16-boot-v1/shim-boot-usbpow2.img" },
+        { label: "xnu-kernel-8796-aks2.zip · CI 产出的内核（xnu-8796.141.3 + AKS 补丁）· 17.4MB", url: "https://github.com/tomcat080/post80s-uncle/releases/download/poco-f1-ios16-boot-v1/xnu-kernel-8796-aks2.zip" },
+        { label: "SHA256SUMS.txt · 以上全部校验和", url: "https://github.com/tomcat080/post80s-uncle/releases/download/poco-f1-ios16-boot-v1/SHA256SUMS.txt" },
+      ],
+      links: [
+        { label: "刷机教程（本页）", url: "tutorial-poco-f1-ios16.html" },
+        { label: "原始档案 · poco-f1/ios16（5 篇文档 + 补丁 + 工作流）", url: "https://github.com/tomcat080/post80s-uncle/tree/main/poco-f1/ios16" },
+        { label: "Release 页 · poco-f1-ios16-boot-v1", url: "https://github.com/tomcat080/post80s-uncle/releases/tag/poco-f1-ios16-boot-v1" },
+        { label: "移植谱系上游 · ry-diffusion/Bergamota", url: "https://github.com/ry-diffusion/Bergamota" },
+        { label: "构建仓 · tomcat080/ios-xnu", url: "https://github.com/tomcat080/ios-xnu" },
+      ],
+    },
+  },
+  {
+    slug: "poco-f1-win11",
+    title: "POCO F1 刷 Windows 11 on ARM 23H2",
+    tag: "刷机 / Windows on ARM",
+    desc: "在 POCO F1（SDM845）上单系统跑 Windows 11 ARM 23H2：重灌、UEFI、WinRM 远程、触控假睡与电源锁死。不是双系统，Android 日常不保留。",
+    tags: ["SDM845", "WoA", "Win11 23H2", "WinRM", "天马 UEFI"],
+    hw: "POCO F1 / beryllium",
+    status: "已重灌 · WinRM 可操作",
+    detail: {
+      intro: "一台 2018 年的 POCO F1，单系统装 Windows 11 ARM 23H2。10-27 首刷后上了 Atlas 精简，结果 Defender 被端、DISM 挂死、系统半残；11-29 从分区重建、wimlib 展开 ESD 到切 23H2 UEFI 全部重来。现在能进桌面、WinRM 可完全操作；触控靠电源策略锁死防假睡，代价是常亮。",
+      specs: [
+        { k: "设备", v: "Xiaomi POCO F1（beryllium）· SDM845 · 天马屏 + Novatek 触控" },
+        { k: "系统", v: "Windows 11 23H2 build 22631 · ARM64 专业版 zh-CN" },
+        { k: "分区", v: "ESP 350 MB + Windows 100 GB + userdata 21 GB；原 userdata 已清空" },
+        { k: "远程", v: "WinRM 5985 · basic 认证；SSH 在 WoA 上装不上（0x800F0954）" },
+        { k: "触控", v: "Novatek nt36xxx 熄屏假睡；电源策略锁死 standby=0 / monitor-timeout=0" },
+        { k: "当前状态", v: "进桌面 + WinRM 可操作；C 盘剩 58.5 GB；内存 5.57 GB，优化后约剩 1.2 GB" },
+      ],
+      steps: [
+        { date: "第一步", title: "先承认病根：不是 23H2，是 Atlas 精简", body: "10-27 首刷 23H2 成功，但当晚跑 Atlas v0.4.0 把 Defender 端掉，WoA 上 DISM 永久挂死。后来 boot 刷回 23H2 UEFI 仍卡转圈，证明 UEFI 没问题，win 分区被精简污染才是病根。结论：WoA 上不要碰 AME / Atlas 式深度精简，也不要跑 DISM / WinSxS 清理。" },
+        { date: "第二步", title: "重建分区：ESP 350 MB + Win 100 GB + userdata 21 GB", body: "原 GPT 只有 121 GB userdata。用改版 TWRP 的 partition 功能缩成 ESP、Windows、userdata 三块；这一步会清空 iOS 16 的 userdata 和 Android 数据，先备份 boot、recovery、GPT、modemst、persist。" },
+        { date: "第三步", title: "wimlib 展开 ESD，再切 23H2 专用 UEFI", body: "installer 会检测 /tmp/win/Windows/explorer.exe，存在就跳过格式化；先手动 mkfs.ntfs 清掉旧系统，再跑 update-binary。脚本用 wimlib 展开 ESD index 2（专业版）196,501 个文件，约 4.5 分钟。installer 默认写 25H2 通用引导，23H2 要手动换成 6,526,976 B 的 tianma23h2.img，并核对 MD5 与尾部全零。" },
+        { date: "第四步", title: "WinRM：SSH 装不上时的等价替代", body: "WoA 上 OpenSSH 卡 Windows Update 0x800F0954。服务端开 WinRM Basic，Mac 端用 pywinrm；密码不写仓库，运行时走 WINRM_PASSWORD 环境变量。IP 是 DHCP 拿的，重启会变；端口通但 open_shell 超时是 WoA 老毛病，等十几分钟自愈，别死磕。" },
+        { date: "第五步", title: "触控假睡：掐触发条件，不修驱动", body: "nt36xxx 是内核态 PnP 驱动，Stop-Service 停不下来，disable/enable 只是摘挂牌。冷重启只能让触控活到下一次熄屏。根治是 standby=0 + monitor-timeout=0 + PBUTTONACTION=0，让熄屏永不发生；代价是常亮、更费电。" },
+      ],
+      fixes: [
+        { date: "坑 1", body: "不要用 set -e 包住 dd 清零：写满分区会报 ENOSPC 中断；清零单独跑，或加 || true。" },
+        { date: "坑 2", body: "unzip -d 不会自动建多级目录；先 mkdir -p /tmp/unpack/META-INF/com/google/android，否则 update-binary 没解出、PID 空转。" },
+        { date: "坑 3", body: "别用 pkill -f update-binary：匹配太宽会把自己的 adb shell 一起杀掉（EXIT 143）。" },
+        { date: "坑 4", body: "判断重启只看 LastBootUpTime；Stop-Computer 返回 0 但延迟执行，5 秒探端口 UP 是假象。" },
+        { date: "坑 5", body: "WinRM 密码曾被写进公开 README / docs / 脚本；已在 2026-11-29 脱敏，历史提交仍含旧值。若这套密码还会复用，必须改掉。" },
+      ],
+      downloads: [
+        { label: "firstboot-tianma-nvt.img · 首启引导（天马 + Novatek）· 6.33 MB", url: "https://github.com/tomcat080/post80s-uncle/releases/download/poco-f1-win11arm-images-v1/firstboot-tianma-nvt.img" },
+        { label: "New-boot-tianma-nvt.img · 23H2 专用 UEFI · 6.22 MB", url: "https://github.com/tomcat080/post80s-uncle/releases/download/poco-f1-win11arm-images-v1/New-boot-tianma-nvt.img" },
+        { label: "Modded-twrp-A9.img · 改版 TWRP A9 · 56.4 MB", url: "https://github.com/tomcat080/post80s-uncle/releases/download/poco-f1-win11arm-images-v1/Modded-twrp-A9.img" },
+        { label: "Modded-Ofox-R12.0_kernel_419.img · 改版 OrangeFox · 51.8 MB", url: "https://github.com/tomcat080/post80s-uncle/releases/download/poco-f1-win11arm-images-v1/Modded-Ofox-R12.0_kernel_419.img" },
+        { label: "SHA256SUMS.txt · 以上全部校验和", url: "https://github.com/tomcat080/post80s-uncle/releases/download/poco-f1-win11arm-images-v1/SHA256SUMS.txt" },
+      ],
+      links: [
+        { label: "刷机教程（本页）", url: "tutorial-poco-f1-win11.html" },
+        { label: "原始档案 · poco-f1/win11-arm（README + 6 篇 docs + 脚本）", url: "https://github.com/tomcat080/post80s-uncle/tree/main/poco-f1/win11-arm" },
+        { label: "Release 页 · poco-f1-win11arm-images-v1", url: "https://github.com/tomcat080/post80s-uncle/releases/tag/poco-f1-win11arm-images-v1" },
+        { label: "刷机包谱系 · Kumar-Jy/Windows-in-PocoF1-Without-PC", url: "https://github.com/Kumar-Jy/Windows-in-PocoF1-Without-PC" },
+        { label: "分区指南 · n00b69/woa-beryllium", url: "https://github.com/n00b69/woa-beryllium" },
+      ],
+    },
+  },
+  {
+    slug: "ventoy-win",
+    title: "Ventoy 启动盘 + Win 安装",
+    tag: "启动盘",
+    desc: "为老 A6-3430MX 机型配置 Ventoy U 盘与 Windows 安装流程，多 ISO 即插即启动。",
+    tags: ["Ventoy", "ISO", "Windows"],
+    hw: "A6-3430MX",
+    status: "已配置",
+  },
+  {
+    slug: "rocky-gui",
+    title: "Rocky Linux 9 图形化",
+    tag: "系统",
+    desc: "在 Minimal 安装基础上补图形界面，改用 SSH 远程管理，作为家庭服务宿主。",
+    tags: ["Rocky Linux", "GNOME", "SSH"],
+    hw: "TS240",
+    status: "已补图形界面",
+  },
+  {
+    slug: "g5s-plus-ubuntutouch",
+    title: "Moto G5S Plus 刷 Ubuntu Touch",
+    tag: "刷机 / Linux",
+    desc: "2017 年的 Moto G5S Plus（sanders）从出厂 Android 8.1 折腾成 Ubuntu Touch 24.04 小主机：SSH 打通、Waydroid 跑 Android 13、根治 WiFi 假断线并钉死静态 IP。",
+    tags: ["sanders", "骁龙 625", "Ubuntu Touch", "Halium 11", "Waydroid"],
+    hw: "Moto G5S Plus / sanders",
+    status: "运行中 · 静态 IP",
+    detail: {
+      intro: "一台 2017 年的 Moto G5S Plus，从出厂 Android 8.1 一路折腾成局域网里能 SSH 进去、还能跑整套 Android 13 的 8 核小主机。这篇记录按时间线写清来路、关键命令、踩过的坑与回滚方法。",
+      specs: [
+        { k: "设备", v: "Moto G5S Plus（sanders）· ZY323Z4KXG · 骁龙 625" },
+        { k: "内存 / 存储", v: "2.8GB + 511MB swap / 29.1GB（/home 23.9G）" },
+        { k: "出厂 → 刷机前", v: "Android 8.1（first_api_level=27）→ OTA 抬到 Android 11" },
+        { k: "当前系统", v: "UBports Ubuntu Touch 24.04.5 LTS（noble / Halium 11）" },
+        { k: "内核", v: "3.18.140-halium aarch64" },
+        { k: "持久机制", v: "/etc 关键目录从 /userdata bind-mount，OTA 不覆盖" },
+        { k: "接入方式", v: "SSH phablet@172.16.12.36（静态）· WiFi / USB 转发双通道" },
+      ],
+      steps: [
+        { date: "来路", title: "从 Android 8.1 到 Ubuntu Touch 24.04", body: "出厂 Android 8.1 一路 OTA 抬到 Android 11，解锁 BL 后经 UBports Installer 刷入 Ubuntu Touch 24.04.5 LTS（noble / Halium 11）。系统落定后网络与 SSH 默认都关闭，后续折腾围绕「变成可远程操作的 Linux 小主机」展开。安装动作的逐步记录未留存，待补。" },
+        { date: "第一步", title: "SSH 打通：三步 + 三条通道", body: "sshd 默认关闭且 50- 配置写死 PasswordAuthentication=no。写 00-tom-local.conf 靠 first-value-wins 覆盖、塞公钥进 authorized_keys、enable --now ssh.socket。WiFi 公钥、WiFi 密码、adb forward 2222 三条通道实测全通，sudo 提权成功，重启后开机自启复测通过。" },
+        { date: "第二步", title: "Waydroid：系统自带，就差镜像", body: "waydroid 1.5.1 系统自带、内核 binder 节点齐全、无 KVM 走不了全虚拟化。SourceForge 直连仅 84KB/s，16 线代理并发把 870MB 系统镜像 121 秒拉完，SHA256 与 OTA 清单一致。镜像放 /home，根分区 remount rw 建软链，waydroid init 命中预置镜像跳过 OTA，最终跑起 Android 13（LineageOS 20），152 个包，常驻约 484MB。" },
+        { date: "第三步", title: "根治 WiFi 假断线 + 静态 IP", body: "熄屏后 WiFi 图标亮着却实际断网，元凶是 NetworkManager 全局 wifi.powersave=3。该全局文件在只读根分区，改用连接级 nmcli 设 wifi.powersave=2 覆盖；同时把 DHCP 改成静态 172.16.12.36/21。路由从 proto dhcp 变 proto static，ping 0 丢包、SSH 重连成功，配置写在 /userdata 可写区、OTA 不覆盖。" },
+      ],
+      fixes: [
+        { date: "坑 1", body: "sshd 配置不生效：00- 前缀排序在 50- 之前，sshd 采用 first-value-wins。" },
+        { date: "坑 2", body: "重启后以为系统没起来：其实是启动慢 + adbd 未自启，ssh.socket 是好的，等 1~2 分钟。" },
+        { date: "坑 3", body: "SourceForge 403：先 curl -I -L -w '%{url_effective}' 解析带签名直链再给 aria2。" },
+        { date: "坑 4", body: "WiFi 假断线 / IP 漂移：连接级 wifi.powersave 2 + 静态 IP；ARP incomplete 说明设备整体离线，唤醒或查新 IP。" },
+        { date: "坑 5", body: "根分区只剩 686M：大镜像放 /home，用软链绕过。" },
+      ],
+      downloads: [
+        { label: "boot.img · 16MB（本机归档）", url: "https://github.com/tomcat080/post80s-uncle/releases" },
+        { label: "ubuntu.zip · 939MB（解包得 ubuntu.img 3.8GB）· 本机归档", url: "https://github.com/tomcat080/post80s-uncle/releases" },
+        { label: "vendor-pe11-sanders.zip · 138MB（解包得 oem.img）· 本机归档", url: "https://github.com/tomcat080/post80s-uncle/releases" },
+        { label: "twrp-3.7.0_9-0-sanders.img · 18MB（第三方 Recovery）· 本机归档", url: "https://github.com/tomcat080/post80s-uncle/releases" },
+        { label: "e-1.21-r-20240505 sanders · /e/ OS 947MB（另一条 ROM 路线，未实测）", url: "https://github.com/tomcat080/post80s-uncle/releases" },
+        { label: "SHA256 校验清单 · 7 个文件完整哈希见 GitHub README 第八节", url: "https://github.com/tomcat080/post80s-uncle/blob/main/moto-g5s-plus/README.md" },
+      ],
+      links: [
+        { label: "刷机教程（本页）", url: "tutorial-g5s-plus-ubuntutouch.html" },
+        { label: "EEMuk 原始移植仓库（真正出处·已署名）", url: "https://github.com/EEMuk/ubuntu-touch-motorola-sanders" },
+        { label: "EEMuk releases · boot/vendor/ubuntu 官方下载", url: "https://github.com/EEMuk/ubuntu-touch-motorola-sanders/releases" },
+        { label: "本站 GitHub 归档目录 · moto-g5s-plus", url: "https://github.com/tomcat080/post80s-uncle/tree/main/moto-g5s-plus" },
+        { label: "本站 GitHub Releases · 镜像下载页", url: "https://github.com/tomcat080/post80s-uncle/releases" },
+        { label: "UBports 官方设备页 · sanders（仅机型参考，非 OTA 支持）", url: "https://devices.ubports.com/#/sanders" },
+      ],
+    },
+  },
+  {
+    slug: "mac-local-translation",
+    title: "Mac 本机本地翻译模型",
+    tag: "本地 AI / 效率",
+    desc: "不装 Ollama、不起服务、不占端口：large-v3 识别 + Qwen2.5-7B GGUF 进程内翻译，wsp 音频.mp3 一行出双语字幕。",
+    tags: ["faster-whisper", "Qwen2.5-7B", "GGUF", "llama_cpp", "离线"],
+    hw: "Intel Mac / macOS 14 Sonoma",
+    status: "已落地 · 一行命令",
+    detail: {
+      intro: "常规本地翻译要么推服务器、要么起常驻 Ollama 占 11434。这套方案走第三条路：GGUF 单文件放 models/，llama_cpp 在管线进程内加载，跑完即退。本机完全离线，两台 Linux 服务器不参与。",
+      specs: [
+        { k: "耳朵（ASR）", v: "faster-whisper large-v3（2.9G）· 本机唯一识别档" },
+        { k: "嘴巴（翻译）", v: "Qwen2.5-7B-Instruct-Q4_K_M.gguf（4.3G）· 进程内加载" },
+        { k: "运行时", v: "~/miniforge3/envs/comfy/bin/python · llama_cpp 0.3.36" },
+        { k: "旁路", v: "SenseVoiceSmall（897M）· 富标签，不进主管线" },
+        { k: "最短命令", v: "wsp test-jp.mp3 →「文件名_双语字幕.srt」" },
+        { k: "占用", v: "零端口、零常驻；进程与 11434 均无残留" },
+      ],
+      steps: [
+        { date: "地基", title: "环境：复用 comfy 的 llama_cpp", body: "Intel/Sonoma 上 brew install ollama 因源码编译被 137 掐断，不需要修。~/miniforge3/envs/comfy/bin/python 已装 llama_cpp 0.3.36 + torch 2.7.1 + transformers，是本机唯一能跑全流程的环境。llama-cpp-python 在清华源是 76.6MB 源码包需编译，不要重装。" },
+        { date: "模型", title: "下载：GGUF 放默认位，large-v3 认准目录名", body: "Qwen2.5-7B Q4_K_M 从 ModelScope 下到 ~/Whisper/models/ 并保持文件名，即命中 MODELS_DIR 默认查找位，不必写 --gguf-model。large-v3 必须从 hf-mirror 下到 faster-whisper-large-v3/ 目录，并补齐 config / preprocessor_config / tokenizer / vocabulary 四个配套文件。0.5B 实测复读被否，small/turbo 已收敛。" },
+        { date: "改造", title: "后端：--mt-backend gguf 进程内推理", body: "long_pipeline.py 新增 gguf 后端，延迟导入 llama_cpp 并用 create_chat_completion + Qwen chat 模板（误用 completion 会自问自答）。ffmpeg/ffprobe/silencedetect 的 subprocess.run 全部加 stdin=DEVNULL，否则在管道环境卡死。翻译缓存写 work/「文件名」/mt.json，断点续跑。" },
+        { date: "封装", title: "启动器：wsp 一行出片", body: "local.sh 软链到 /usr/local/bin/wsp：循环 readlink 摸回真实家（否则从软链启动找不到模型）、相对路径转绝对、未传 --whisper 时自动补 large-v3、exec 跑完即退。原来 5 行命令里 4 行是默认值，唯一必写的 --mt-backend gguf 已封进启动器。" },
+      ],
+      fixes: [
+        { date: "坑 1", body: "brew install ollama 被 137 掐断：Tier 3 无 bottle，Go 源码编译爆内存；本机用 GGUF，不用装。" },
+        { date: "坑 2", body: "译文复读/自问自答：用了 0.5B 或 completion 模板；换 7B + create_chat_completion。" },
+        { date: "坑 3", body: "从软链启动找不到模型：local.sh 必须循环 readlink 解析真实路径。" },
+        { date: "坑 4", body: "卡在抽取 16k 音频：ffmpeg 监听 stdin，subprocess.run 加 stdin=DEVNULL。" },
+        { date: "坑 5", body: "日文/SMB 路径取不到字幕：NFD/NFC 编码坑，用首词前缀 + * 通配。" },
+      ],
+      links: [
+        { label: "搭建方案（本页）", url: "tutorial-mac-local-translation.html" },
+        { label: "GitHub 档案", url: "https://github.com/tomcat080/post80s-uncle/tree/main/mac-local-translation" },
+      ],
+    },
+  },
+  {
+    slug: "redmi-4-prada",
+    title: "红米 4 刷 postmarketOS + 自编内核",
+    tag: "移植 / 内核",
+    desc: "2016 年的红米 4（prada / 骁龙 430）跑上 postmarketOS v25.12 与自编的 7.1.3 mainline 内核：显示、触屏、USB 网络全通。开机黑屏查成「首次 modeset 提交不生效」，用用户态守护复刻电源键动作治住，并固化成可刷镜像。",
+    tags: ["prada", "MSM8937", "postmarketOS", "mainline", "Phosh", "lk2nd"],
+    hw: "红米 4 / prada",
+    status: "桌面可用 · 开机自动亮屏",
+    detail: {
+      intro: "一台 2016 年的红米 4 标准版（prada），从 Android 刷到 Ubuntu Touch 再换 postmarketOS，最后用官方 v7.1.3 tag 自己编 mainline 内核。最难的是一块 HX8394F + BOE 的屏：初始化成功、背光也亮，但开机第一次合成死活不上屏，必须手动按一下电源键才会出锁屏。这篇记录写清怎么查出根因、怎么用用户态绕过、以及怎么把绕过固化进镜像。",
+      specs: [
+        { k: "设备", v: "红米 4 标准版（prada）· a979c25e · 骁龙 430 / MSM8937 · 2GB + 32GB" },
+        { k: "引导", v: "lk2nd 0.5 · fastboot flash boot lk2nd-msm8952.img" },
+        { k: "系统", v: "postmarketOS v25.12（Alpine 3.23 + systemd 源）· Phosh 0.51 · Mesa 25.2.7" },
+        { k: "内核", v: "7.1.3-msm89x7 自编 mainline · #1 SMP PREEMPT Thu Dec 3 20:33:20 CST 2026 aarch64" },
+        { k: "面板", v: "xiaomi,prada-hx8394f-boe · 4 lanes RGB888 · VIDEO 模式 mode_flags=0x613" },
+        { k: "触屏", v: "敦泰 ft5426 @ i2c-1 0x38 · edt_ft5x06 · /dev/input/event4" },
+        { k: "分区", v: "userdata 内嵌分区表：p1 boot（ext2 225M）/ p2 root（ext4 4G）" },
+        { k: "接入", v: "USB NCM：手机 172.16.42.1 · ssh root@172.16.42.1 免密" },
+      ],
+      steps: [
+        { date: "路线", title: "Ubuntu Touch 试败 → pmOS 6.17.8 触屏失灵 → 自编 7.1.3", body: "最早走 Ubuntu Touch，tty 能上屏但桌面起不来，中途还吃了一次砖（EDL 救回）。换 postmarketOS 官方 qcom-msm89x7 镜像（6.17.8 内核）能进桌面，但触屏完全没反应——驱动把 ft5426 认成了 atmel。用 pmOS 官方 v7.1.3-r1 tag 重建内核后触屏通了，显示的黑屏问题也从此开始显形。" },
+        { date: "取证", title: "给面板驱动插桩 + 开机自动抓现场", body: "面板驱动只加 4 处 pr_info（probe / prepare enter / prepare on() ret / unprepare），编译必须带 ARCH=arm64 与交叉工具链，否则会用 host gcc 报 shadow-call-stack 不支持。另装一套取证 unit：开机 T+40s / T+140s 各写一份现场，含 cmdline、dpms、connector、背光、regulator、dri/0/state、完整 dmesg 与 trace、tinydm 与守护日志。" },
+        { date: "结论", title: "不是屏没点亮，是首次 modeset 没生效", body: "12-06 08:01 那次冷启动，三份日志时间线完全对齐：面板在 25.16s 就 prepare on() ret=0，一直报到 56.5s 才出现 unprepare——中间 31 秒没有任何面板动作。也就是说面板早就初始化好了，phoc 在 ~50s 的首次 modeset 没能把启用链路拉起来（同时报 connector DSI-1: Atomic commit failed: Resource busy）。一次完整的 disable→enable 就能把它拉正，这正是按电源键有效的原理。" },
+        { date: "治标", title: "用户态守护：用 D-Bus 复刻电源键", body: "phoc 把灭屏/亮屏暴露在 org.gnome.ScreenSaver 的 SetActive 上。守护脚本只用 D-Bus GetActive 探活（pgrep -x phoc 匹配不到进程，早期脚本因此空转 40 秒再盲做一遍），接口从无到有就做一次灭→亮循环；必须看到 dpms 真实 Off→On 跳变才算成功，否则最多重试 3 轮。实测开机 1 秒就绪、10 秒完成、不重复触发，phoc 崩溃重启也能自动恢复。" },
+        { date: "固化", title: "镜像 H：把治标烘进可刷镜像", body: "以 G 为基础，把守护与取证两套 unit（已 enable 进 graphical.target.wants）、插桩面板模块、原版面板模块备份一并写进 rootfs，并清掉实测无效的 trace_buf_size / trace_event 两个 cmdline 参数。产物展开回挂逐项核对：766 个 ko、面板模块 sha、两个 unit 的 symlink、账号与 dconf、boot 分区 cmdline 全部对上。" },
+      ],
+      fixes: [
+        { date: "坑 1", body: "Resource busy 不是病因：加 console=ttyMSM0 之后 busy 消失，屏幕照样黑，busy 只是症状。" },
+        { date: "坑 2", body: "fbcon 造不出提交：运行时注入 60 行内核控制台输出，dpu 提交计数仍是 0，当前 tty0 不接收 printk。" },
+        { date: "坑 3", body: "msm.fbdev=0 写得进去但对已建立的 fb0 无效；cmdline 正确写法是 msm.fbdev=0，裸 fbdev=0 无效。" },
+        { date: "坑 4", body: "pgrep -x phoc 匹配不到进程，别拿它探活；会话重启（重启 phoc）也复现不了冷启动故障。" },
+        { date: "坑 5", body: "解绑面板/DPU 想热重载模块会拆散 DRM 组件链（GPU OPP 报 no supported OPPs、/dev/fb0 消失），必须整机冷启动恢复。" },
+      ],
+      downloads: [
+        { label: "pmos-debugH.sparse.img · 1.90GiB · 完整可刷镜像（GitHub Release）", url: "https://github.com/tomcat080/post80s-uncle/releases/tag/redmi4-pmos-v1" },
+        { label: "lk2nd-msm8952.img · 323.6KB · boot 引导（lk2nd 0.5）", url: "https://github.com/tomcat080/post80s-uncle/releases/tag/redmi4-pmos-v1" },
+        { label: "SHA256SUMS.txt · 镜像与 lk2nd 校验清单", url: "https://github.com/tomcat080/post80s-uncle/releases/tag/redmi4-pmos-v1" },
+      ],
+      links: [
+        { label: "完整记录 · GitHub redmi-4/", url: "https://github.com/tomcat080/post80s-uncle/tree/main/redmi-4" },
+        { label: "本站 GitHub 发布页 · Releases", url: "https://github.com/tomcat080/post80s-uncle/releases" },
+      ],
+    },
+  },
+  {
+    slug: "fire-hd8-karnak",
+    title: "Fire HD 8 2018 短接解锁刷 LOS24",
+    tag: "刷机 / 旧平板",
+    desc: "Fire OS 7.3.3.1 免拆机失败后，开盖短接 CLK 进入 BootROM，用 amonet 完成 RPMB 降级和引导写入，再刷 TWRP、备份数据并 sideload LineageOS 24。",
+    tags: ["karnak", "Fire HD 8", "MT8163", "BootROM", "amonet", "TWRP", "LineageOS 24"],
+    hw: "Amazon Fire HD 8 2018 / karnak · G0W0T9059253F3WA",
+    status: "LOS24 运行中 · 未刷 GApps",
+    detail: {
+      intro: "这台 Fire HD 8 2018 在 Fire OS 7.3.3.1 上的 PL/LK/TEE 版本高于 mtk-su 与 fireos-step 的预期，软件漏洞路线失败。最终在 Mac 原生串口环境下开盖，把 CLK 测试点短接到屏蔽罩/地，进入 0e8d:0003 BootROM，由 amonet 完成握手、RPMB 降级、preloader/TZ/LK 写入和 fastboot 注入。",
+      specs: [
+        { k: "原系统", v: "Fire OS 7.3.3.1 / Android 9 / SDK 28 / 安全补丁 2024-08-01" },
+        { k: "最终系统", v: "LineageOS 24.0 UNOFFICIAL / Android 17 / SDK 37 / armeabi-v7a" },
+        { k: "短接点", v: "CLK 测试点接金属屏蔽罩/地；先等 Waiting for bootrom，再关机短接插 USB" },
+        { k: "备份", v: "TWRP /data/data 流式 tar.gz，646 MiB，24,605 个条目，gzip -t 通过" },
+        { k: "网络", v: "K2P 静态 IP 172.16.11.97/21，WiFi ADB 172.16.11.97:5555" },
+      ],
+      steps: [
+        { date: "免拆机", title: "mtk-su r18/r20 均失败", body: "关键报错为 Failed critical init step 3、setns failed: Permission denied；当前 PL=10、LK=6、TEE=267，高于 amonet 免拆机阈值 max_tee=258、max_lk=1、max_pl=5。" },
+        { date: "短接", title: "CLK 保持到脚本提示松开", body: "运行 run-bootrom-mac.command，看到 Waiting for bootrom 后关机、保持 CLK 短接并插 USB；出现 Remove the short and press Enter 后再松开并回车。成功时依次完成 GPT 检查、RPMB 降级、preloader/TZ/LK 写入、microloader 注入和重启。" },
+        { date: "TWRP", title: "刷入 recovery 与 MISC", body: "fastboot -s G0W0T9059253F3WA flash recovery bin/twrp.img，再刷 MISC boot-recovery.bin；进入 TWRP 3.3.1-0 后 ADB shell 为 root。" },
+        { date: "备份", title: "先备份 /data/data，再清数据", body: "TWRP 中流式备份 646 MiB 应用数据并校验 gzip；随后 twrp wipe data。该操作保留 /data/media 共享存储。" },
+        { date: "LOS24", title: "ADB Sideload 刷入", body: "ROM SHA256 为 0e68623d…fdd37；updater-script 不覆盖 recovery、不自动格式化 data。若首启卡动画，回 TWRP Format Data。" },
+        { date: "后续", title: "静态 IP、WiFi ADB 与应用商店", body: "通过系统 WiFi 设置配置 K2P 静态地址；USB 执行 adb tcpip 5555 后连接 WiFi ADB。华为应用市场可更新并触发 HMS 账号组件；OPPO 商店需使用 2022 年 32 位 com.oppo.market 9.4.0，新版 arm64-only 包无法安装。" },
+      ],
+      fixes: [
+        { date: "坑 1", body: "0e8d:2000 是 PreLoader，不是 BootROM；MTKClient 的 WDT 100/100 也不代表 exploit 成功。" },
+        { date: "坑 2", body: "第一次握手后 Device not configured 时，重新关机、拔线、保持短接再插，不要在未进入 GPT 检查前反复执行 brick 脚本。" },
+        { date: "坑 3", body: "OPPO 2026 新版 com.heytap.market 只有 arm64-v8a，在 32 位 karnak 上报 INSTALL_FAILED_NO_MATCHING_ABIS；旧包真实包名仍是 com.oppo.market。" },
+        { date: "坑 4", body: "普通 ADB shell 不能改 WiFi 静态 IP，adb root 也被 ro.debuggable=0 阻止；最终走系统设置完成。" },
+      ],
+      downloads: [
+        { label: "完整 GitHub 档案（含短接图、日志、脚本、哈希）", url: "https://github.com/tomcat080/post80s-uncle/tree/main/fire-hd8-karnak" },
+        { label: "短接与刷入总记录 README", url: "https://github.com/tomcat080/post80s-uncle/blob/main/fire-hd8-karnak/README.md" },
+        { label: "成功 BootROM 日志", url: "https://github.com/tomcat080/post80s-uncle/blob/main/fire-hd8-karnak/logs/bootrom-20261213-172649.log" },
+        { label: "XDA amonet 原帖", url: "https://xdaforums.com/t/unlock-root-twrp-unbrick-fire-hd-8-2018-karnak-amonet-3.3963496/" },
+      ],
+      links: [
+        { label: "在线教程：短接解锁与 LOS24", url: "tutorial-fire-hd8-karnak.html" },
+        { label: "GitHub 档案目录", url: "https://github.com/tomcat080/post80s-uncle/tree/main/fire-hd8-karnak" },
+        { label: "LOS24 发布页", url: "https://github.com/sonseh/fire-hd8-karnak-lineage/releases/tag/24.0-20261212" },
+      ],
+    },
+  },
+];
+
+const TOOLS = [
+  { title: "ollama_proxy.py", tag: "Python", desc: "Ollama 反代：token 鉴权、视觉/文本模型分流、抽帧与 OCR 快路径。" },
+  { title: "ts.sh / ts_scp.sh", tag: "Shell", desc: "SSH 免交互登录盒子的expect包装，超时可控，传文件一条命令。" },
+  { title: "rclone serve webdav", tag: "存储", desc: "无 root、无 App 把手机存储暴露成 WebDAV，macOS/Windows 直挂。" },
+  { title: "mtkclient", tag: "刷写", desc: "MTK 设备 Preloader 模式刷写，对天玑 6100+ 需指定签名 DA。" },
+  { title: "phone-nas 工具集", tag: "Windows", desc: "Windows 侧用 WinFsp 把 WebDAV 挂成固定磁盘，喂给迅雷下载。" },
+];
+
+/* ---------- 首页渲染 ---------- */
+function renderProjects() {
+  const grid = document.getElementById("projectGrid");
+  grid.innerHTML = PROJECTS.map((p) => `
+    <a class="card card-link" href="#p/${p.slug}">
+      <span class="tag">${p.tag}</span>
+      <h3>${p.title}</h3>
+      <div class="tags">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div>
+      <p>${p.desc}</p>
+      <div class="meta"><span>硬件：${p.hw}</span><span class="status">${p.status}</span></div>
+      ${p.detail ? '<span class="more">点进去看过程 →</span>' : '<span class="more muted">过程整理中</span>'}
+    </a>`).join("");
+}
+
+function renderTools() {
+  const grid = document.getElementById("toolGrid");
+  grid.innerHTML = TOOLS.map((t) => `
+    <article class="card">
+      <span class="tag">${t.tag}</span>
+      <h3>${t.title}</h3>
+      <p>${t.desc}</p>
+    </article>`).join("");
+}
+
+/* ---------- 详情页渲染 ---------- */
+function stepHTML(s, i) {
+  const img = s.img
+    ? `<figure class="tl-figure"><img src="${s.img}" alt="${s.caption || ""}" loading="lazy"><figcaption>${s.caption || ""}</figcaption></figure>`
+    : s.wantImg
+      ? `<div class="img-ph">配图位 · ${s.caption || "待补图"}</div>`
+      : "";
+  return `
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-body">
+        <div class="tl-head"><span class="tl-num">${i + 1}</span><span class="tl-date">${s.date}</span><h3>${s.title}</h3></div>
+        <p>${s.body}</p>
+        ${img}
+      </div>
+    </div>`;
+}
+
+function detailHTML(p) {
+  const d = p.detail;
+  if (!d) {
+    return `<div class="detail-wrap"><a class="back-link" href="#/">← 返回项目列表</a>
+      <h1>${p.title}</h1><p class="detail-intro">这篇的过程还在整理中，先留个位置。你把手头的图片和记录发我，我补上来。</p></div>`;
+  }
+  const specs = d.specs
+    ? `<div class="detail-specs">${d.specs.map((x) => `<div class="spec-item"><span>${x.k}</span><b>${x.v}</b></div>`).join("")}</div>`
+    : "";
+  const steps = d.steps ? `<h2 class="detail-h2">过程记录</h2><div class="timeline">${d.steps.map(stepHTML).join("")}</div>` : "";
+  const fixes = d.fixes
+    ? `<h2 class="detail-h2">踩过的坑</h2><div class="fixes">${d.fixes.map((f) => `<div class="fix"><span>${f.date}</span><p>${f.body}</p></div>`).join("")}</div>`
+    : "";
+  const downloads = d.downloads
+    ? `<h2 class="detail-h2">刷机包下载</h2><div class="downloads">${d.downloads.map((f) => f.url
+        ? `<a class="dl-item" href="${f.url}" download><span class="dl-icon">↓</span><span>${f.label}</span></a>`
+        : `<div class="dl-item pending"><span class="dl-icon">·</span><span>${f.label}</span><em>${f.note || ""}</em></div>`).join("")}</div>`
+    : "";
+  const links = d.links
+    ? `<h2 class="detail-h2">相关资料</h2><div class="detail-links">${d.links.map((l) => `<a href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("")}</div>`
+    : "";
+  return `
+    <div class="detail-wrap">
+      <a class="back-link" href="#/">← 返回项目列表</a>
+      <div class="detail-head">
+        <span class="tag">${p.tag}</span>
+        <h1>${p.title}</h1>
+        <div class="detail-meta"><span>硬件：${p.hw}</span><span class="status">${p.status}</span></div>
+        <div class="tags">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div>
+      </div>
+      <p class="detail-intro">${d.intro}</p>
+      ${specs}
+      ${steps}
+      ${fixes}
+      ${downloads}
+      ${links}
+      <a class="back-link bottom" href="#/">← 返回项目列表</a>
+    </div>`;
+}
+
+/* ---------- 路由：单页切换 + hash ---------- */
+const siteMain = document.getElementById("top");
+const detailView = document.getElementById("detailView");
+
+function route() {
+  const m = location.hash.match(/^#p\/([\w-]+)$/);
+  if (m) {
+    const p = PROJECTS.find((x) => x.slug === m[1]);
+    if (p) {
+      siteMain.hidden = true;
+      detailView.hidden = false;
+      detailView.innerHTML = detailHTML(p);
+      window.scrollTo(0, 0);
+      document.title = `${p.title} · 80后大叔`;
+      return;
+    }
+  }
+  siteMain.hidden = false;
+  detailView.hidden = true;
+  document.title = "80后大叔 · 项目与工具展示";
+}
+
+/* ---------- 交互 ---------- */
+document.getElementById("year").textContent = new Date().getFullYear();
+const navToggle = document.getElementById("navToggle");
+const navLinks = document.getElementById("navLinks");
+navToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
+navLinks.querySelectorAll("a").forEach((a) =>
+  a.addEventListener("click", () => navLinks.classList.remove("open"))
+);
+window.addEventListener("hashchange", route);
+
+renderProjects();
+renderTools();
+route();

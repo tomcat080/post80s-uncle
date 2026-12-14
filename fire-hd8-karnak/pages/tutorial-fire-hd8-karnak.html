@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fire HD 8 2018（karnak）短接 BROM 解锁与 LOS24 刷入</title>
+<meta name="description" content="Fire HD 8 2018 / karnak 在 Fire OS 7.3.3.1 上免拆机失败后，通过 CLK 测试点短接进入 BootROM，使用 amonet 解锁、刷 TWRP、备份数据并安装 LineageOS 24。" />
+<meta name="color-scheme" content="light" />
+<style>
+:root{--bg:#fbfbf9;--fg:#16181c;--muted:#5f6673;--line:#e4e4df;--card:#fff;--accent:#0a7cff;--warn:#b4530a;--ok:#0a7c3a;--code:#f4f4f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 80px}
+header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:9}
+header .inner{max-width:860px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px;justify-content:space-between}
+a.brand{text-decoration:none;color:var(--fg);font-weight:700;letter-spacing:.02em}
+header nav a{margin-left:16px;color:var(--muted);text-decoration:none;font-size:14px}
+header nav a:hover{color:var(--accent)}
+.hero{padding:44px 0 8px}
+.kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+h1{font-size:30px;line-height:1.3;margin:0 0 12px}
+.sub{color:var(--muted);margin:0 0 18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.tags span{font-size:12px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:#fff}
+.alert{border:1px solid var(--line);border-left:3px solid var(--warn);background:#fffaf3;padding:12px 16px;border-radius:8px;margin:18px 0;font-size:14.5px}
+.alert.ok{border-left-color:var(--ok);background:#f4fbf6}
+h2{font-size:20px;margin:40px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:16px;margin:22px 0 8px;color:#22262c}
+p{margin:10px 0}
+ul,ol{padding-left:22px;margin:10px 0}
+li{margin:6px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px}
+pre{background:#1c1f24;color:#e8e8e4;padding:14px 16px;border-radius:8px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f7f7f4;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.step{margin:26px 0;padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.step h3{margin-top:0;display:flex;gap:10px;align-items:center}
+.num{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;align-items:center;justify-content:center;font-weight:600}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.dl a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--fg);text-decoration:none;padding:8px 14px;border-radius:8px;font-size:14px}
+.dl a:hover{border-color:var(--accent);color:var(--accent)}
+figure{margin:22px 0;text-align:center}
+figure img{max-width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px}
+figcaption{color:var(--muted);font-size:13px;margin-top:8px}
+footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+@media(max-width:560px){h1{font-size:24px}header nav{display:none}pre{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="inner">
+  <a class="brand" href="https://zhengba-lab.pages.dev">⚡ 80后大叔</a>
+  <nav><a href="#short">短接</a><a href="#flash">刷入</a><a href="#network">网络</a><a href="#apps">商店</a></nav>
+</div></header>
+
+<div class="wrap">
+<section class="hero">
+  <p class="kicker">Amazon Fire HD 8 2018 · karnak · MT8163</p>
+  <h1>CLK 短接进入 BootROM，把 Fire HD 8 2018 刷成 LOS24</h1>
+  <p class="sub">Fire OS 7.3.3.1 上 mtk-su 与免拆机脚本均不满足版本条件；最终用 Mac 原生串口、CLK 测试点短接、amonet、TWRP 和 ADB Sideload 完成。</p>
+  <div class="tags"><span>karnak</span><span>Fire OS 7.3.3.1</span><span>BootROM</span><span>amonet</span><span>TWRP</span><span>LineageOS 24</span></div>
+  <div class="alert"><b>风险提示：</b>这是特定序列号设备 <code>G0W0T9059253F3WA</code> 的第一手记录，不是通用刷机保证。短接、写 preloader/TZ/LK、清 data 都可能导致设备变砖；操作前先备份应用数据和关键分区。</div>
+</section>
+
+<h2 id="short">一、短接时序：先等脚本，再插线</h2>
+<div class="card">
+<p>免拆机路线已经被版本号否决：</p>
+<pre>PL=10，LK=6，TEE=267
+max_tee=258，max_lk=1，max_pl=5
+mtk-su r18/r20：Failed critical init step 3 / setns failed: Permission denied</pre>
+<p>因此直接走硬件 BootROM。Mac 不需要先装 Linux；amonet 自带 macOS 串口扫描，Python 3.14 + pyserial 3.5 已验证可用。</p>
+</div>
+
+<figure>
+  <img src="fire-hd8-karnak-clk.png" alt="karnak 主板 CLK 短接点" />
+  <figcaption>CLK 测试点接金属屏蔽罩/地；实际位置以主板丝印和原帖图片为准。</figcaption>
+</figure>
+
+<div class="step">
+<h3><span class="num">1</span>先启动等待脚本</h3>
+<pre>cd /Volumes/mac/TARGET-20261126/FireHD8-8th
+./tools/run-bootrom-mac.command</pre>
+<p>脚本会进入 amonet 目录并等待新串口。看到 <code>Waiting for bootrom</code> 后再进行下一步。</p>
+</div>
+
+<div class="step">
+<h3><span class="num">2</span>关机、保持短接、插入 USB</h3>
+<ol>
+<li>拔掉 USB，让设备完全关机。</li>
+<li>用镊子或导线保持 <b>CLK 测试点与金属屏蔽罩/地</b>短接。</li>
+<li>保持短接状态插入 USB；通常不需要按电源键。</li>
+</ol>
+</div>
+
+<div class="step">
+<h3><span class="num">3</span>看到提示后再松开</h3>
+<p>脚本识别到 BootROM 后会输出：</p>
+<pre>* * * If you have a short attached, remove it now * * *
+* * * Press Enter to continue * * *</pre>
+<p><b>此时才松开短接，并在终端按回车。</b>松得太早，设备可能回到普通 PreLoader；松得太晚，可能影响后续握手。</p>
+</div>
+
+<div class="alert ok"><b>成功标志：</b>依次出现 <code>Handshake</code>、<code>Init crypto engine</code>、<code>Load payload</code>、<code>all good</code>、<code>Check GPT</code>、<code>rpmb downgrade ok</code>、<code>Flash preloader</code>、<code>Flash tz</code>、<code>Flash lk</code>、<code>Inject microloader</code>、<code>Force fastboot</code> 和 <code>Reboot</code>，最终退出码为 0。</div>
+
+<h3>PreLoader 与 BootROM 的区别</h3>
+<table>
+<tr><th>USB ID</th><th>状态</th><th>处理</th></tr>
+<tr><td><code>0e8d:0003</code></td><td>BootROM / MT6227</td><td>可继续 amonet 握手。</td></tr>
+<tr><td><code>0e8d:2000</code></td><td>MT65xx PreLoader</td><td>短接时机或供电不对；重新关机、拔线、保持短接再插。</td></tr>
+</table>
+<p>MTKClient 停在 <code>WDT 100/100</code> 只代表关闭看门狗这一步完成，不代表 BROM exploit、分区读取或解锁成功。若反复回到 PreLoader，可尝试断开电池后重新短接；不要在未确认 BROM 时盲目执行 brick 脚本。</p>
+
+<h2 id="flash">二、TWRP、数据备份与 LOS24</h2>
+<p>amonet 成功后设备进入 hacked fastboot，序列号恢复为 <code>G0W0T9059253F3WA</code>。刷入 TWRP：</p>
+<pre>fastboot -s G0W0T9059253F3WA flash recovery bin/twrp.img
+fastboot -s G0W0T9059253F3WA flash MISC bin/boot-recovery.bin
+fastboot -s G0W0T9059253F3WA reboot</pre>
+<p>TWRP 3.3.1-0 中 ADB shell 为 root。应用私有数据备份为：</p>
+<pre>backup-20261213/twrp-data-data.tar.gz
+大小：677,477,209 字节
+条目：24,605
+SHA-256：5451ec280c7007771bb0e0e31b497b4e67aa6468965dc204bd141f3c3cb82c76</pre>
+<p>随后清数据并 sideload LOS24：</p>
+<pre>adb -s G0W0T9059253F3WA shell twrp wipe data
+adb -s G0W0T9059253F3WA sideload \
+  /Volumes/mac/TARGET-20261126/FireHD8-8th/downloads/lineage-24.0-20261212-UNOFFICIAL-karnak.zip</pre>
+<p>ROM 校验值：</p>
+<pre>0e68623df86f57173b48f2d8887efa9af657896a0583902fd5cd9071720fdd37</pre>
+<p>该 ROM 不覆盖 recovery，也不自动格式化 data。若首次开机长时间停在动画，回 TWRP 执行 Format Data，而不是反复强制重启。当前未刷 GApps；若以后刷，必须使用 MindTheGapps 17 的 <b>arm</b> 包。</p>
+
+<h2 id="network">三、静态 IP 与 WiFi ADB</h2>
+<table>
+<tr><th>项目</th><th>值</th></tr>
+<tr><td>SSID</td><td>K2P</td></tr>
+<tr><td>IP / 前缀</td><td>172.16.11.97/21</td></tr>
+<tr><td>网关</td><td>172.16.10.1</td></tr>
+<tr><td>DNS</td><td>114.114.114.114、223.5.5.5</td></tr>
+<tr><td>WiFi ADB</td><td>172.16.11.97:5555</td></tr>
+</table>
+<pre>adb -s G0W0T9059253F3WA tcpip 5555
+adb connect 172.16.11.97:5555</pre>
+<p><code>adb tcpip 5555</code> 重启后通常失效；重启后需要重新插 USB 执行，或使用 Android 17 无线调试配对。</p>
+
+<h2 id="apps">四、无 GMS 应用商店验证</h2>
+<div class="card">
+<h3>华为应用市场</h3>
+<p><code>com.huawei.appmarket 16.10.1.300</code> 可安装、联网、浏览、更新；登录华为账号时会安装 <code>com.huawei.hwid 6.16.4.372</code>。未完成账号登录和第三方 App 下载验证。</p>
+</div>
+<div class="card">
+<h3>OPPO 软件商店</h3>
+<p>2026 年新版 <code>com.heytap.market</code> 只有 arm64-v8a，在这台 32 位设备上安装失败。可运行的是 2022 年旧包：</p>
+<pre>包名：com.oppo.market
+版本：9.4.0（versionCode 90402）
+ABI：armeabi-v7a
+入口：com.oppo.market.activity.MainActivity</pre>
+<p>首页、协议页和底部导航正常；旧版搜索提交未成功，第三方下载、OPPO 账号登录和微软应用实际运行尚未验证。</p>
+</div>
+
+<div class="dl">
+  <a href="https://github.com/tomcat080/post80s-uncle/tree/main/fire-hd8-karnak">GitHub 完整档案</a>
+  <a href="https://github.com/tomcat080/post80s-uncle/blob/main/fire-hd8-karnak/README.md">短接与刷入总记录</a>
+  <a href="https://github.com/tomcat080/post80s-uncle/blob/main/fire-hd8-karnak/logs/bootrom-20261213-172649.log">成功 BROM 日志</a>
+  <a href="https://xdaforums.com/t/unlock-root-twrp-unbrick-fire-hd-8-2018-karnak-amonet-3.3963496/">XDA amonet 原帖</a>
+</div>
+
+<footer>
+个人设备实测记录，命令以当时固件、硬件修订和网络环境为准；刷机、短接、清数据和写分区均有风险。<br />
+最后更新：2026-12-14
+</footer>
+</div>
+</body>
+</html>

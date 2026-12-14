@@ -1,5 +1,5 @@
 ff94e7a35ff52e87991ce3167febbc28d78ef29e6913f98f3c5613431a381bf6  ./.gitignore
-8d23e73247098fb7666d27826a1640233405efd815d49c5cee21beadd0fac90a  ./README.md
+50878ae6ea1b8e739d3640123eabdf3bdd861e7f08bc1ec73f004aee5ccb2f86  ./README.md
 519a602dda186e2ab576d661852cea7b81e57d15fcefd8c962d909cc24c6a147  ./app-store-screenshots/appgallery-after-agree-20261214-204051.png
 385160deaf927730acfef85aa2712c8943077e6531d9fca1c81e705e5a6fd6a2  ./app-store-screenshots/hms-done-20261214-204815.png
 51c1bb4849efef6559bdf993dce286fe5d08d2c6a9c85630a9f27327e79b75fc  ./app-store-screenshots/latest-home-20261214-204311.png
@@ -49,6 +49,10 @@ bfbb1ef4d5cab2647bb3603d408642329e18644222afbdedd803ef73789ab105  ./logs/bootrom
 a57048eaa72dc8624924ceb5183ab03ee6d79bb890cd2e15d0d6b79488881f66  ./logs/bootrom-20261213-172649.log
 ae470ab2fc58ab9d43b88e469fa0633d6efde3387fffe21fb041c46f108d199f  ./logs/los-sideload-20261213-173813.log
 7a9b808417c108e099df6321d03e2ac784003a15fb0839f104d4175b61de2ec1  ./manifest/large-artifacts.md
+072f3a7d6b603e4bc6eea1fef3ba2005c7fd84ebe6ee3f96f1f9839e782c9ca7  ./pages/README.md
+6212e0b951bca033b4f76fdbe86c1b41f45093419873abe4248487a9cc528743  ./pages/app.js.snapshot
+3fb326d5f1808f8600e55a1187e82cbf6e8a39600fbd58fef1ae44f8cc5a9157  ./pages/fire-hd8-karnak-clk.png
+db21b34aee4952426e65f5c9852d64854e29ea57accf2e3bec7789e4da64aea3  ./pages/tutorial-fire-hd8-karnak.html
 7c6837136b3bb49f6f7e001c3d6ca072edf1b8ea5045eeebdaf35e96320e9e40  ./repo-info/README.md
 76abbe7b9fc65b08cd7f2ee120a7ea0fd72f011c0a7bd1a2eb09c97e3b207cbc  ./repo-info/karnak.json
 f8ebe7b674a95f27a81dabfa78f203366561043bbeb0c6c3c0ce21c87e3a3e47  ./repo-info/release-24.0-20261212.json

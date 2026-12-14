@@ -6,6 +6,8 @@
 - 最终系统：LineageOS 24.0，Android 17 / SDK 37，`armeabi-v7a`
 - 记录时间：2026-12-13 至 2026-12-14
 - 当前状态：**LOS24 已可正常使用；未刷 GApps；WiFi 静态地址和 WiFi ADB 已配置；华为/OPPO 应用商店完成基础可用性验证。**
+- 在线展示页：<https://zhengba-lab.pages.dev/tutorial-fire-hd8-karnak.html>
+- Pages 源码快照：[`pages/`](pages/)
 
 > 所有 ADB/Fastboot 操作均显式锁定 `G0W0T9059253F3WA`。同一台 Mac 上还有 `244dc841`（natrium）和 `c22f23ce`（SC-01E），不能混用序列号。
 
