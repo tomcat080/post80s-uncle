@@ -1,0 +1,10 @@
+Archive:  /Users/tom-mbp162/WorkBuddy/2026-10-14-20-25-37/post80s-uncle/fire-hd8-karnak/artifacts/xda-amonet/amonet-karnak-return-to-stock.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+        0  09-01-2019 22:16   amonet/
+        0  09-01-2019 22:16   amonet/bin/
+ 10022912  09-01-2019 22:16   amonet/bin/recovery.img
+  9246720  09-01-2019 22:16   amonet/bin/boot.img
+      278  09-01-2019 22:16   amonet/return-to-stock.sh
+---------                     -------
+ 19269910                     5 files

@@ -4,7 +4,7 @@
 
 - 🌐 **展示主页**：[zhengba-lab.pages.dev](https://zhengba-lab.pages.dev)
 - 📖 **在线教程**：[POCO F1 刷 iOS 16.7.16](https://zhengba-lab.pages.dev/tutorial-poco-f1-ios16.html)（站点项目卡 `#p/poco-f1-ios16` 是同源内容）· [Moto G5S Plus 刷 Ubuntu Touch](https://zhengba-lab.pages.dev/tutorial-g5s-plus-ubuntutouch.html) · [Mac 本机本地翻译模型搭建](https://zhengba-lab.pages.dev/tutorial-mac-local-translation.html) · [Fire HD 8 2018 短接解锁与 LOS24](https://zhengba-lab.pages.dev/tutorial-fire-hd8-karnak.html)
-- 📁 **本仓库**：过程记录、补丁、脚本、小体积素材（镜像走 Releases）
+- 📁 **本仓库**：过程记录、补丁、脚本、小体积素材；大镜像走 Releases，小型工具包/APK 可随设备目录归档
 - 🔗 **参考资料**：[司徒大哥的教学站](https://steward-fu.github.io/website/index.htm)
 
 ## 目录约定
@@ -29,7 +29,7 @@ images/                     # 只放跨项目复用的素材
 
 为什么这样分：
 
-- **镜像不进仓库**：GitHub 单文件硬上限 100 MB、历史永久保留二进制；机型专属的 boot.img / 内核 / 根镜像一律发 Release，README 里挂链接。
+- **大镜像不进仓库**：GitHub 单文件硬上限 100 MB、历史永久保留二进制；机型专属的 boot.img / 内核 / 根镜像优先发 Release，README 里挂链接。小于 100 MB 的原始工具压缩包、APK 和校验清单可随设备目录归档。
 - **机型内部按方向分**：同一台机器可能先刷 Linux 再刷 iOS，方向混在一个 README 里会越来越难读。
 - **firmware 只收通用件**：单机型专属的东西放回该机型目录，避免 `firmware/` 变成大杂烩。
 - **只有一个方向的设备不套空壳**：像 iRiver D8、小米路由 4C 这种只干过一件事的机器，长文就是它的记录，`README.md` 直接放在设备目录下，不额外造一层空的方向目录；等出现第二个方向再拆。
@@ -69,6 +69,8 @@ images/                     # 只放跨项目复用的素材
 │   ├── images/      # CLK 短接点实拍
 │   ├── scripts/     # Mac bootrom 启动器、K2P 静态 IP 自动化
 │   ├── logs/        # BROM 握手、RPMB 降级、LOS sideload 日志
+│   ├── artifacts/   # 小型 amonet/mtk-su 压缩包、应用 APK 与 zip 清单
+│   ├── sources/     # XDA、LOS 原编译仓库等出处摘录
 │   ├── backup-metadata/ # 包列表、属性、分区链接等备份元数据（不含 646MB 数据 tar）
 │   └── manifest/    # 复制文件 SHA256 与大文件冷备清单
 ├── firmware/       # 跨机型通用原厂包 / 工具链
@@ -119,6 +121,7 @@ images/                     # 只放跨项目复用的素材
 - **POCO F1 / iOS 16**：启动镜像（shim boot.img ×4）+ AKS 内核走 [Release poco-f1-ios16-boot-v1](https://github.com/tomcat080/post80s-uncle/releases/tag/poco-f1-ios16-boot-v1)，附 `SHA256SUMS.txt`。
   - 音频/WiFi 封存后另发 [aud_stable](https://github.com/tomcat080/post80s-uncle/releases/tag/poco-f1-ios16-aud-stable-v1)：`sweetwlan=0`，不启动音频 stage；sha256 `b7475097…`，含 `SHA256SUMS.txt`。
   - 12.1GB 根文件系统与 21.4GB raw 镜像**不进 GitHub**（单文件上限 2GB，且体积/带宽不划算），冷备在 `rock-tom@172.16.14.177:~/backups/beryllium-poco-f1-ios16-20261119/`（67GiB / 165 文件，SHA 逐件核对通过）；重建方法见 [ios16/docs/04](poco-f1/ios16/docs/04-内核重建通道.md)。
+- **Fire HD 8 2018（karnak）**：840 MB LOS24 ROM 不重复托管，直接引用原编译者 `sonseh` 的 [GitHub 仓库](https://github.com/sonseh/fire-hd8-karnak-lineage) 与 [24.0-20261212 Release](https://github.com/sonseh/fire-hd8-karnak-lineage/releases/tag/24.0-20261212)；amonet、mtk-su 和应用 APK 等小型原始包已归档在 [`fire-hd8-karnak/artifacts/`](fire-hd8-karnak/artifacts/)。
 
 ## 关于这些记录
 

@@ -51,7 +51,7 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);color:v
 <body>
 <header><div class="inner">
   <a class="brand" href="https://zhengba-lab.pages.dev">⚡ 80后大叔</a>
-  <nav><a href="#short">短接</a><a href="#flash">刷入</a><a href="#network">网络</a><a href="#apps">商店</a></nav>
+  <nav><a href="#short">短接</a><a href="#flash">刷入</a><a href="#network">网络</a><a href="#apps">商店</a><a href="#sources">出处</a></nav>
 </div></header>
 
 <div class="wrap">
@@ -157,10 +157,18 @@ ABI：armeabi-v7a
 <p>首页、协议页和底部导航正常；旧版搜索提交未成功，第三方下载、OPPO 账号登录和微软应用实际运行尚未验证。</p>
 </div>
 
+<h2 id="sources">五、镜像出处与致谢</h2>
+<div class="card">
+  <p>本次使用的 LineageOS 24.0 是非官方构建，原编译仓库为 <a href="https://github.com/sonseh/fire-hd8-karnak-lineage">sonseh/fire-hd8-karnak-lineage</a>，对应 Release 为 <a href="https://github.com/sonseh/fire-hd8-karnak-lineage/releases/tag/24.0-20261212">24.0-20261212</a>。ROM 本体约 802 MiB，未重复托管到个人档案库；仓库内保留校验值、Release 链接和原 README 摘录。</p>
+  <p>短接与 amonet 流程来自 <a href="https://xdaforums.com/t/unlock-root-twrp-unbrick-fire-hd-8-2018-karnak-amonet-3.3963496/">k4y0z 的 XDA 指南</a>，硬件短接说明见<a href="https://xdaforums.com/t/unlock-root-twrp-unbrick-fire-hd-8-2018-karnak-amonet-3.3963496/post-80166354">第 2 楼</a>；原始工作来自 <code>@xyz\`</code>，免拆机尝试使用 <code>@diplomatic</code> 的 mtk-su。</p>
+  <p>小型 amonet/mtk-su 压缩包、华为与 OPPO 安装包、压缩包清单和 XDA 出处摘录已归档在 GitHub 档案的 <code>fire-hd8-karnak/artifacts/</code> 与 <code>fire-hd8-karnak/sources/</code>。</p>
+</div>
+
 <div class="dl">
   <a href="https://github.com/tomcat080/post80s-uncle/tree/main/fire-hd8-karnak">GitHub 完整档案</a>
   <a href="https://github.com/tomcat080/post80s-uncle/blob/main/fire-hd8-karnak/README.md">短接与刷入总记录</a>
-  <a href="https://github.com/tomcat080/post80s-uncle/blob/main/fire-hd8-karnak/logs/bootrom-20261213-172649.log">成功 BROM 日志</a>
+  <a href="https://github.com/tomcat080/post80s-uncle/tree/main/fire-hd8-karnak/artifacts">小型工具包与 APK</a>
+  <a href="https://github.com/sonseh/fire-hd8-karnak-lineage/releases/tag/24.0-20261212">LOS24 原编译 Release</a>
   <a href="https://xdaforums.com/t/unlock-root-twrp-unbrick-fire-hd-8-2018-karnak-amonet-3.3963496/">XDA amonet 原帖</a>
 </div>
 

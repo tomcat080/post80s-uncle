@@ -1,0 +1,10 @@
+Archive:  /Users/tom-mbp162/WorkBuddy/2026-10-14-20-25-37/post80s-uncle/fire-hd8-karnak/artifacts/mtk-su/mtk-su_r20.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+        0  01-01-2019 14:00   arm/
+    64780  01-01-2019 14:00   arm/mtk-su
+        0  01-01-2019 14:00   arm64/
+    65136  01-01-2019 14:00   arm64/mtk-su
+      526  01-01-2019 14:00   readme.txt
+---------                     -------
+   130442                     5 files

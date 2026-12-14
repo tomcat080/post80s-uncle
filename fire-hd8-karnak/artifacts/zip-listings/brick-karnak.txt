@@ -1,0 +1,13 @@
+Archive:  /Users/tom-mbp162/WorkBuddy/2026-10-14-20-25-37/post80s-uncle/fire-hd8-karnak/artifacts/xda-amonet/brick-karnak.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+        0  09-23-2019 07:20   amonet/
+        0  09-12-2019 04:22   amonet/bin/
+  7314048  09-12-2019 04:22   amonet/bin/fastboot
+114624136  09-12-2019 04:22   amonet/bin/brick-6312.img
+114644592  09-12-2019 04:22   amonet/bin/brick.img
+  7050644  09-12-2019 04:22   amonet/bin/fastboot32
+      461  09-12-2019 04:22   amonet/brick-6312.sh
+      456  09-12-2019 04:22   amonet/brick.sh
+---------                     -------
+243634337                     8 files

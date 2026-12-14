@@ -8,6 +8,9 @@
 - 当前状态：**LOS24 已可正常使用；未刷 GApps；WiFi 静态地址和 WiFi ADB 已配置；华为/OPPO 应用商店完成基础可用性验证。**
 - 在线展示页：<https://zhengba-lab.pages.dev/tutorial-fire-hd8-karnak.html>
 - Pages 源码快照：[`pages/`](pages/)
+- LOS24 原编译仓库：<https://github.com/sonseh/fire-hd8-karnak-lineage>
+- XDA amonet 原帖：<https://xdaforums.com/t/unlock-root-twrp-unbrick-fire-hd-8-2018-karnak-amonet-3.3963496/>
+- 小型工具包/APK 归档：[`artifacts/`](artifacts/)；出处摘录：[`sources/`](sources/)
 
 > 所有 ADB/Fastboot 操作均显式锁定 `G0W0T9059253F3WA`。同一台 Mac 上还有 `244dc841`（natrium）和 `c22f23ce`（SC-01E），不能混用序列号。
 
@@ -163,6 +166,12 @@ downloads/lineage-24.0-20261212-UNOFFICIAL-karnak.zip
 SHA-256：0e68623df86f57173b48f2d8887efa9af657896a0583902fd5cd9071720fdd37
 ```
 
+原编译仓库与 Release：
+
+- 仓库：<https://github.com/sonseh/fire-hd8-karnak-lineage>
+- Release：<https://github.com/sonseh/fire-hd8-karnak-lineage/releases/tag/24.0-20261212>
+- 出处摘录与署名：[`sources/sonseh-lineage-24.md`](sources/sonseh-lineage-24.md)
+
 刷入：
 
 ```bash
@@ -255,11 +264,15 @@ adb connect 172.16.11.97:5555
 
 ---
 
-## 6. 大文件与冷备位置
+## 6. 二进制归档与冷备位置
 
-GitHub 只保存文本、脚本、小截图和日志；ROM、数据 tar、amonet 压缩包等二进制不进仓库。哈希和原路径见：
+小于 GitHub 单文件限制的原始工具压缩包、应用 APK 和压缩包清单已入库到 [`artifacts/`](artifacts/)：
 
-[`manifest/large-artifacts.md`](manifest/large-artifacts.md)
+- XDA amonet：`amonet-karnak-v3.0.1.zip`、`amonet-karnak-return-to-stock.zip`、`brick-karnak.zip`
+- mtk-su：`r18`、`r19`、`r20`
+- 应用商店：华为初始 APK、OPPO 32 位旧包、OPPO arm64-only 新包
+
+仍不进 Git 的大文件是 840 MB ROM 和 646 MiB TWRP 数据备份；哈希、原路径和说明见 [`manifest/large-artifacts.md`](manifest/large-artifacts.md)。
 
 关键文件仍在 Mac 外置盘：
 
@@ -271,21 +284,32 @@ GitHub 只保存文本、脚本、小截图和日志；ROM、数据 tar、amonet
 
 - `downloads/lineage-24.0-20261212-UNOFFICIAL-karnak.zip`
 - `backup-20261213/twrp-data-data.tar.gz`
-- `amonet-karnak-v3.0.1.zip`
-- `amonet-karnak-return-to-stock.zip`
-- `brick-karnak.zip`
 - `tools/amonet-full/`
 - `tools/run-bootrom-mac.command`
 
 ---
 
-## 7. 资料来源
+## 7. 资料来源与致谢
+
+完整出处摘录和原始 README 归档在 [`sources/`](sources/)：
+
+- [`XDA amonet 指南摘录`](sources/xda-amonet-karnak-2019.md)
+- [`LOS24 原编译仓库与署名`](sources/sonseh-lineage-24.md)
+- [`LOS24 原始 README`](sources/sonseh-lineage-readme.md)
+
+外部链接：
 
 - XDA amonet 指南：<https://xdaforums.com/t/unlock-root-twrp-unbrick-fire-hd-8-2018-karnak-amonet-3.3963496/>
+- XDA 硬件短接说明（第 2 楼）：<https://xdaforums.com/t/unlock-root-twrp-unbrick-fire-hd-8-2018-karnak-amonet-3.3963496/post-80166354>
+- `@xyz\`` 原始降级/解锁线程：<https://xdaforums.com/hd8-hd10/orig-development/fire-hd-8-2018-downgrade-unlock-root-t3894256>
+- `@diplomatic` 的 mtk-su 线程：<https://xdaforums.com/hd8-hd10/orig-development/experimental-software-root-hd-8-hd-10-t3904595>
+- LOS24 仓库：<https://github.com/sonseh/fire-hd8-karnak-lineage>
 - LOS24 发布：<https://github.com/sonseh/fire-hd8-karnak-lineage/releases/tag/24.0-20261212>
 - LOS24 讨论：<https://xdaforums.com/t/rom-17-unofficial-lineageos-24-0-for-amazon-fire-hd-8-2018-karnak.4811787/>
 - 华为应用市场说明：<https://consumer.huawei.com/cn/support/content/zh-cn15839388/>
 - OPPO 软件商店下载页：<https://www.oppomobile.com/down.html>
+
+致谢：`k4y0z`、`@xyz\``、`@diplomatic` 的 amonet/mtk-su 工作；`sonseh` 的 LOS24 非官方编译；`mt8163` 团队及 `488315`、`bengris32`、`R0rt1z2` 等贡献者。
 
 ---
 

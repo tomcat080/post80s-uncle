@@ -1,0 +1,44 @@
+Archive:  /Users/tom-mbp162/WorkBuddy/2026-10-14-20-25-37/post80s-uncle/fire-hd8-karnak/artifacts/xda-amonet/amonet-karnak-v3.0.1.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+        0  09-12-2019 04:22   amonet/
+     1221  09-12-2019 04:22   amonet/functions.inc
+        0  09-12-2019 04:22   amonet/brom-payload/
+        0  09-12-2019 04:22   amonet/brom-payload/build/
+    18568  09-12-2019 04:22   amonet/brom-payload/build/payload.bin
+        0  09-12-2019 04:22   amonet/bin/
+  3446288  09-12-2019 04:22   amonet/bin/tz.img
+     2048  09-12-2019 04:22   amonet/bin/preloader.hdr1
+     1024  09-12-2019 04:22   amonet/bin/microloader.bin
+    16896  09-12-2019 04:22   amonet/bin/boot0.gpt
+   142928  09-12-2019 04:22   amonet/bin/preloader.bin
+  1048576  09-12-2019 04:22   amonet/bin/minisu.img
+   587368  09-12-2019 04:22   amonet/bin/busybox
+   350320  09-12-2019 04:22   amonet/bin/lk.bin
+     2048  09-12-2019 04:22   amonet/bin/preloader.hdr0
+ 13930496  09-12-2019 04:22   amonet/bin/twrp.img
+       14  09-12-2019 04:22   amonet/bin/boot-recovery.bin
+       69  09-12-2019 04:22   amonet/boot-fastboot.sh
+       69  09-12-2019 04:22   amonet/boot-recovery.sh
+        0  09-12-2019 04:22   amonet/lk-payload/
+        0  09-12-2019 04:22   amonet/lk-payload/build/
+     2872  09-12-2019 04:22   amonet/lk-payload/build/payload.bin
+       54  09-12-2019 04:22   amonet/bootrom-step.sh
+     3672  09-12-2019 04:22   amonet/fireos-step.sh
+       62  09-12-2019 04:22   amonet/bootrom-step-minimal.sh
+        0  09-12-2019 04:22   amonet/modules/
+      431  09-12-2019 04:22   amonet/modules/handshake2.py
+      176  09-12-2019 04:22   amonet/modules/logger.py
+     4022  09-12-2019 04:22   amonet/modules/load_payload.py
+      291  09-12-2019 04:22   amonet/modules/handshake.py
+     6647  09-12-2019 04:22   amonet/modules/common.py
+     6816  09-12-2019 04:22   amonet/modules/main.py
+      179  09-12-2019 04:22   amonet/fastboot-step.sh
+        0  09-12-2019 04:22   META-INF/
+        0  09-12-2019 04:22   META-INF/com/
+        0  09-12-2019 04:22   META-INF/com/google/
+        0  09-12-2019 04:23   META-INF/com/google/android/
+     4642  09-12-2019 04:22   META-INF/com/google/android/update-binary
+        8  09-12-2019 04:22   META-INF/com/google/android/updater-script
+---------                     -------
+ 19577805                     39 files
