@@ -11,3 +11,7 @@
 *.new.dat.br
 *.system.transfer.list
 *.vendor.transfer.list
+
+# 已确认小于 GitHub 单文件限制的原始工具包和测试 APK 随档案入库
+!artifacts/**/*.zip
+!artifacts/**/*.apk
