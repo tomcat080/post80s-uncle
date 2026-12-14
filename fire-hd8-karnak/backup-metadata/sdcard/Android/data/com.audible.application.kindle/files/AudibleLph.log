@@ -1,0 +1,23 @@
+
+sharedUserId:null
+sharedUserLabel:0
+packageName:com.audible.application.kindle
+versionName:Audible_2090211610
+versionCode:2090211610
+
+RELEASE:9
+SDK:28
+BOARD: karnak
+BRAND:Amazon
+DEVICE:karnak
+DISPLAY:PS7331.4494N
+FINGERPRINT:Amazon/karnak/karnak:9/PS7331.4494N/0031575870976:user/amz-p,release-keys
+HOST:2f49c58a9a23
+ID:PS7331.4494N
+MODEL:KFKAWI
+PRODUCT:karnak
+TAGS:amz-p,release-keys
+TYPE:user
+USER:build
+PROCESS:14645
+

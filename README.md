@@ -3,7 +3,7 @@
 > 浙江台州，爱折腾旧电子设备的 80 后。这里是我第一手折腾记录的**原始档案库**——只记录、不教学，踩过的坑比成功更值得留底。
 
 - 🌐 **展示主页**：[zhengba-lab.pages.dev](https://zhengba-lab.pages.dev)
-- 📖 **在线教程**：[POCO F1 刷 iOS 16.7.16](https://zhengba-lab.pages.dev/tutorial-poco-f1-ios16.html)（站点项目卡 `#p/poco-f1-ios16` 是同源内容）· [Moto G5S Plus 刷 Ubuntu Touch](https://zhengba-lab.pages.dev/tutorial-g5s-plus-ubuntutouch.html) · [Mac 本机本地翻译模型搭建](https://zhengba-lab.pages.dev/tutorial-mac-local-translation.html)
+- 📖 **在线教程**：[POCO F1 刷 iOS 16.7.16](https://zhengba-lab.pages.dev/tutorial-poco-f1-ios16.html)（站点项目卡 `#p/poco-f1-ios16` 是同源内容）· [Moto G5S Plus 刷 Ubuntu Touch](https://zhengba-lab.pages.dev/tutorial-g5s-plus-ubuntutouch.html) · [Mac 本机本地翻译模型搭建](https://zhengba-lab.pages.dev/tutorial-mac-local-translation.html) · [Fire HD 8 2018 短接解锁与 LOS24](https://zhengba-lab.pages.dev/tutorial-fire-hd8-karnak.html)
 - 📁 **本仓库**：过程记录、补丁、脚本、小体积素材（镜像走 Releases）
 - 🔗 **参考资料**：[司徒大哥的教学站](https://steward-fu.github.io/website/index.htm)
 
@@ -63,6 +63,14 @@ images/                     # 只放跨项目复用的素材
 │   ├── README.md
 │   ├── scripts/     # 开机现场抓日志、屏幕唤醒守护、镜像构建脚本
 │   └── logs/        # 面板实测日志
+├── fire-hd8-karnak/ # Amazon Fire HD 8 2018（karnak）：CLK 短接 BROM、amonet、TWRP、LOS24
+│   ├── README.md    # 短接时序、备份、刷入、静态 IP/WiFi ADB 与应用商店测试总索引
+│   ├── docs/        # 原始过程记录
+│   ├── images/      # CLK 短接点实拍
+│   ├── scripts/     # Mac bootrom 启动器、K2P 静态 IP 自动化
+│   ├── logs/        # BROM 握手、RPMB 降级、LOS sideload 日志
+│   ├── backup-metadata/ # 包列表、属性、分区链接等备份元数据（不含 646MB 数据 tar）
+│   └── manifest/    # 复制文件 SHA256 与大文件冷备清单
 ├── firmware/       # 跨机型通用原厂包 / 工具链
 └── images/         # 跨项目通用素材
 ```
@@ -82,6 +90,7 @@ images/                     # 只放跨项目复用的素材
 | DOOV MT6771 | 安卓老机改家庭 NAS | 已落地 | 整理中 |
 | R36S / R40S PRO（RK3326） | ArkOS4Clone 双前端打通：ES + MinUI、BIOS/素材回填、无线 SSH 运维 | ES 为主可切 MinUI，SSH 直连传文件改配置；本机型无整盘镜像，自制脚本/配置/DTB 随仓库走 | [详情](r36s-arkos/README.md) |
 | 红米 4（prada / MSM8937） | postmarketOS v25.12 + 自编 mainline 内核 `7.1.3-msm89x7`；显示 / 触屏 / USB 网络可用，开机黑屏以用户态守护绕过 | pmOS 运行中，内核黑屏根因未解；含开机抓日志、屏幕唤醒守护与镜像构建脚本 | [详情](redmi-4/README.md) |
+| Amazon Fire HD 8 2018（karnak） | Fire OS 7.3.3.1 免拆机失败后 CLK 短接 BROM，amonet 降级 RPMB/写引导，TWRP 备份数据并刷入 LOS24；K2P 静态 IP + WiFi ADB；华为/OPPO 商店无 GMS 基础验证 | LOS24/Android 17 运行中，未刷 GApps；短接时序、日志、备份哈希和应用商店兼容结论已归档 | [详情](fire-hd8-karnak/README.md) |
 
 ## 各机型 Release（刷机包都在这）
 
@@ -119,4 +128,4 @@ images/                     # 只放跨项目复用的素材
 
 ---
 
-*最后更新：2026-12-06*
+*最后更新：2026-12-14*

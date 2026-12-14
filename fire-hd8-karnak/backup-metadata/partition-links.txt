@@ -1,0 +1,21 @@
+total 0
+lrwxrwxrwx 1 root root 20 2026-12-03 12:43 MISC -> /dev/block/mmcblk0p9
+lrwxrwxrwx 1 root root 20 2026-12-03 12:43 PMT -> /dev/block/mmcblk0p2
+lrwxrwxrwx 1 root root 21 2026-12-03 12:43 boot -> /dev/block/mmcblk0p11
+lrwxrwxrwx 1 root root 25 2026-12-03 12:43 boot0hdr0 -> /dev/block/mmcblk0boot0p1
+lrwxrwxrwx 1 root root 25 2026-12-03 12:43 boot0hdr1 -> /dev/block/mmcblk0boot0p2
+lrwxrwxrwx 1 root root 25 2026-12-03 12:43 boot0img0 -> /dev/block/mmcblk0boot0p3
+lrwxrwxrwx 1 root root 25 2026-12-03 12:43 boot0img1 -> /dev/block/mmcblk0boot0p4
+lrwxrwxrwx 1 root root 21 2026-12-03 12:43 cache -> /dev/block/mmcblk0p15
+lrwxrwxrwx 1 root root 20 2026-12-03 12:43 dkb -> /dev/block/mmcblk0p4
+lrwxrwxrwx 1 root root 20 2026-12-03 12:43 kb -> /dev/block/mmcblk0p3
+lrwxrwxrwx 1 root root 20 2026-12-03 12:43 lk -> /dev/block/mmcblk0p5
+lrwxrwxrwx 1 root root 20 2026-12-03 12:43 metadata -> /dev/block/mmcblk0p8
+lrwxrwxrwx 1 root root 20 2026-12-03 12:43 proinfo -> /dev/block/mmcblk0p1
+lrwxrwxrwx 1 root root 21 2026-12-03 12:43 recovery -> /dev/block/mmcblk0p12
+lrwxrwxrwx 1 root root 21 2026-12-03 12:43 reserved -> /dev/block/mmcblk0p10
+lrwxrwxrwx 1 root root 21 2026-12-03 12:43 system -> /dev/block/mmcblk0p13
+lrwxrwxrwx 1 root root 20 2026-12-03 12:43 tee1 -> /dev/block/mmcblk0p6
+lrwxrwxrwx 1 root root 20 2026-12-03 12:43 tee2 -> /dev/block/mmcblk0p7
+lrwxrwxrwx 1 root root 21 2026-12-03 12:43 userdata -> /dev/block/mmcblk0p16
+lrwxrwxrwx 1 root root 21 2026-12-03 12:43 vendor -> /dev/block/mmcblk0p14

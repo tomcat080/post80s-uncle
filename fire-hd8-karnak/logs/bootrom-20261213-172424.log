@@ -1,0 +1,28 @@
+[2026-12-13 17:24:24.528787] Waiting for bootrom
+[2026-12-13 17:25:32.962310] Found port = /dev/cu.usbmodem142401
+[2026-12-13 17:25:33.134086] Handshake
+Traceback (most recent call last):
+  File "/Volumes/mac/TARGET-20261126/FireHD8-8th/tools/mac-check/venv/lib/python3.14/site-packages/serial/serialposix.py", line 575, in read
+    buf = os.read(self.fd, size - len(read))
+OSError: [Errno 6] Device not configured
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Volumes/mac/TARGET-20261126/FireHD8-8th/tools/amonet-full/amonet/modules/main.py", line 216, in <module>
+    main()
+    ~~~~^^
+  File "/Volumes/mac/TARGET-20261126/FireHD8-8th/tools/amonet-full/amonet/modules/main.py", line 111, in main
+    handshake(dev)
+    ~~~~~~~~~^^^^^
+  File "/Volumes/mac/TARGET-20261126/FireHD8-8th/tools/amonet-full/amonet/modules/handshake.py", line 9, in handshake
+    dev.handshake()
+    ~~~~~~~~~~~~~^^
+  File "/Volumes/mac/TARGET-20261126/FireHD8-8th/tools/amonet-full/amonet/modules/common.py", line 100, in handshake
+    c = self._writeb(b'\xa0')
+  File "/Volumes/mac/TARGET-20261126/FireHD8-8th/tools/amonet-full/amonet/modules/common.py", line 95, in _writeb
+    return self.dev.read()
+           ~~~~~~~~~~~~~^^
+  File "/Volumes/mac/TARGET-20261126/FireHD8-8th/tools/mac-check/venv/lib/python3.14/site-packages/serial/serialposix.py", line 581, in read
+    raise SerialException('read failed: {}'.format(e))
+serial.serialutil.SerialException: read failed: [Errno 6] Device not configured

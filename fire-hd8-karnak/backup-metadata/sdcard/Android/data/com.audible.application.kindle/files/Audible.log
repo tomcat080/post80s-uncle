@@ -1,0 +1,1500 @@
+
+sharedUserId:null
+sharedUserLabel:0
+packageName:com.audible.application.kindle
+versionName:Audible_2090211610
+versionCode:2090211610
+
+RELEASE:9
+SDK:28
+BOARD: karnak
+BRAND:Amazon
+DEVICE:karnak
+DISPLAY:PS7331.4494N
+FINGERPRINT:Amazon/karnak/karnak:9/PS7331.4494N/0031575870976:user/amz-p,release-keys
+HOST:2f49c58a9a23
+ID:PS7331.4494N
+MODEL:KFKAWI
+PRODUCT:karnak
+TAGS:amz-p,release-keys
+TYPE:user
+USER:build
+PROCESS:14645
+
+[12/12/2026 13:43:08中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Setting the in-app store ID for the current user.
+[12/12/2026 13:43:08中国标准时间]  [14645]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]selectedCountry ended up null in StoreIdFromCountry, forcing to "Other"
+[12/12/2026 13:43:09中国标准时间]  [14645]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Could not parse attribute disable_weblab_treatments_metrics_to_adobe for configuration {}, defaulting to false
+[12/12/2026 13:43:09中国标准时间]  [14645]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]MobileWeblabException while updating weblab
+	com.amazon.weblab.mobile.model.MobileWeblabException :: java.net.UnknownHostException: Unable to resolve host "msh.amazon.com": No address associated with hostname
+	at com.amazon.weblab.mobile.service.ServiceProxy.b(Unknown Source:135)
+	at com.amazon.weblab.mobile.service.ratelimiter.RequestsRateLimiter$1.b(Unknown Source:12)
+	at com.amazon.weblab.mobile.service.ratelimiter.RequestsRateLimiter$1.a(Unknown Source:0)
+	at com.amazon.weblab.mobile.service.ratelimiter.RequestsRateLimiter$RecordLimiter.e(Unknown Source:2)
+	at com.amazon.weblab.mobile.service.ratelimiter.RequestsRateLimiter$RecordLimiter.a(Unknown Source:3)
+	at com.amazon.weblab.mobile.service.ratelimiter.RequestsRateLimiter.b(Unknown Source:10)
+	at com.amazon.weblab.mobile.WeblabClientBase.z(Unknown Source:91)
+	at com.amazon.weblab.mobile.WeblabClientBase.update(Unknown Source:0)
+	at com.amazon.weblab.mobile.WeblabClientWithNameValidation.update(Unknown Source:2)
+	at com.audible.framework.weblab.WeblabManagerImpl$updateWeblab$2.invokeSuspend(Unknown Source:20)
+	at com.audible.framework.weblab.WeblabManagerImpl$updateWeblab$2.invoke(SourceFile:2)
+	at com.audible.framework.weblab.WeblabManagerImpl$updateWeblab$2.invoke(SourceFile:1)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.c(Unknown Source:7)
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.e(Unknown Source:53)
+	at kotlinx.coroutines.BuildersKt.g(Unknown Source:0)
+	at com.audible.framework.weblab.WeblabManagerImpl.p(Unknown Source:8)
+	at com.audible.framework.weblab.WeblabManagerImpl.j(Unknown Source:0)
+	at com.audible.framework.weblab.WeblabManagerImpl$updateWeblabAsync$1$1.invokeSuspend(Unknown Source:30)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(Unknown Source:11)
+	at kotlinx.coroutines.DispatchedTask.run(Unknown Source:128)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+	at java.lang.Thread.run(Thread.java:764)
+[12/12/2026 13:43:09中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]87 weblabs' treatment(s) changed, uploading new treatment(s) to Adobe
+[12/12/2026 13:43:09中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Generated new UniqueInstallId 0442f4e72bfb4b42a750a0349b8fdc16
+[12/12/2026 13:43:10中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Enabling DirectedId logging for this application.  DirectedId will be sent with each metric to DCM.
+[12/12/2026 13:43:10中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]LocalAssetScanner: Scan starts, 0 items in assetToCleanUpAfterScan
+[12/12/2026 13:43:10中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Found read-able location at /storage/emulated/0/Android/data/com.audible.application.kindle/files.
+[12/12/2026 13:43:10中国标准时间]  [14645]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Skipping non read-able, inferred directory location at /storage/emulated/0/Audible.
+[12/12/2026 13:43:10中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]LocalAssetScanner: cleaning up 0 items from database.
+[12/12/2026 13:43:10中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]ScanAndUpdateRepository complete
+[12/12/2026 13:43:10中国标准时间]  [14645]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]GlobalLibraryManager.refreshLibrary: No network available, not performing network refresh of library or collections.
+[12/12/2026 13:43:11中国标准时间]  [14645]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Unsupported TodoHandlerType, no handler registered for CUSTOMER_INFORMATION_UPDATED
+[12/12/2026 13:43:11中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Calling Customer Information - CustomerInformationRequest = BaseServiceRequest{headers=null, responseGroups=[ResponseGroup{value='customer_segment'} CUSTOMER_SEGMENT, ResponseGroup{value='subscription_details_premium'} SUBSCRIPTION_DETAILS_PREMIUM, ResponseGroup{value='directed_ids'} DIRECTED_IDS], associateCode='null', timestamp=null} com.audible.application.services.mobileservices.service.network.domain.request.CustomerInformationRequest@47448416
+[12/12/2026 13:43:11中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]StatsManager sessionIdProvider 460-3856693-4601623
+[12/12/2026 13:43:11中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Initializing our sync/modern stats platform
+[12/12/2026 13:43:11中国标准时间]  [14645]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Could not parse attribute drm_fallback_errors for configuration {}, defaulting to []
+[12/12/2026 13:43:11中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]DRM Fallback Errors retrieved. Size = 0
+[12/12/2026 13:43:11中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Refresh complete, start scan folder.
+[12/12/2026 13:43:11中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]LocalAssetScanner: Scan starts, 0 items in assetToCleanUpAfterScan
+[12/12/2026 13:43:11中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Found read-able location at /storage/emulated/0/Android/data/com.audible.application.kindle/files.
+[12/12/2026 13:43:11中国标准时间]  [14645]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Skipping non read-able, inferred directory location at /storage/emulated/0/Audible.
+[12/12/2026 13:43:11中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]LocalAssetScanner: cleaning up 0 items from database.
+[12/12/2026 13:43:11中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Local audio file scan complete.
+[12/12/2026 13:43:11中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]No network connectivity exists
+[12/12/2026 13:43:11中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]StatsManager connectionChangedUpdate network calls PREVENTED
+[12/12/2026 13:43:11中国标准时间]  [14645]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Could not parse attribute streaming_assets_clean_up_interval_key for configuration {}, defaulting to 7
+[12/12/2026 13:43:11中国标准时间]  [14645]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Could not parse attribute trailing_lph_uploading_throttle_time_ms for configuration {}, defaulting to 600000
+[12/12/2026 13:43:11中国标准时间]  [14645]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Could not parse attribute legolas_playback_heartbeat_interval_ms for configuration {}, defaulting to 600000
+[12/12/2026 13:43:12中国标准时间]  [14645]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Could not parse attribute player_loading_timeout for configuration {}, defaulting to 30000
+[12/12/2026 13:43:12中国标准时间]  [14645]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Could not parse attribute player_buffering_timeout for configuration {}, defaulting to 30000
+[12/12/2026 13:43:12中国标准时间]  [14645]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Receiving error - error = Unable to resolve host "api.audible.com": No address associated with hostname
+[12/12/2026 13:43:12中国标准时间]  [14645]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Unable to resolve host "api.audible.com": No address associated with hostname
+[12/12/2026 13:43:12中国标准时间]  [14645]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Could not parse attribute resource_rating_tier_to_direct_fallback_3_67 for configuration {}, defaulting to 4
+[12/12/2026 13:43:12中国标准时间]  [14645]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Could not parse attribute playqueue_recommendation_refresh_threshold for configuration {}, defaulting to 300000
+[12/12/2026 13:43:12中国标准时间]  [14645]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]AudibleAndroidSDK.getHTTPUserAgentHeader: ConnectivityManager.getActiveNetworkInfo() returned null
+[12/12/2026 13:43:12中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Configuring small device buffers
+[12/12/2026 13:43:12中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]No network connectivity exists
+[12/12/2026 13:43:12中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]No network connectivity exists
+[12/12/2026 13:43:12中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]No network connectivity exists
+[12/12/2026 13:43:12中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]No network connectivity exists
+[12/12/2026 13:43:12中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]No network connectivity exists
+[12/12/2026 13:43:12中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]No network connectivity exists
+[12/12/2026 13:43:12中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]No network connectivity exists
+[12/12/2026 13:43:12中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]No network connectivity exists
+[12/12/2026 13:43:12中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]No network connectivity exists
+[12/12/2026 13:43:12中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]No network connectivity exists
+[12/12/2026 13:43:12中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]No network connectivity exists
+[12/12/2026 13:43:12中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]No network connectivity exists
+[12/12/2026 13:43:12中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]No network connectivity exists
+[12/12/2026 13:43:12中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]setNarrationSpeed command is received
+[12/12/2026 13:43:12中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]NarrationSpeed value - 1.0
+[12/12/2026 13:43:13中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Widevine Security Level: L1
+[12/12/2026 13:43:13中国标准时间]  [14645]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Error while getting resource rating tier
+	java.lang.IllegalArgumentException :: Failed to get property
+	at android.media.MediaDrm.getPropertyString(Native Method)
+	at androidx.media3.exoplayer.drm.FrameworkMediaDrm.f(Unknown Source:2)
+	at com.audible.widevinecdm.drm.WidevineSecurityLevelHelper.X(Unknown Source:13)
+	at com.audible.widevinecdm.drm.WidevineSecurityLevelHelper.d(Unknown Source:0)
+	at com.audible.widevinecdm.drm.WidevineSecurityLevelHelper$initializeWidevine$1.invokeSuspend(Unknown Source:35)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(Unknown Source:11)
+	at kotlinx.coroutines.DispatchedTask.run(Unknown Source:128)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(Unknown Source:3)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Unknown Source:2)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.w(Unknown Source:0)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.d(Unknown Source:14)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.p(Unknown Source:28)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(Unknown Source:0)
+[12/12/2026 13:43:13中国标准时间]  [14645]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Caught an exception while registering: Object already registered.
+[12/12/2026 13:43:13中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Resource Rating Tier: 0
+[12/12/2026 13:43:13中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]L1 has poor performance because L1 resource rating too low.
+[12/12/2026 13:43:13中国标准时间]  [14645]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Could not parse attribute adobe_metrics_logging for configuration {}, defaulting to true
+[12/12/2026 13:43:13中国标准时间]  [14645]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Could not parse attribute adobe_audience_manager for configuration {}, defaulting to false
+[12/12/2026 13:43:13中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]L1 has poor performance because L1 resource rating too low.
+[12/12/2026 13:43:13中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Backfilling L3 licenses for titles only have L1. size = 0
+[12/12/2026 13:43:13中国标准时间]  [14645]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Backfilling L3 licenses refresh terminated due to network connectivity!
+[12/12/2026 13:43:13中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Fetching Global library items; filtering for DOWNLOADED and sorting by Recent
+[12/12/2026 13:43:13中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Fetching Global library items; filtering for [] and sorting by Recent
+[12/12/2026 13:43:15中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Configuring small device buffers
+[12/12/2026 13:43:15中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]No network connectivity exists
+[12/12/2026 13:43:15中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]No network connectivity exists
+[12/12/2026 13:43:15中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]No network connectivity exists
+[12/12/2026 13:43:15中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]No network connectivity exists
+[12/12/2026 13:43:15中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]No network connectivity exists
+[12/12/2026 13:43:15中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]setNarrationSpeed command is received
+[12/12/2026 13:43:15中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]NarrationSpeed value - 1.0
+[12/12/2026 13:43:15中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Widevine Security Level: L1
+[12/12/2026 13:43:15中国标准时间]  [14645]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Error while getting resource rating tier
+	java.lang.IllegalArgumentException :: Failed to get property
+	at android.media.MediaDrm.getPropertyString(Native Method)
+	at androidx.media3.exoplayer.drm.FrameworkMediaDrm.f(Unknown Source:2)
+	at com.audible.widevinecdm.drm.WidevineSecurityLevelHelper.X(Unknown Source:13)
+	at com.audible.widevinecdm.drm.WidevineSecurityLevelHelper.d(Unknown Source:0)
+	at com.audible.widevinecdm.drm.WidevineSecurityLevelHelper$initializeWidevine$1.invokeSuspend(Unknown Source:35)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(Unknown Source:11)
+	at kotlinx.coroutines.DispatchedTask.run(Unknown Source:128)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(Unknown Source:3)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Unknown Source:2)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.w(Unknown Source:0)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.d(Unknown Source:14)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.p(Unknown Source:28)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(Unknown Source:0)
+[12/12/2026 13:43:15中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Resource Rating Tier: 0
+[12/12/2026 13:43:15中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]L1 has poor performance because L1 resource rating too low.
+[12/12/2026 13:43:15中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]L1 has poor performance because L1 resource rating too low.
+[12/12/2026 13:43:15中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Backfilling L3 licenses for titles only have L1. size = 0
+[12/12/2026 13:43:15中国标准时间]  [14645]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Backfilling L3 licenses refresh terminated due to network connectivity!
+[12/12/2026 13:43:15中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]checkToDoQueue: throttle - false
+[12/12/2026 13:43:15中国标准时间]  [14645]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Ignoring todo queue check because not connected to network
+[12/12/2026 13:43:15中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]scheduleTodoQueueCheck
+[12/12/2026 13:43:16中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Playlist is empty, no next item available
+[12/12/2026 13:43:16中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]Playlist is empty, no previous item available
+[12/12/2026 13:43:16中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]No network connectivity exists
+[12/12/2026 13:43:16中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]No network connectivity exists
+[12/12/2026 13:43:16中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]No network connectivity exists
+[12/12/2026 13:43:16中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]No network connectivity exists
+[12/12/2026 13:43:16中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]No network connectivity exists
+[12/12/2026 13:43:16中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]No network connectivity exists
+[12/12/2026 13:43:16中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]No network connectivity exists
+[12/12/2026 13:43:16中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]No network connectivity exists
+[12/12/2026 13:43:16中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]StatsCachedUploadPersistentRepository - [clearStaleEvents] number of stale events cleared: 0
+[12/12/2026 13:43:16中国标准时间]  [14645]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/6952]StatsCachedUploadPersistentRepository - [setEventToCompleted] number of stats events set complete: 0
+[12/13/2026 02:17:22中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Setting the in-app store ID for the current user.
+[12/13/2026 02:17:22中国标准时间]  [23906]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Could not parse attribute disable_weblab_treatments_metrics_to_adobe for configuration {}, defaulting to false
+[12/13/2026 02:17:23中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Retrieved existing UniqueInstallId 0442f4e72bfb4b42a750a0349b8fdc16
+[12/13/2026 02:17:23中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]StatsManager sessionIdProvider 460-3856693-4601623
+[12/13/2026 02:17:23中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Initializing our sync/modern stats platform
+[12/13/2026 02:17:23中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]checkToDoQueue: throttle - false
+[12/13/2026 02:17:23中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]execToDoQueueCheckCommand
+[12/13/2026 02:17:23中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]scheduleTodoQueueCheck
+[12/13/2026 02:17:23中国标准时间]  [23906]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Could not parse attribute sync_throttle_time for configuration {}, defaulting to 86400000
+[12/13/2026 02:17:23中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Fetching behavior config allowed, syncing now
+[12/13/2026 02:17:23中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]StatsManager connectionChangedUpdate network calls PREVENTED
+[12/13/2026 02:17:23中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Refreshing library and collections, is full refresh: false
+[12/13/2026 02:17:24中国标准时间]  [23906]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Unsupported TodoHandlerType, no handler registered for CUSTOMER_INFORMATION_UPDATED
+[12/13/2026 02:17:24中国标准时间]  [23906]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Could not parse attribute streaming_assets_clean_up_interval_key for configuration {}, defaulting to 7
+[12/13/2026 02:17:24中国标准时间]  [23906]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Could not parse attribute trailing_lph_uploading_throttle_time_ms for configuration {}, defaulting to 600000
+[12/13/2026 02:17:24中国标准时间]  [23906]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Could not parse attribute legolas_playback_heartbeat_interval_ms for configuration {}, defaulting to 600000
+[12/13/2026 02:17:24中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Refresh complete, start scan folder.
+[12/13/2026 02:17:24中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Calling Customer Information - CustomerInformationRequest = BaseServiceRequest{headers=null, responseGroups=[ResponseGroup{value='customer_segment'} CUSTOMER_SEGMENT, ResponseGroup{value='subscription_details_premium'} SUBSCRIPTION_DETAILS_PREMIUM, ResponseGroup{value='directed_ids'} DIRECTED_IDS], associateCode='null', timestamp=null} com.audible.application.services.mobileservices.service.network.domain.request.CustomerInformationRequest@e4d09fa
+[12/13/2026 02:17:24中国标准时间]  [23906]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Could not parse attribute player_loading_timeout for configuration {}, defaulting to 30000
+[12/13/2026 02:17:24中国标准时间]  [23906]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Could not parse attribute player_buffering_timeout for configuration {}, defaulting to 30000
+[12/13/2026 02:17:24中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]LocalAssetScanner: Scan starts, 0 items in assetToCleanUpAfterScan
+[12/13/2026 02:17:24中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Found read-able location at /storage/emulated/0/Android/data/com.audible.application.kindle/files.
+[12/13/2026 02:17:24中国标准时间]  [23906]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Skipping non read-able, inferred directory location at /storage/emulated/0/Audible.
+[12/13/2026 02:17:24中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]LocalAssetScanner: cleaning up 0 items from database.
+[12/13/2026 02:17:24中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Local audio file scan complete.
+[12/13/2026 02:17:24中国标准时间]  [23906]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Could not parse attribute minerva_non_accessible_content for configuration {}, defaulting to true
+[12/13/2026 02:17:24中国标准时间]  [23906]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Could not parse attribute minerva_library_status for configuration {}, defaulting to true
+[12/13/2026 02:17:24中国标准时间]  [23906]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Could not parse attribute minerva_listening_status for configuration {}, defaulting to true
+[12/13/2026 02:17:24中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Refreshing the library from scratch...
+[12/13/2026 02:17:24中国标准时间]  [23906]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Could not parse attribute drm_fallback_errors for configuration {}, defaulting to []
+[12/13/2026 02:17:24中国标准时间]  [23906]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Could not parse attribute resource_rating_tier_to_direct_fallback_3_67 for configuration {}, defaulting to 4
+[12/13/2026 02:17:24中国标准时间]  [23906]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Could not parse attribute playqueue_recommendation_refresh_threshold for configuration {}, defaulting to 300000
+[12/13/2026 02:17:24中国标准时间]  [23906]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Couldn't fetch app behavior config due to network problem!
+	com.amazonaws.mobileconnectors.remoteconfiguration.exceptions.NetworkException :: There is no network connectivity.
+	at com.amazonaws.mobileconnectors.remoteconfiguration.internal.net.AndroidRemoteConfigurationFetcher.fetch(Unknown Source:79)
+	at com.amazonaws.mobileconnectors.remoteconfiguration.RemoteConfigurationManager.syncOnCurrentThread(Unknown Source:64)
+	at com.amazonaws.mobileconnectors.remoteconfiguration.RemoteConfigurationManager.lambda$validateAndSyncOnNewThread$0(Unknown Source:4)
+	at com.amazonaws.mobileconnectors.remoteconfiguration.RemoteConfigurationManager.a(Unknown Source:0)
+	at com.amazonaws.mobileconnectors.remoteconfiguration.a.run(Unknown Source:4)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:458)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 02:17:24中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]DRM Fallback Errors retrieved. Size = 0
+[12/13/2026 02:17:24中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Enabling DirectedId logging for this application.  DirectedId will be sent with each metric to DCM.
+[12/13/2026 02:17:25中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]DownloadManager.ConnectivityReceiver - WIFI network is now available. Resuming all pending downloads...
+[12/13/2026 02:17:25中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Configuring small device buffers
+[12/13/2026 02:17:25中国标准时间]  [23906]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]download work DownloadJobDoneCancellation Done!
+[12/13/2026 02:17:25中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]setNarrationSpeed command is received
+[12/13/2026 02:17:25中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]NarrationSpeed value - 1.0
+[12/13/2026 02:17:25中国标准时间]  [23906]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Caught an exception while registering: Object already registered.
+[12/13/2026 02:17:25中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Widevine Security Level: L1
+[12/13/2026 02:17:25中国标准时间]  [23906]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Error while getting resource rating tier
+	java.lang.IllegalArgumentException :: Failed to get property
+	at android.media.MediaDrm.getPropertyString(Native Method)
+	at androidx.media3.exoplayer.drm.FrameworkMediaDrm.f(Unknown Source:2)
+	at com.audible.widevinecdm.drm.WidevineSecurityLevelHelper.X(Unknown Source:13)
+	at com.audible.widevinecdm.drm.WidevineSecurityLevelHelper.d(Unknown Source:0)
+	at com.audible.widevinecdm.drm.WidevineSecurityLevelHelper$initializeWidevine$1.invokeSuspend(Unknown Source:35)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(Unknown Source:11)
+	at kotlinx.coroutines.DispatchedTask.run(Unknown Source:128)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(Unknown Source:3)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Unknown Source:2)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.w(Unknown Source:0)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.d(Unknown Source:14)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.p(Unknown Source:28)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(Unknown Source:0)
+[12/13/2026 02:17:25中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Resource Rating Tier: 0
+[12/13/2026 02:17:25中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]L1 has poor performance because L1 resource rating too low.
+[12/13/2026 02:17:25中国标准时间]  [23906]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Could not parse attribute adobe_metrics_logging for configuration {}, defaulting to true
+[12/13/2026 02:17:25中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]L1 has poor performance because L1 resource rating too low.
+[12/13/2026 02:17:25中国标准时间]  [23906]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Could not parse attribute adobe_audience_manager for configuration {}, defaulting to false
+[12/13/2026 02:17:25中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Backfilling L3 licenses for titles only have L1. size = 0
+[12/13/2026 02:17:25中国标准时间]  [23906]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Backfilling L3 licenses refresh terminated due to network connectivity!
+[12/13/2026 02:17:25中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Fetching Global library items; filtering for DOWNLOADED and sorting by Recent
+[12/13/2026 02:17:25中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Fetching Global library items; filtering for [] and sorting by Recent
+[12/13/2026 02:17:26中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Configuring small device buffers
+[12/13/2026 02:17:26中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]setNarrationSpeed command is received
+[12/13/2026 02:17:26中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]NarrationSpeed value - 1.0
+[12/13/2026 02:17:27中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]checkToDoQueue: throttle - false
+[12/13/2026 02:17:27中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]execToDoQueueCheckCommand
+[12/13/2026 02:17:27中国标准时间]  [23906]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Checking todo queue in already in progress.
+[12/13/2026 02:17:27中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Widevine Security Level: L1
+[12/13/2026 02:17:27中国标准时间]  [23906]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Error while getting resource rating tier
+	java.lang.IllegalArgumentException :: Failed to get property
+	at android.media.MediaDrm.getPropertyString(Native Method)
+	at androidx.media3.exoplayer.drm.FrameworkMediaDrm.f(Unknown Source:2)
+	at com.audible.widevinecdm.drm.WidevineSecurityLevelHelper.X(Unknown Source:13)
+	at com.audible.widevinecdm.drm.WidevineSecurityLevelHelper.d(Unknown Source:0)
+	at com.audible.widevinecdm.drm.WidevineSecurityLevelHelper$initializeWidevine$1.invokeSuspend(Unknown Source:35)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(Unknown Source:11)
+	at kotlinx.coroutines.DispatchedTask.run(Unknown Source:128)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(Unknown Source:3)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Unknown Source:2)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.w(Unknown Source:0)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.d(Unknown Source:14)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.p(Unknown Source:28)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(Unknown Source:0)
+[12/13/2026 02:17:27中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Resource Rating Tier: 0
+[12/13/2026 02:17:27中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]L1 has poor performance because L1 resource rating too low.
+[12/13/2026 02:17:27中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]L1 has poor performance because L1 resource rating too low.
+[12/13/2026 02:17:27中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Backfilling L3 licenses for titles only have L1. size = 0
+[12/13/2026 02:17:27中国标准时间]  [23906]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Backfilling L3 licenses refresh terminated due to network connectivity!
+[12/13/2026 02:17:27中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Playlist is empty, no next item available
+[12/13/2026 02:17:27中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Playlist is empty, no previous item available
+[12/13/2026 02:17:33中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]StatsCachedUploadPersistentRepository - [clearStaleEvents] number of stale events cleared: 0
+[12/13/2026 02:17:33中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]StatsCachedUploadPersistentRepository - [setEventToCompleted] number of stats events set complete: 0
+[12/13/2026 02:18:03中国标准时间]  [23906]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Failed to connect to api.audible.com/3.170.221.119:443
+[12/13/2026 02:18:03中国标准时间]  [23906]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Exception when reading server response from https://todo-ta-g7g.amazon.com/FionaTodoListProxy/getItems?software_rev=1129775104&device_lto=480&os_version=9&device_model=KFKAWI&reason=Customer
+	java.net.ConnectException :: Failed to connect to todo-ta-g7g.amazon.com/100.48.54.126:443
+	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:143)
+	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:112)
+	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:184)
+	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:126)
+	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:95)
+	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:281)
+	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:224)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:461)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:127)
+	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.connect(DelegatingHttpsURLConnection.java:89)
+	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.connect(HttpsURLConnectionImpl.java:26)
+	at com.amazon.identity.auth.device.framework.WrappableHttpURLConnection.connect(WrappableHttpURLConnection.java:2)
+	at com.amazon.identity.auth.device.api.AuthenticatedHttpsURLConnection.connect(AuthenticatedHttpsURLConnection.java:1)
+	at com.audible.dcp.CommandRequest.p(Unknown Source:199)
+	at com.audible.dcp.CommandRequest.h(Unknown Source:0)
+	at com.audible.dcp.CommandRequest$1.run(Unknown Source:25)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 02:18:03中国标准时间]  [23906]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Exception when reading server response
+	java.net.ConnectException :: Failed to connect to todo-ta-g7g.amazon.com/100.48.54.126:443
+	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:143)
+	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:112)
+	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:184)
+	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:126)
+	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:95)
+	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:281)
+	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:224)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:461)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:127)
+	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.connect(DelegatingHttpsURLConnection.java:89)
+	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.connect(HttpsURLConnectionImpl.java:26)
+	at com.amazon.identity.auth.device.framework.WrappableHttpURLConnection.connect(WrappableHttpURLConnection.java:2)
+	at com.amazon.identity.auth.device.api.AuthenticatedHttpsURLConnection.connect(AuthenticatedHttpsURLConnection.java:1)
+	at com.audible.dcp.CommandRequest.p(Unknown Source:199)
+	at com.audible.dcp.CommandRequest.h(Unknown Source:0)
+	at com.audible.dcp.CommandRequest$1.run(Unknown Source:25)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 02:18:03中国标准时间]  [23906]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Receiving error - error = Failed to connect to api.audible.com/3.170.221.119:443
+[12/13/2026 02:18:03中国标准时间]  [23906]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]MobileWeblabException while updating weblab
+	com.amazon.weblab.mobile.model.MobileWeblabException :: java.net.UnknownHostException: Unable to resolve host "msh.amazon.com": No address associated with hostname
+	at com.amazon.weblab.mobile.service.ServiceProxy.b(Unknown Source:135)
+	at com.amazon.weblab.mobile.service.ratelimiter.RequestsRateLimiter$1.b(Unknown Source:12)
+	at com.amazon.weblab.mobile.service.ratelimiter.RequestsRateLimiter$1.a(Unknown Source:0)
+	at com.amazon.weblab.mobile.service.ratelimiter.RequestsRateLimiter$RecordLimiter.e(Unknown Source:2)
+	at com.amazon.weblab.mobile.service.ratelimiter.RequestsRateLimiter$RecordLimiter.a(Unknown Source:3)
+	at com.amazon.weblab.mobile.service.ratelimiter.RequestsRateLimiter.b(Unknown Source:10)
+	at com.amazon.weblab.mobile.WeblabClientBase.z(Unknown Source:91)
+	at com.amazon.weblab.mobile.WeblabClientBase.update(Unknown Source:0)
+	at com.amazon.weblab.mobile.WeblabClientWithNameValidation.update(Unknown Source:2)
+	at com.audible.framework.weblab.WeblabManagerImpl$updateWeblab$2.invokeSuspend(Unknown Source:20)
+	at com.audible.framework.weblab.WeblabManagerImpl$updateWeblab$2.invoke(SourceFile:2)
+	at com.audible.framework.weblab.WeblabManagerImpl$updateWeblab$2.invoke(SourceFile:1)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.c(Unknown Source:7)
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.e(Unknown Source:53)
+	at kotlinx.coroutines.BuildersKt.g(Unknown Source:0)
+	at com.audible.framework.weblab.WeblabManagerImpl.p(Unknown Source:8)
+	at com.audible.framework.weblab.WeblabManagerImpl.j(Unknown Source:0)
+	at com.audible.framework.weblab.WeblabManagerImpl$updateWeblabAsync$1$1.invokeSuspend(Unknown Source:30)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(Unknown Source:11)
+	at kotlinx.coroutines.DispatchedTask.run(Unknown Source:128)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 02:18:03中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No weblabs' treatments have changed, but this is a new app launch, so uploading existing treatments to Adobe
+[12/13/2026 02:18:03中国标准时间]  [23906]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Exception when reading server response from https://todo-ta-g7g.amazon.com/FionaTodoListProxy/getItems?software_rev=1129775104&device_lto=480&os_version=9&device_model=KFKAWI&reason=Customer
+	java.net.UnknownHostException :: Unable to resolve host "todo-ta-g7g.amazon.com": No address associated with hostname
+	at java.net.Inet6AddressImpl.lookupHostByName(Inet6AddressImpl.java:157)
+	at java.net.Inet6AddressImpl.lookupAllHostAddr(Inet6AddressImpl.java:105)
+	at java.net.InetAddress.getAllByName(InetAddress.java:1154)
+	at com.android.okhttp.Dns$1.lookup(Dns.java:39)
+	at com.android.okhttp.internal.http.RouteSelector.resetNextInetSocketAddress(RouteSelector.java:175)
+	at com.android.okhttp.internal.http.RouteSelector.nextProxy(RouteSelector.java:141)
+	at com.android.okhttp.internal.http.RouteSelector.next(RouteSelector.java:83)
+	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:174)
+	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:126)
+	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:95)
+	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:281)
+	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:224)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:461)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:127)
+	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.connect(DelegatingHttpsURLConnection.java:89)
+	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.connect(HttpsURLConnectionImpl.java:26)
+	at com.amazon.identity.auth.device.framework.WrappableHttpURLConnection.connect(WrappableHttpURLConnection.java:2)
+	at com.amazon.identity.auth.device.api.AuthenticatedHttpsURLConnection.connect(AuthenticatedHttpsURLConnection.java:1)
+	at com.audible.dcp.CommandRequest.p(Unknown Source:199)
+	at com.audible.dcp.CommandRequest.h(Unknown Source:0)
+	at com.audible.dcp.CommandRequest$1.run(Unknown Source:25)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 02:18:03中国标准时间]  [23906]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Exception when reading server response
+	java.net.UnknownHostException :: Unable to resolve host "todo-ta-g7g.amazon.com": No address associated with hostname
+	at java.net.Inet6AddressImpl.lookupHostByName(Inet6AddressImpl.java:157)
+	at java.net.Inet6AddressImpl.lookupAllHostAddr(Inet6AddressImpl.java:105)
+	at java.net.InetAddress.getAllByName(InetAddress.java:1154)
+	at com.android.okhttp.Dns$1.lookup(Dns.java:39)
+	at com.android.okhttp.internal.http.RouteSelector.resetNextInetSocketAddress(RouteSelector.java:175)
+	at com.android.okhttp.internal.http.RouteSelector.nextProxy(RouteSelector.java:141)
+	at com.android.okhttp.internal.http.RouteSelector.next(RouteSelector.java:83)
+	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:174)
+	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:126)
+	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:95)
+	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:281)
+	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:224)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:461)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:127)
+	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.connect(DelegatingHttpsURLConnection.java:89)
+	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.connect(HttpsURLConnectionImpl.java:26)
+	at com.amazon.identity.auth.device.framework.WrappableHttpURLConnection.connect(WrappableHttpURLConnection.java:2)
+	at com.amazon.identity.auth.device.api.AuthenticatedHttpsURLConnection.connect(AuthenticatedHttpsURLConnection.java:1)
+	at com.audible.dcp.CommandRequest.p(Unknown Source:199)
+	at com.audible.dcp.CommandRequest.h(Unknown Source:0)
+	at com.audible.dcp.CommandRequest$1.run(Unknown Source:25)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 02:18:03中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 02:18:03中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]StatsManager connectionChangedUpdate network calls PREVENTED
+[12/13/2026 02:18:03中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 02:18:03中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 02:18:03中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 02:18:03中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 02:18:03中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 02:18:03中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 02:18:03中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 02:18:03中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 02:18:03中国标准时间]  [23906]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Exception when reading server response from https://todo-ta-g7g.amazon.com/FionaTodoListProxy/getItems?software_rev=1129775104&device_lto=480&os_version=9&device_model=KFKAWI&reason=Customer
+	java.net.UnknownHostException :: Unable to resolve host "todo-ta-g7g.amazon.com": No address associated with hostname
+	at java.net.Inet6AddressImpl.lookupHostByName(Inet6AddressImpl.java:126)
+	at java.net.Inet6AddressImpl.lookupAllHostAddr(Inet6AddressImpl.java:105)
+	at java.net.InetAddress.getAllByName(InetAddress.java:1154)
+	at com.android.okhttp.Dns$1.lookup(Dns.java:39)
+	at com.android.okhttp.internal.http.RouteSelector.resetNextInetSocketAddress(RouteSelector.java:175)
+	at com.android.okhttp.internal.http.RouteSelector.nextProxy(RouteSelector.java:141)
+	at com.android.okhttp.internal.http.RouteSelector.next(RouteSelector.java:83)
+	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:174)
+	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:126)
+	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:95)
+	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:281)
+	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:224)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:461)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:127)
+	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.connect(DelegatingHttpsURLConnection.java:89)
+	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.connect(HttpsURLConnectionImpl.java:26)
+	at com.amazon.identity.auth.device.framework.WrappableHttpURLConnection.connect(WrappableHttpURLConnection.java:2)
+	at com.amazon.identity.auth.device.api.AuthenticatedHttpsURLConnection.connect(AuthenticatedHttpsURLConnection.java:1)
+	at com.audible.dcp.CommandRequest.p(Unknown Source:199)
+	at com.audible.dcp.CommandRequest.h(Unknown Source:0)
+	at com.audible.dcp.CommandRequest$1.run(Unknown Source:25)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 02:18:03中国标准时间]  [23906]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Exception when reading server response
+	java.net.UnknownHostException :: Unable to resolve host "todo-ta-g7g.amazon.com": No address associated with hostname
+	at java.net.Inet6AddressImpl.lookupHostByName(Inet6AddressImpl.java:126)
+	at java.net.Inet6AddressImpl.lookupAllHostAddr(Inet6AddressImpl.java:105)
+	at java.net.InetAddress.getAllByName(InetAddress.java:1154)
+	at com.android.okhttp.Dns$1.lookup(Dns.java:39)
+	at com.android.okhttp.internal.http.RouteSelector.resetNextInetSocketAddress(RouteSelector.java:175)
+	at com.android.okhttp.internal.http.RouteSelector.nextProxy(RouteSelector.java:141)
+	at com.android.okhttp.internal.http.RouteSelector.next(RouteSelector.java:83)
+	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:174)
+	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:126)
+	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:95)
+	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:281)
+	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:224)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:461)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:127)
+	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.connect(DelegatingHttpsURLConnection.java:89)
+	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.connect(HttpsURLConnectionImpl.java:26)
+	at com.amazon.identity.auth.device.framework.WrappableHttpURLConnection.connect(WrappableHttpURLConnection.java:2)
+	at com.amazon.identity.auth.device.api.AuthenticatedHttpsURLConnection.connect(AuthenticatedHttpsURLConnection.java:1)
+	at com.audible.dcp.CommandRequest.p(Unknown Source:199)
+	at com.audible.dcp.CommandRequest.h(Unknown Source:0)
+	at com.audible.dcp.CommandRequest$1.run(Unknown Source:25)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 02:18:03中国标准时间]  [23906]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Error occurred when getting marketing cloud Id from Adobe: general.callback.timeout. Returning empty
+[12/13/2026 02:18:06中国标准时间]  [23906]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Unable to fetch library items due to: Unable to resolve host "api.audible.com": No address associated with hostname
+[12/13/2026 02:18:06中国标准时间]  [23906]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Failed to refresh library due to: Unable to resolve host "api.audible.com": No address associated with hostname
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:41中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:42中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:42中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:42中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:42中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:42中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:42中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:42中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:43中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:43中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:43中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:43中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:43中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:43中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:43中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:43中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:43中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:43中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:43中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:43中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:43中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:43中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:43中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:43中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:43中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 03:25:43中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]DownloadManager.ConnectivityReceiver - WIFI network is now available. Resuming all pending downloads...
+[12/13/2026 03:25:43中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]StatsManager connectionChangedUpdate network calls PREVENTED
+[12/13/2026 03:25:43中国标准时间]  [23906]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]download work DownloadJobDoneCancellation Done!
+[12/13/2026 03:25:43中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Refreshing library and collections, is full refresh: true
+[12/13/2026 03:25:43中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]checkToDoQueue: throttle - false
+[12/13/2026 03:25:43中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]execToDoQueueCheckCommand
+[12/13/2026 03:25:43中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]scheduleTodoQueueCheck
+[12/13/2026 03:25:43中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]checkToDoQueue: throttle - false
+[12/13/2026 03:25:43中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]execToDoQueueCheckCommand
+[12/13/2026 03:25:43中国标准时间]  [23906]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Checking todo queue in already in progress.
+[12/13/2026 03:25:43中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Side car refresh all kicked off.
+[12/13/2026 03:25:44中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]force refresh is requested, performing the full library refresh
+[12/13/2026 03:25:44中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Resetting the state token, successful : true
+[12/13/2026 03:25:44中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Refreshing the library from scratch...
+[12/13/2026 03:30:31中国标准时间]  [23906]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Exception when reading server response from https://todo-ta-g7g.amazon.com/FionaTodoListProxy/getItems?software_rev=1129775104&device_lto=480&os_version=9&device_model=KFKAWI&reason=Customer
+	java.net.SocketTimeoutException :: failed to connect to todo-ta-g7g.amazon.com/100.48.54.126 (port 443) from /172.16.8.65 (port 37138) after 30000ms
+	at libcore.io.IoBridge.connectErrno(IoBridge.java:185)
+	at libcore.io.IoBridge.connect(IoBridge.java:129)
+	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:137)
+	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+	at java.net.Socket.connect(Socket.java:621)
+	at com.android.okhttp.internal.Platform.connectSocket(Platform.java:145)
+	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:141)
+	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:112)
+	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:184)
+	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:126)
+	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:95)
+	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:281)
+	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:224)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:461)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:127)
+	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.connect(DelegatingHttpsURLConnection.java:89)
+	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.connect(HttpsURLConnectionImpl.java:26)
+	at com.amazon.identity.auth.device.framework.WrappableHttpURLConnection.connect(WrappableHttpURLConnection.java:2)
+	at com.amazon.identity.auth.device.api.AuthenticatedHttpsURLConnection.connect(AuthenticatedHttpsURLConnection.java:1)
+	at com.audible.dcp.CommandRequest.p(Unknown Source:199)
+	at com.audible.dcp.CommandRequest.h(Unknown Source:0)
+	at com.audible.dcp.CommandRequest$1.run(Unknown Source:25)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 03:30:31中国标准时间]  [23906]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Exception when reading server response
+	java.net.SocketTimeoutException :: failed to connect to todo-ta-g7g.amazon.com/100.48.54.126 (port 443) from /172.16.8.65 (port 37138) after 30000ms
+	at libcore.io.IoBridge.connectErrno(IoBridge.java:185)
+	at libcore.io.IoBridge.connect(IoBridge.java:129)
+	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:137)
+	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+	at java.net.Socket.connect(Socket.java:621)
+	at com.android.okhttp.internal.Platform.connectSocket(Platform.java:145)
+	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:141)
+	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:112)
+	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:184)
+	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:126)
+	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:95)
+	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:281)
+	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:224)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:461)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:127)
+	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.connect(DelegatingHttpsURLConnection.java:89)
+	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.connect(HttpsURLConnectionImpl.java:26)
+	at com.amazon.identity.auth.device.framework.WrappableHttpURLConnection.connect(WrappableHttpURLConnection.java:2)
+	at com.amazon.identity.auth.device.api.AuthenticatedHttpsURLConnection.connect(AuthenticatedHttpsURLConnection.java:1)
+	at com.audible.dcp.CommandRequest.p(Unknown Source:199)
+	at com.audible.dcp.CommandRequest.h(Unknown Source:0)
+	at com.audible.dcp.CommandRequest$1.run(Unknown Source:25)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 03:37:55中国标准时间]  [23906]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Exception when reading server response from https://todo-ta-g7g.amazon.com/FionaTodoListProxy/getItems?software_rev=1129775104&device_lto=480&os_version=9&device_model=KFKAWI&reason=Customer
+	java.net.SocketTimeoutException :: failed to connect to todo-ta-g7g.amazon.com/100.48.54.126 (port 443) from /172.16.8.65 (port 37154) after 30000ms
+	at libcore.io.IoBridge.connectErrno(IoBridge.java:185)
+	at libcore.io.IoBridge.connect(IoBridge.java:129)
+	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:137)
+	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+	at java.net.Socket.connect(Socket.java:621)
+	at com.android.okhttp.internal.Platform.connectSocket(Platform.java:145)
+	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:141)
+	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:112)
+	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:184)
+	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:126)
+	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:95)
+	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:281)
+	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:224)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:461)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:127)
+	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.connect(DelegatingHttpsURLConnection.java:89)
+	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.connect(HttpsURLConnectionImpl.java:26)
+	at com.amazon.identity.auth.device.framework.WrappableHttpURLConnection.connect(WrappableHttpURLConnection.java:2)
+	at com.amazon.identity.auth.device.api.AuthenticatedHttpsURLConnection.connect(AuthenticatedHttpsURLConnection.java:1)
+	at com.audible.dcp.CommandRequest.p(Unknown Source:199)
+	at com.audible.dcp.CommandRequest.h(Unknown Source:0)
+	at com.audible.dcp.CommandRequest$1.run(Unknown Source:25)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 03:37:55中国标准时间]  [23906]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Exception when reading server response
+	java.net.SocketTimeoutException :: failed to connect to todo-ta-g7g.amazon.com/100.48.54.126 (port 443) from /172.16.8.65 (port 37154) after 30000ms
+	at libcore.io.IoBridge.connectErrno(IoBridge.java:185)
+	at libcore.io.IoBridge.connect(IoBridge.java:129)
+	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:137)
+	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+	at java.net.Socket.connect(Socket.java:621)
+	at com.android.okhttp.internal.Platform.connectSocket(Platform.java:145)
+	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:141)
+	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:112)
+	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:184)
+	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:126)
+	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:95)
+	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:281)
+	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:224)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:461)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:127)
+	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.connect(DelegatingHttpsURLConnection.java:89)
+	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.connect(HttpsURLConnectionImpl.java:26)
+	at com.amazon.identity.auth.device.framework.WrappableHttpURLConnection.connect(WrappableHttpURLConnection.java:2)
+	at com.amazon.identity.auth.device.api.AuthenticatedHttpsURLConnection.connect(AuthenticatedHttpsURLConnection.java:1)
+	at com.audible.dcp.CommandRequest.p(Unknown Source:199)
+	at com.audible.dcp.CommandRequest.h(Unknown Source:0)
+	at com.audible.dcp.CommandRequest$1.run(Unknown Source:25)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 03:41:18中国标准时间]  [23906]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Exception when reading server response from https://todo-ta-g7g.amazon.com/FionaTodoListProxy/getItems?software_rev=1129775104&device_lto=480&os_version=9&device_model=KFKAWI&reason=Customer
+	java.net.SocketTimeoutException :: failed to connect to todo-ta-g7g.amazon.com/100.52.165.66 (port 443) from /172.16.8.65 (port 54190) after 30000ms
+	at libcore.io.IoBridge.connectErrno(IoBridge.java:185)
+	at libcore.io.IoBridge.connect(IoBridge.java:129)
+	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:137)
+	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+	at java.net.Socket.connect(Socket.java:621)
+	at com.android.okhttp.internal.Platform.connectSocket(Platform.java:145)
+	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:141)
+	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:112)
+	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:184)
+	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:126)
+	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:95)
+	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:281)
+	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:224)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:461)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:127)
+	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.connect(DelegatingHttpsURLConnection.java:89)
+	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.connect(HttpsURLConnectionImpl.java:26)
+	at com.amazon.identity.auth.device.framework.WrappableHttpURLConnection.connect(WrappableHttpURLConnection.java:2)
+	at com.amazon.identity.auth.device.api.AuthenticatedHttpsURLConnection.connect(AuthenticatedHttpsURLConnection.java:1)
+	at com.audible.dcp.CommandRequest.p(Unknown Source:199)
+	at com.audible.dcp.CommandRequest.h(Unknown Source:0)
+	at com.audible.dcp.CommandRequest$1.run(Unknown Source:25)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 03:41:18中国标准时间]  [23906]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Exception when reading server response
+	java.net.SocketTimeoutException :: failed to connect to todo-ta-g7g.amazon.com/100.52.165.66 (port 443) from /172.16.8.65 (port 54190) after 30000ms
+	at libcore.io.IoBridge.connectErrno(IoBridge.java:185)
+	at libcore.io.IoBridge.connect(IoBridge.java:129)
+	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:137)
+	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+	at java.net.Socket.connect(Socket.java:621)
+	at com.android.okhttp.internal.Platform.connectSocket(Platform.java:145)
+	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:141)
+	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:112)
+	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:184)
+	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:126)
+	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:95)
+	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:281)
+	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:224)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:461)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:127)
+	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.connect(DelegatingHttpsURLConnection.java:89)
+	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.connect(HttpsURLConnectionImpl.java:26)
+	at com.amazon.identity.auth.device.framework.WrappableHttpURLConnection.connect(WrappableHttpURLConnection.java:2)
+	at com.amazon.identity.auth.device.api.AuthenticatedHttpsURLConnection.connect(AuthenticatedHttpsURLConnection.java:1)
+	at com.audible.dcp.CommandRequest.p(Unknown Source:199)
+	at com.audible.dcp.CommandRequest.h(Unknown Source:0)
+	at com.audible.dcp.CommandRequest$1.run(Unknown Source:25)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 03:41:19中国标准时间]  [23906]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Unable to fetch library items due to: failed to connect to api.audible.com/3.170.221.119 (port 443) from /172.16.8.65 (port 41144) after 30000ms
+[12/13/2026 03:41:19中国标准时间]  [23906]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Failed to refresh library due to: failed to connect to api.audible.com/3.170.221.119 (port 443) from /172.16.8.65 (port 41144) after 30000ms
+[12/13/2026 04:45:00中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 04:45:00中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 04:45:00中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 04:45:00中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 04:45:00中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]StatsManager connectionChangedUpdate network calls PREVENTED
+[12/13/2026 04:45:00中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 04:45:00中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 04:45:00中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 04:45:00中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 04:45:00中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 04:45:00中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 04:45:00中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 04:45:00中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:06中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:07中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:07中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:07中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:07中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:07中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:07中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:07中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:07中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:07中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:07中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:07中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:07中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:07中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:07中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:07中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:07中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:07中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:07中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:07中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:07中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:07中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:07中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:07中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:07中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]No network connectivity exists
+[12/13/2026 06:47:08中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]DownloadManager.ConnectivityReceiver - WIFI network is now available. Resuming all pending downloads...
+[12/13/2026 06:47:08中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]StatsManager connectionChangedUpdate network calls PREVENTED
+[12/13/2026 06:47:08中国标准时间]  [23906]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]download work DownloadJobDoneCancellation Done!
+[12/13/2026 06:47:08中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Refreshing library and collections, is full refresh: true
+[12/13/2026 06:47:08中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]checkToDoQueue: throttle - false
+[12/13/2026 06:47:08中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]execToDoQueueCheckCommand
+[12/13/2026 06:47:08中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]scheduleTodoQueueCheck
+[12/13/2026 06:47:08中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]checkToDoQueue: throttle - false
+[12/13/2026 06:47:08中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]execToDoQueueCheckCommand
+[12/13/2026 06:47:08中国标准时间]  [23906]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Checking todo queue in already in progress.
+[12/13/2026 06:47:08中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Side car refresh all kicked off.
+[12/13/2026 06:47:09中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]force refresh is requested, performing the full library refresh
+[12/13/2026 06:47:09中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Resetting the state token, successful : true
+[12/13/2026 06:47:09中国标准时间]  [23906]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7536]Refreshing the library from scratch...
+[12/13/2026 09:24:20中国标准时间]  [26625]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Configuration is still null. Returning default. Default value provided: 86400000
+[12/13/2026 09:24:20中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Fetching behavior config allowed, syncing now
+[12/13/2026 09:24:20中国标准时间]  [26625]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Couldn't fetch app behavior config due to network problem!
+	com.amazonaws.mobileconnectors.remoteconfiguration.exceptions.NetworkException :: There is no network connectivity.
+	at com.amazonaws.mobileconnectors.remoteconfiguration.internal.net.AndroidRemoteConfigurationFetcher.fetch(Unknown Source:79)
+	at com.amazonaws.mobileconnectors.remoteconfiguration.RemoteConfigurationManager.syncOnCurrentThread(Unknown Source:64)
+	at com.amazonaws.mobileconnectors.remoteconfiguration.RemoteConfigurationManager.lambda$validateAndSyncOnNewThread$0(Unknown Source:4)
+	at com.amazonaws.mobileconnectors.remoteconfiguration.RemoteConfigurationManager.a(Unknown Source:0)
+	at com.amazonaws.mobileconnectors.remoteconfiguration.a.run(Unknown Source:4)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:458)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 09:24:21中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Setting the in-app store ID for the current user.
+[12/13/2026 09:24:21中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Enabling DirectedId logging for this application.  DirectedId will be sent with each metric to DCM.
+[12/13/2026 09:24:22中国标准时间]  [26625]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Could not parse attribute disable_weblab_treatments_metrics_to_adobe for configuration {}, defaulting to false
+[12/13/2026 09:24:36中国标准时间]  [26625]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Unsupported TodoHandlerType, no handler registered for CUSTOMER_INFORMATION_UPDATED
+[12/13/2026 09:24:36中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Retrieved existing UniqueInstallId 0442f4e72bfb4b42a750a0349b8fdc16
+[12/13/2026 09:24:36中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Calling Customer Information - CustomerInformationRequest = BaseServiceRequest{headers=null, responseGroups=[ResponseGroup{value='customer_segment'} CUSTOMER_SEGMENT, ResponseGroup{value='subscription_details_premium'} SUBSCRIPTION_DETAILS_PREMIUM, ResponseGroup{value='directed_ids'} DIRECTED_IDS], associateCode='null', timestamp=null} com.audible.application.services.mobileservices.service.network.domain.request.CustomerInformationRequest@b407b66f
+[12/13/2026 09:24:37中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Refreshing library and collections, is full refresh: false
+[12/13/2026 09:24:39中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]StatsManager sessionIdProvider 460-3856693-4601623
+[12/13/2026 09:24:39中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Initializing our sync/modern stats platform
+[12/13/2026 09:24:40中国标准时间]  [26625]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Could not parse attribute drm_fallback_errors for configuration {}, defaulting to []
+[12/13/2026 09:24:40中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]DRM Fallback Errors retrieved. Size = 0
+[12/13/2026 09:24:40中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Refresh complete, start scan folder.
+[12/13/2026 09:24:40中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]LocalAssetScanner: Scan starts, 0 items in assetToCleanUpAfterScan
+[12/13/2026 09:24:40中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Found read-able location at /storage/emulated/0/Android/data/com.audible.application.kindle/files.
+[12/13/2026 09:24:40中国标准时间]  [26625]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Skipping non read-able, inferred directory location at /storage/emulated/0/Audible.
+[12/13/2026 09:24:40中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]StatsManager connectionChangedUpdate network calls PREVENTED
+[12/13/2026 09:24:40中国标准时间]  [26625]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Could not parse attribute minerva_non_accessible_content for configuration {}, defaulting to true
+[12/13/2026 09:24:40中国标准时间]  [26625]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Could not parse attribute minerva_library_status for configuration {}, defaulting to true
+[12/13/2026 09:24:40中国标准时间]  [26625]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Could not parse attribute minerva_listening_status for configuration {}, defaulting to true
+[12/13/2026 09:24:40中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]LocalAssetScanner: cleaning up 0 items from database.
+[12/13/2026 09:24:40中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Local audio file scan complete.
+[12/13/2026 09:24:40中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Refreshing the library from scratch...
+[12/13/2026 09:24:41中国标准时间]  [26625]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Could not parse attribute streaming_assets_clean_up_interval_key for configuration {}, defaulting to 7
+[12/13/2026 09:24:41中国标准时间]  [26625]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Could not parse attribute trailing_lph_uploading_throttle_time_ms for configuration {}, defaulting to 600000
+[12/13/2026 09:24:41中国标准时间]  [26625]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Could not parse attribute legolas_playback_heartbeat_interval_ms for configuration {}, defaulting to 600000
+[12/13/2026 09:24:41中国标准时间]  [26625]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Could not parse attribute player_loading_timeout for configuration {}, defaulting to 30000
+[12/13/2026 09:24:41中国标准时间]  [26625]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Could not parse attribute player_buffering_timeout for configuration {}, defaulting to 30000
+[12/13/2026 09:24:41中国标准时间]  [26625]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Could not parse attribute resource_rating_tier_to_direct_fallback_3_67 for configuration {}, defaulting to 4
+[12/13/2026 09:24:41中国标准时间]  [26625]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Could not parse attribute playqueue_recommendation_refresh_threshold for configuration {}, defaulting to 300000
+[12/13/2026 09:24:43中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Configuring small device buffers
+[12/13/2026 09:24:43中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]setNarrationSpeed command is received
+[12/13/2026 09:24:43中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]NarrationSpeed value - 1.0
+[12/13/2026 09:24:43中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]DownloadManager.ConnectivityReceiver - WIFI network is now available. Resuming all pending downloads...
+[12/13/2026 09:24:44中国标准时间]  [26625]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]download work DownloadJobDoneCancellation Done!
+[12/13/2026 09:24:44中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Widevine Security Level: L1
+[12/13/2026 09:24:44中国标准时间]  [26625]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Error while getting resource rating tier
+	java.lang.IllegalArgumentException :: Failed to get property
+	at android.media.MediaDrm.getPropertyString(Native Method)
+	at androidx.media3.exoplayer.drm.FrameworkMediaDrm.f(Unknown Source:2)
+	at com.audible.widevinecdm.drm.WidevineSecurityLevelHelper.X(Unknown Source:13)
+	at com.audible.widevinecdm.drm.WidevineSecurityLevelHelper.d(Unknown Source:0)
+	at com.audible.widevinecdm.drm.WidevineSecurityLevelHelper$initializeWidevine$1.invokeSuspend(Unknown Source:35)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(Unknown Source:11)
+	at kotlinx.coroutines.DispatchedTask.run(Unknown Source:128)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(Unknown Source:3)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Unknown Source:2)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.w(Unknown Source:0)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.d(Unknown Source:14)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.p(Unknown Source:28)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(Unknown Source:0)
+[12/13/2026 09:24:44中国标准时间]  [26625]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Caught an exception while registering: Object already registered.
+[12/13/2026 09:24:44中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Resource Rating Tier: 0
+[12/13/2026 09:24:44中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]L1 has poor performance because L1 resource rating too low.
+[12/13/2026 09:24:44中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]L1 has poor performance because L1 resource rating too low.
+[12/13/2026 09:24:44中国标准时间]  [26625]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Could not parse attribute adobe_metrics_logging for configuration {}, defaulting to true
+[12/13/2026 09:24:44中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Backfilling L3 licenses for titles only have L1. size = 0
+[12/13/2026 09:24:44中国标准时间]  [26625]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Backfilling L3 licenses refresh terminated due to network connectivity!
+[12/13/2026 09:24:44中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Playlist is empty, no next item available
+[12/13/2026 09:24:44中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Playlist is empty, no previous item available
+[12/13/2026 09:24:44中国标准时间]  [26625]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Could not parse attribute adobe_audience_manager for configuration {}, defaulting to false
+[12/13/2026 09:24:44中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Fetching Global library items; filtering for DOWNLOADED and sorting by Recent
+[12/13/2026 09:24:44中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Fetching Global library items; filtering for [] and sorting by Recent
+[12/13/2026 09:24:50中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Configuring small device buffers
+[12/13/2026 09:24:50中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]setNarrationSpeed command is received
+[12/13/2026 09:24:50中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]NarrationSpeed value - 1.0
+[12/13/2026 09:24:51中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]checkToDoQueue: throttle - false
+[12/13/2026 09:24:51中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]execToDoQueueCheckCommand
+[12/13/2026 09:24:51中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]scheduleTodoQueueCheck
+[12/13/2026 09:24:53中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Widevine Security Level: L1
+[12/13/2026 09:24:53中国标准时间]  [26625]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Error while getting resource rating tier
+	java.lang.IllegalArgumentException :: Failed to get property
+	at android.media.MediaDrm.getPropertyString(Native Method)
+	at androidx.media3.exoplayer.drm.FrameworkMediaDrm.f(Unknown Source:2)
+	at com.audible.widevinecdm.drm.WidevineSecurityLevelHelper.X(Unknown Source:13)
+	at com.audible.widevinecdm.drm.WidevineSecurityLevelHelper.d(Unknown Source:0)
+	at com.audible.widevinecdm.drm.WidevineSecurityLevelHelper$initializeWidevine$1.invokeSuspend(Unknown Source:35)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(Unknown Source:11)
+	at kotlinx.coroutines.DispatchedTask.run(Unknown Source:128)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(Unknown Source:3)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Unknown Source:2)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.w(Unknown Source:0)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.d(Unknown Source:14)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.p(Unknown Source:28)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(Unknown Source:0)
+[12/13/2026 09:24:53中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Resource Rating Tier: 0
+[12/13/2026 09:24:53中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]L1 has poor performance because L1 resource rating too low.
+[12/13/2026 09:24:53中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]L1 has poor performance because L1 resource rating too low.
+[12/13/2026 09:24:53中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Backfilling L3 licenses for titles only have L1. size = 0
+[12/13/2026 09:24:53中国标准时间]  [26625]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Backfilling L3 licenses refresh terminated due to network connectivity!
+[12/13/2026 09:24:56中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]StatsCachedUploadPersistentRepository - [clearStaleEvents] number of stale events cleared: 0
+[12/13/2026 09:24:56中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]StatsCachedUploadPersistentRepository - [setEventToCompleted] number of stats events set complete: 0
+[12/13/2026 09:26:55中国标准时间]  [26625]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]failed to connect to api.audible.com/3.170.221.41 (port 443) from /172.16.8.65 (port 38592) after 10000ms
+[12/13/2026 09:31:41中国标准时间]  [26625]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Receiving error - error = failed to connect to api.audible.com/3.170.221.41 (port 443) from /172.16.8.65 (port 38604) after 30000ms
+[12/13/2026 09:31:52中国标准时间]  [26625]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Exception when reading server response from https://todo-ta-g7g.amazon.com/FionaTodoListProxy/getItems?software_rev=1129775104&device_lto=480&os_version=9&device_model=KFKAWI&reason=Customer
+	java.net.SocketTimeoutException :: failed to connect to todo-ta-g7g.amazon.com/100.52.165.66 (port 443) from /172.16.8.65 (port 54432) after 30000ms
+	at libcore.io.IoBridge.connectErrno(IoBridge.java:185)
+	at libcore.io.IoBridge.connect(IoBridge.java:129)
+	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:137)
+	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+	at java.net.Socket.connect(Socket.java:621)
+	at com.android.okhttp.internal.Platform.connectSocket(Platform.java:145)
+	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:141)
+	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:112)
+	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:184)
+	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:126)
+	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:95)
+	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:281)
+	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:224)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:461)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:127)
+	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.connect(DelegatingHttpsURLConnection.java:89)
+	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.connect(HttpsURLConnectionImpl.java:26)
+	at com.amazon.identity.auth.device.framework.WrappableHttpURLConnection.connect(WrappableHttpURLConnection.java:2)
+	at com.amazon.identity.auth.device.api.AuthenticatedHttpsURLConnection.connect(AuthenticatedHttpsURLConnection.java:1)
+	at com.audible.dcp.CommandRequest.p(Unknown Source:199)
+	at com.audible.dcp.CommandRequest.h(Unknown Source:0)
+	at com.audible.dcp.CommandRequest$1.run(Unknown Source:25)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 09:31:52中国标准时间]  [26625]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Exception when reading server response
+	java.net.SocketTimeoutException :: failed to connect to todo-ta-g7g.amazon.com/100.52.165.66 (port 443) from /172.16.8.65 (port 54432) after 30000ms
+	at libcore.io.IoBridge.connectErrno(IoBridge.java:185)
+	at libcore.io.IoBridge.connect(IoBridge.java:129)
+	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:137)
+	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+	at java.net.Socket.connect(Socket.java:621)
+	at com.android.okhttp.internal.Platform.connectSocket(Platform.java:145)
+	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:141)
+	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:112)
+	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:184)
+	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:126)
+	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:95)
+	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:281)
+	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:224)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:461)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:127)
+	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.connect(DelegatingHttpsURLConnection.java:89)
+	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.connect(HttpsURLConnectionImpl.java:26)
+	at com.amazon.identity.auth.device.framework.WrappableHttpURLConnection.connect(WrappableHttpURLConnection.java:2)
+	at com.amazon.identity.auth.device.api.AuthenticatedHttpsURLConnection.connect(AuthenticatedHttpsURLConnection.java:1)
+	at com.audible.dcp.CommandRequest.p(Unknown Source:199)
+	at com.audible.dcp.CommandRequest.h(Unknown Source:0)
+	at com.audible.dcp.CommandRequest$1.run(Unknown Source:25)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 09:36:59中国标准时间]  [26625]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Exception when reading server response from https://todo-ta-g7g.amazon.com/FionaTodoListProxy/getItems?software_rev=1129775104&device_lto=480&os_version=9&device_model=KFKAWI&reason=Customer
+	java.net.SocketTimeoutException :: failed to connect to todo-ta-g7g.amazon.com/100.52.165.66 (port 443) from /172.16.8.65 (port 54456) after 30000ms
+	at libcore.io.IoBridge.connectErrno(IoBridge.java:185)
+	at libcore.io.IoBridge.connect(IoBridge.java:129)
+	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:137)
+	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+	at java.net.Socket.connect(Socket.java:621)
+	at com.android.okhttp.internal.Platform.connectSocket(Platform.java:145)
+	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:141)
+	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:112)
+	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:184)
+	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:126)
+	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:95)
+	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:281)
+	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:224)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:461)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:127)
+	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.connect(DelegatingHttpsURLConnection.java:89)
+	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.connect(HttpsURLConnectionImpl.java:26)
+	at com.amazon.identity.auth.device.framework.WrappableHttpURLConnection.connect(WrappableHttpURLConnection.java:2)
+	at com.amazon.identity.auth.device.api.AuthenticatedHttpsURLConnection.connect(AuthenticatedHttpsURLConnection.java:1)
+	at com.audible.dcp.CommandRequest.p(Unknown Source:199)
+	at com.audible.dcp.CommandRequest.h(Unknown Source:0)
+	at com.audible.dcp.CommandRequest$1.run(Unknown Source:25)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 09:36:59中国标准时间]  [26625]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Exception when reading server response
+	java.net.SocketTimeoutException :: failed to connect to todo-ta-g7g.amazon.com/100.52.165.66 (port 443) from /172.16.8.65 (port 54456) after 30000ms
+	at libcore.io.IoBridge.connectErrno(IoBridge.java:185)
+	at libcore.io.IoBridge.connect(IoBridge.java:129)
+	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:137)
+	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+	at java.net.Socket.connect(Socket.java:621)
+	at com.android.okhttp.internal.Platform.connectSocket(Platform.java:145)
+	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:141)
+	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:112)
+	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:184)
+	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:126)
+	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:95)
+	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:281)
+	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:224)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:461)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:127)
+	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.connect(DelegatingHttpsURLConnection.java:89)
+	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.connect(HttpsURLConnectionImpl.java:26)
+	at com.amazon.identity.auth.device.framework.WrappableHttpURLConnection.connect(WrappableHttpURLConnection.java:2)
+	at com.amazon.identity.auth.device.api.AuthenticatedHttpsURLConnection.connect(AuthenticatedHttpsURLConnection.java:1)
+	at com.audible.dcp.CommandRequest.p(Unknown Source:199)
+	at com.audible.dcp.CommandRequest.h(Unknown Source:0)
+	at com.audible.dcp.CommandRequest$1.run(Unknown Source:25)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 09:41:38中国标准时间]  [26625]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Exception when reading server response from https://todo-ta-g7g.amazon.com/FionaTodoListProxy/getItems?software_rev=1129775104&device_lto=480&os_version=9&device_model=KFKAWI&reason=Customer
+	java.net.SocketTimeoutException :: failed to connect to todo-ta-g7g.amazon.com/100.48.55.230 (port 443) from /172.16.8.65 (port 54454) after 30000ms
+	at libcore.io.IoBridge.connectErrno(IoBridge.java:185)
+	at libcore.io.IoBridge.connect(IoBridge.java:129)
+	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:137)
+	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+	at java.net.Socket.connect(Socket.java:621)
+	at com.android.okhttp.internal.Platform.connectSocket(Platform.java:145)
+	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:141)
+	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:112)
+	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:184)
+	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:126)
+	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:95)
+	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:281)
+	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:224)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:461)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:127)
+	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.connect(DelegatingHttpsURLConnection.java:89)
+	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.connect(HttpsURLConnectionImpl.java:26)
+	at com.amazon.identity.auth.device.framework.WrappableHttpURLConnection.connect(WrappableHttpURLConnection.java:2)
+	at com.amazon.identity.auth.device.api.AuthenticatedHttpsURLConnection.connect(AuthenticatedHttpsURLConnection.java:1)
+	at com.audible.dcp.CommandRequest.p(Unknown Source:199)
+	at com.audible.dcp.CommandRequest.h(Unknown Source:0)
+	at com.audible.dcp.CommandRequest$1.run(Unknown Source:25)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 09:41:38中国标准时间]  [26625]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Exception when reading server response
+	java.net.SocketTimeoutException :: failed to connect to todo-ta-g7g.amazon.com/100.48.55.230 (port 443) from /172.16.8.65 (port 54454) after 30000ms
+	at libcore.io.IoBridge.connectErrno(IoBridge.java:185)
+	at libcore.io.IoBridge.connect(IoBridge.java:129)
+	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:137)
+	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+	at java.net.Socket.connect(Socket.java:621)
+	at com.android.okhttp.internal.Platform.connectSocket(Platform.java:145)
+	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:141)
+	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:112)
+	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:184)
+	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:126)
+	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:95)
+	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:281)
+	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:224)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:461)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:127)
+	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.connect(DelegatingHttpsURLConnection.java:89)
+	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.connect(HttpsURLConnectionImpl.java:26)
+	at com.amazon.identity.auth.device.framework.WrappableHttpURLConnection.connect(WrappableHttpURLConnection.java:2)
+	at com.amazon.identity.auth.device.api.AuthenticatedHttpsURLConnection.connect(AuthenticatedHttpsURLConnection.java:1)
+	at com.audible.dcp.CommandRequest.p(Unknown Source:199)
+	at com.audible.dcp.CommandRequest.h(Unknown Source:0)
+	at com.audible.dcp.CommandRequest$1.run(Unknown Source:25)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 09:41:38中国标准时间]  [26625]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Unable to fetch library items due to: failed to connect to api.audible.com/3.170.221.118 (port 443) from /172.16.8.65 (port 38258) after 30000ms
+[12/13/2026 09:41:38中国标准时间]  [26625]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Failed to refresh library due to: failed to connect to api.audible.com/3.170.221.118 (port 443) from /172.16.8.65 (port 38258) after 30000ms
+[12/13/2026 09:52:03中国标准时间]  [26625]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]MobileWeblabException while updating weblab
+	com.amazon.weblab.mobile.model.MobileWeblabException :: java.net.ConnectException: Failed to connect to msh.amazon.com/52.85.128.91:443
+	at com.amazon.weblab.mobile.service.ServiceProxy.b(Unknown Source:135)
+	at com.amazon.weblab.mobile.service.ratelimiter.RequestsRateLimiter$1.b(Unknown Source:12)
+	at com.amazon.weblab.mobile.service.ratelimiter.RequestsRateLimiter$1.a(Unknown Source:0)
+	at com.amazon.weblab.mobile.service.ratelimiter.RequestsRateLimiter$RecordLimiter.e(Unknown Source:2)
+	at com.amazon.weblab.mobile.service.ratelimiter.RequestsRateLimiter$RecordLimiter.a(Unknown Source:3)
+	at com.amazon.weblab.mobile.service.ratelimiter.RequestsRateLimiter.b(Unknown Source:10)
+	at com.amazon.weblab.mobile.WeblabClientBase.z(Unknown Source:91)
+	at com.amazon.weblab.mobile.WeblabClientBase.update(Unknown Source:0)
+	at com.amazon.weblab.mobile.WeblabClientWithNameValidation.update(Unknown Source:2)
+	at com.audible.framework.weblab.WeblabManagerImpl$updateWeblab$2.invokeSuspend(Unknown Source:20)
+	at com.audible.framework.weblab.WeblabManagerImpl$updateWeblab$2.invoke(SourceFile:2)
+	at com.audible.framework.weblab.WeblabManagerImpl$updateWeblab$2.invoke(SourceFile:1)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.c(Unknown Source:7)
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.e(Unknown Source:53)
+	at kotlinx.coroutines.BuildersKt.g(Unknown Source:0)
+	at com.audible.framework.weblab.WeblabManagerImpl.p(Unknown Source:8)
+	at com.audible.framework.weblab.WeblabManagerImpl.j(Unknown Source:0)
+	at com.audible.framework.weblab.WeblabManagerImpl$updateWeblabAsync$1$1.invokeSuspend(Unknown Source:30)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(Unknown Source:11)
+	at kotlinx.coroutines.DispatchedTask.run(Unknown Source:128)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 09:52:03中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No weblabs' treatments have changed, but this is a new app launch, so uploading existing treatments to Adobe
+[12/13/2026 09:52:03中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 09:52:03中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 09:52:03中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 09:52:03中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 09:52:03中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 09:52:03中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 09:52:03中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 09:52:03中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 09:52:03中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 09:52:03中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 09:52:03中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]StatsManager connectionChangedUpdate network calls PREVENTED
+[12/13/2026 09:52:03中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 09:52:03中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 09:52:03中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 09:52:03中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 09:52:03中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 09:52:03中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 09:52:03中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 09:52:03中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 09:52:04中国标准时间]  [26625]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Error occurred when getting marketing cloud Id from Adobe: general.callback.timeout. Returning empty
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:05中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:06中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:06中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:06中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:06中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:06中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:06中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:06中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:06中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:06中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:06中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:06中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:06中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:06中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:06中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:06中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:06中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:06中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:06中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:06中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:06中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:06中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:06中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:06中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:06中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]No network connectivity exists
+[12/13/2026 11:15:07中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]DownloadManager.ConnectivityReceiver - WIFI network is now available. Resuming all pending downloads...
+[12/13/2026 11:15:07中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]StatsManager connectionChangedUpdate network calls PREVENTED
+[12/13/2026 11:15:07中国标准时间]  [26625]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]download work DownloadJobDoneCancellation Done!
+[12/13/2026 11:15:07中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Refreshing library and collections, is full refresh: true
+[12/13/2026 11:15:07中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]checkToDoQueue: throttle - false
+[12/13/2026 11:15:07中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]execToDoQueueCheckCommand
+[12/13/2026 11:15:07中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]scheduleTodoQueueCheck
+[12/13/2026 11:15:07中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]checkToDoQueue: throttle - false
+[12/13/2026 11:15:07中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]execToDoQueueCheckCommand
+[12/13/2026 11:15:07中国标准时间]  [26625]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Checking todo queue in already in progress.
+[12/13/2026 11:15:07中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Side car refresh all kicked off.
+[12/13/2026 11:15:08中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]force refresh is requested, performing the full library refresh
+[12/13/2026 11:15:08中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Resetting the state token, successful : true
+[12/13/2026 11:15:08中国标准时间]  [26625]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7697]Refreshing the library from scratch...
+[12/13/2026 15:22:44中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Setting the in-app store ID for the current user.
+[12/13/2026 15:22:44中国标准时间]  [29873]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Could not parse attribute disable_weblab_treatments_metrics_to_adobe for configuration {}, defaulting to false
+[12/13/2026 15:22:45中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Retrieved existing UniqueInstallId 0442f4e72bfb4b42a750a0349b8fdc16
+[12/13/2026 15:22:46中国标准时间]  [29873]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Unsupported TodoHandlerType, no handler registered for CUSTOMER_INFORMATION_UPDATED
+[12/13/2026 15:22:46中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Calling Customer Information - CustomerInformationRequest = BaseServiceRequest{headers=null, responseGroups=[ResponseGroup{value='customer_segment'} CUSTOMER_SEGMENT, ResponseGroup{value='subscription_details_premium'} SUBSCRIPTION_DETAILS_PREMIUM, ResponseGroup{value='directed_ids'} DIRECTED_IDS], associateCode='null', timestamp=null} com.audible.application.services.mobileservices.service.network.domain.request.CustomerInformationRequest@e2a74e6b
+[12/13/2026 15:22:46中国标准时间]  [29873]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Could not parse attribute sync_throttle_time for configuration {}, defaulting to 86400000
+[12/13/2026 15:22:46中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Fetching behavior config allowed, syncing now
+[12/13/2026 15:22:46中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Refreshing library and collections, is full refresh: false
+[12/13/2026 15:22:47中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]StatsManager sessionIdProvider 460-3856693-4601623
+[12/13/2026 15:22:47中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Initializing our sync/modern stats platform
+[12/13/2026 15:22:47中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]checkToDoQueue: throttle - false
+[12/13/2026 15:22:47中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]execToDoQueueCheckCommand
+[12/13/2026 15:22:47中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]scheduleTodoQueueCheck
+[12/13/2026 15:22:47中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Refresh complete, start scan folder.
+[12/13/2026 15:22:47中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]LocalAssetScanner: Scan starts, 0 items in assetToCleanUpAfterScan
+[12/13/2026 15:22:47中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Found read-able location at /storage/emulated/0/Android/data/com.audible.application.kindle/files.
+[12/13/2026 15:22:47中国标准时间]  [29873]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Could not parse attribute drm_fallback_errors for configuration {}, defaulting to []
+[12/13/2026 15:22:47中国标准时间]  [29873]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Could not parse attribute minerva_non_accessible_content for configuration {}, defaulting to true
+[12/13/2026 15:22:47中国标准时间]  [29873]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Could not parse attribute minerva_library_status for configuration {}, defaulting to true
+[12/13/2026 15:22:47中国标准时间]  [29873]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Could not parse attribute minerva_listening_status for configuration {}, defaulting to true
+[12/13/2026 15:22:47中国标准时间]  [29873]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Skipping non read-able, inferred directory location at /storage/emulated/0/Audible.
+[12/13/2026 15:22:47中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]LocalAssetScanner: cleaning up 0 items from database.
+[12/13/2026 15:22:47中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Local audio file scan complete.
+[12/13/2026 15:22:47中国标准时间]  [29873]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Unable to register with ADM. ErrorId: INVALID_SENDER
+[12/13/2026 15:22:47中国标准时间]  [29873]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Unable to register with ADM. ErrorId: INVALID_SENDER
+[12/13/2026 15:22:47中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Enabling DirectedId logging for this application.  DirectedId will be sent with each metric to DCM.
+[12/13/2026 15:22:47中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Refreshing the library from scratch...
+[12/13/2026 15:22:47中国标准时间]  [29873]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Couldn't fetch app behavior config due to network problem!
+	com.amazonaws.mobileconnectors.remoteconfiguration.exceptions.NetworkException :: There is no network connectivity.
+	at com.amazonaws.mobileconnectors.remoteconfiguration.internal.net.AndroidRemoteConfigurationFetcher.fetch(Unknown Source:79)
+	at com.amazonaws.mobileconnectors.remoteconfiguration.RemoteConfigurationManager.syncOnCurrentThread(Unknown Source:64)
+	at com.amazonaws.mobileconnectors.remoteconfiguration.RemoteConfigurationManager.lambda$validateAndSyncOnNewThread$0(Unknown Source:4)
+	at com.amazonaws.mobileconnectors.remoteconfiguration.RemoteConfigurationManager.a(Unknown Source:0)
+	at com.amazonaws.mobileconnectors.remoteconfiguration.a.run(Unknown Source:4)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:458)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 15:22:47中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]StatsManager connectionChangedUpdate network calls PREVENTED
+[12/13/2026 15:22:47中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]DRM Fallback Errors retrieved. Size = 0
+[12/13/2026 15:22:47中国标准时间]  [29873]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Could not parse attribute streaming_assets_clean_up_interval_key for configuration {}, defaulting to 7
+[12/13/2026 15:22:47中国标准时间]  [29873]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Could not parse attribute trailing_lph_uploading_throttle_time_ms for configuration {}, defaulting to 600000
+[12/13/2026 15:22:47中国标准时间]  [29873]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Could not parse attribute legolas_playback_heartbeat_interval_ms for configuration {}, defaulting to 600000
+[12/13/2026 15:22:47中国标准时间]  [29873]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Could not parse attribute player_loading_timeout for configuration {}, defaulting to 30000
+[12/13/2026 15:22:47中国标准时间]  [29873]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Could not parse attribute player_buffering_timeout for configuration {}, defaulting to 30000
+[12/13/2026 15:22:47中国标准时间]  [29873]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Could not parse attribute resource_rating_tier_to_direct_fallback_3_67 for configuration {}, defaulting to 4
+[12/13/2026 15:22:47中国标准时间]  [29873]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Could not parse attribute playqueue_recommendation_refresh_threshold for configuration {}, defaulting to 300000
+[12/13/2026 15:22:48中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Configuring small device buffers
+[12/13/2026 15:22:48中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]DownloadManager.ConnectivityReceiver - WIFI network is now available. Resuming all pending downloads...
+[12/13/2026 15:22:48中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]setNarrationSpeed command is received
+[12/13/2026 15:22:48中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]NarrationSpeed value - 1.0
+[12/13/2026 15:22:48中国标准时间]  [29873]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]download work DownloadJobDoneCancellation Done!
+[12/13/2026 15:22:49中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Widevine Security Level: L1
+[12/13/2026 15:22:49中国标准时间]  [29873]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Error while getting resource rating tier
+	java.lang.IllegalArgumentException :: Failed to get property
+	at android.media.MediaDrm.getPropertyString(Native Method)
+	at androidx.media3.exoplayer.drm.FrameworkMediaDrm.f(Unknown Source:2)
+	at com.audible.widevinecdm.drm.WidevineSecurityLevelHelper.X(Unknown Source:13)
+	at com.audible.widevinecdm.drm.WidevineSecurityLevelHelper.d(Unknown Source:0)
+	at com.audible.widevinecdm.drm.WidevineSecurityLevelHelper$initializeWidevine$1.invokeSuspend(Unknown Source:35)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(Unknown Source:11)
+	at kotlinx.coroutines.DispatchedTask.run(Unknown Source:128)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(Unknown Source:3)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Unknown Source:2)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.w(Unknown Source:0)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.d(Unknown Source:14)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.p(Unknown Source:28)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(Unknown Source:0)
+[12/13/2026 15:22:49中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Resource Rating Tier: 0
+[12/13/2026 15:22:49中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]L1 has poor performance because L1 resource rating too low.
+[12/13/2026 15:22:49中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]L1 has poor performance because L1 resource rating too low.
+[12/13/2026 15:22:49中国标准时间]  [29873]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Caught an exception while registering: Object already registered.
+[12/13/2026 15:22:49中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Backfilling L3 licenses for titles only have L1. size = 0
+[12/13/2026 15:22:49中国标准时间]  [29873]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Backfilling L3 licenses refresh terminated due to network connectivity!
+[12/13/2026 15:22:49中国标准时间]  [29873]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Could not parse attribute adobe_metrics_logging for configuration {}, defaulting to true
+[12/13/2026 15:22:49中国标准时间]  [29873]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Could not parse attribute adobe_audience_manager for configuration {}, defaulting to false
+[12/13/2026 15:22:49中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Fetching Global library items; filtering for DOWNLOADED and sorting by Recent
+[12/13/2026 15:22:49中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Fetching Global library items; filtering for [] and sorting by Recent
+[12/13/2026 15:22:50中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Configuring small device buffers
+[12/13/2026 15:22:50中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]setNarrationSpeed command is received
+[12/13/2026 15:22:50中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]NarrationSpeed value - 1.0
+[12/13/2026 15:22:50中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]checkToDoQueue: throttle - false
+[12/13/2026 15:22:50中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]execToDoQueueCheckCommand
+[12/13/2026 15:22:50中国标准时间]  [29873]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Checking todo queue in already in progress.
+[12/13/2026 15:22:50中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Widevine Security Level: L1
+[12/13/2026 15:22:50中国标准时间]  [29873]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Error while getting resource rating tier
+	java.lang.IllegalArgumentException :: Failed to get property
+	at android.media.MediaDrm.getPropertyString(Native Method)
+	at androidx.media3.exoplayer.drm.FrameworkMediaDrm.f(Unknown Source:2)
+	at com.audible.widevinecdm.drm.WidevineSecurityLevelHelper.X(Unknown Source:13)
+	at com.audible.widevinecdm.drm.WidevineSecurityLevelHelper.d(Unknown Source:0)
+	at com.audible.widevinecdm.drm.WidevineSecurityLevelHelper$initializeWidevine$1.invokeSuspend(Unknown Source:35)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(Unknown Source:11)
+	at kotlinx.coroutines.DispatchedTask.run(Unknown Source:128)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(Unknown Source:3)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Unknown Source:2)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.w(Unknown Source:0)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.d(Unknown Source:14)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.p(Unknown Source:28)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(Unknown Source:0)
+[12/13/2026 15:22:50中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Playlist is empty, no next item available
+[12/13/2026 15:22:50中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Playlist is empty, no previous item available
+[12/13/2026 15:22:50中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Resource Rating Tier: 0
+[12/13/2026 15:22:50中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]L1 has poor performance because L1 resource rating too low.
+[12/13/2026 15:22:50中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]L1 has poor performance because L1 resource rating too low.
+[12/13/2026 15:22:50中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Backfilling L3 licenses for titles only have L1. size = 0
+[12/13/2026 15:22:50中国标准时间]  [29873]  [W]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Backfilling L3 licenses refresh terminated due to network connectivity!
+[12/13/2026 15:22:52中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]StatsCachedUploadPersistentRepository - [clearStaleEvents] number of stale events cleared: 0
+[12/13/2026 15:22:52中国标准时间]  [29873]  [I]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]StatsCachedUploadPersistentRepository - [setEventToCompleted] number of stats events set complete: 0
+[12/13/2026 15:22:57中国标准时间]  [29873]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Unable to register with ADM. ErrorId: INVALID_SENDER
+[12/13/2026 15:23:18中国标准时间]  [29873]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]failed to connect to api.audible.com/3.170.221.119 (port 443) from /172.16.8.65 (port 41792) after 10000ms
+[12/13/2026 15:24:17中国标准时间]  [29873]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Exception when reading server response from https://todo-ta-g7g.amazon.com/FionaTodoListProxy/getItems?software_rev=1129775104&device_lto=480&os_version=9&device_model=KFKAWI&reason=Customer
+	java.net.SocketTimeoutException :: failed to connect to todo-ta-g7g.amazon.com/100.52.165.66 (port 443) from /172.16.8.65 (port 54874) after 30000ms
+	at libcore.io.IoBridge.connectErrno(IoBridge.java:185)
+	at libcore.io.IoBridge.connect(IoBridge.java:129)
+	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:137)
+	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+	at java.net.Socket.connect(Socket.java:621)
+	at com.android.okhttp.internal.Platform.connectSocket(Platform.java:145)
+	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:141)
+	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:112)
+	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:184)
+	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:126)
+	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:95)
+	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:281)
+	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:224)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:461)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:127)
+	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.connect(DelegatingHttpsURLConnection.java:89)
+	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.connect(HttpsURLConnectionImpl.java:26)
+	at com.amazon.identity.auth.device.framework.WrappableHttpURLConnection.connect(WrappableHttpURLConnection.java:2)
+	at com.amazon.identity.auth.device.api.AuthenticatedHttpsURLConnection.connect(AuthenticatedHttpsURLConnection.java:1)
+	at com.audible.dcp.CommandRequest.p(Unknown Source:199)
+	at com.audible.dcp.CommandRequest.h(Unknown Source:0)
+	at com.audible.dcp.CommandRequest$1.run(Unknown Source:25)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 15:24:17中国标准时间]  [29873]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Exception when reading server response
+	java.net.SocketTimeoutException :: failed to connect to todo-ta-g7g.amazon.com/100.52.165.66 (port 443) from /172.16.8.65 (port 54874) after 30000ms
+	at libcore.io.IoBridge.connectErrno(IoBridge.java:185)
+	at libcore.io.IoBridge.connect(IoBridge.java:129)
+	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:137)
+	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+	at java.net.Socket.connect(Socket.java:621)
+	at com.android.okhttp.internal.Platform.connectSocket(Platform.java:145)
+	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:141)
+	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:112)
+	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:184)
+	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:126)
+	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:95)
+	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:281)
+	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:224)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:461)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:127)
+	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.connect(DelegatingHttpsURLConnection.java:89)
+	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.connect(HttpsURLConnectionImpl.java:26)
+	at com.amazon.identity.auth.device.framework.WrappableHttpURLConnection.connect(WrappableHttpURLConnection.java:2)
+	at com.amazon.identity.auth.device.api.AuthenticatedHttpsURLConnection.connect(AuthenticatedHttpsURLConnection.java:1)
+	at com.audible.dcp.CommandRequest.p(Unknown Source:199)
+	at com.audible.dcp.CommandRequest.h(Unknown Source:0)
+	at com.audible.dcp.CommandRequest$1.run(Unknown Source:25)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 15:24:18中国标准时间]  [29873]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Receiving error - error = failed to connect to api.audible.com/3.170.221.50 (port 443) from /172.16.8.65 (port 36986) after 30000ms
+[12/13/2026 15:25:48中国标准时间]  [29873]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Exception when reading server response from https://todo-ta-g7g.amazon.com/FionaTodoListProxy/getItems?software_rev=1129775104&device_lto=480&os_version=9&device_model=KFKAWI&reason=Customer
+	java.net.SocketTimeoutException :: failed to connect to todo-ta-g7g.amazon.com/100.52.165.66 (port 443) from /172.16.8.65 (port 54948) after 30000ms
+	at libcore.io.IoBridge.connectErrno(IoBridge.java:185)
+	at libcore.io.IoBridge.connect(IoBridge.java:129)
+	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:137)
+	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+	at java.net.Socket.connect(Socket.java:621)
+	at com.android.okhttp.internal.Platform.connectSocket(Platform.java:145)
+	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:141)
+	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:112)
+	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:184)
+	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:126)
+	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:95)
+	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:281)
+	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:224)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:461)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:127)
+	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.connect(DelegatingHttpsURLConnection.java:89)
+	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.connect(HttpsURLConnectionImpl.java:26)
+	at com.amazon.identity.auth.device.framework.WrappableHttpURLConnection.connect(WrappableHttpURLConnection.java:2)
+	at com.amazon.identity.auth.device.api.AuthenticatedHttpsURLConnection.connect(AuthenticatedHttpsURLConnection.java:1)
+	at com.audible.dcp.CommandRequest.p(Unknown Source:199)
+	at com.audible.dcp.CommandRequest.h(Unknown Source:0)
+	at com.audible.dcp.CommandRequest$1.run(Unknown Source:25)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 15:25:48中国标准时间]  [29873]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Exception when reading server response
+	java.net.SocketTimeoutException :: failed to connect to todo-ta-g7g.amazon.com/100.52.165.66 (port 443) from /172.16.8.65 (port 54948) after 30000ms
+	at libcore.io.IoBridge.connectErrno(IoBridge.java:185)
+	at libcore.io.IoBridge.connect(IoBridge.java:129)
+	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:137)
+	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+	at java.net.Socket.connect(Socket.java:621)
+	at com.android.okhttp.internal.Platform.connectSocket(Platform.java:145)
+	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:141)
+	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:112)
+	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:184)
+	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:126)
+	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:95)
+	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:281)
+	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:224)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:461)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:127)
+	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.connect(DelegatingHttpsURLConnection.java:89)
+	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.connect(HttpsURLConnectionImpl.java:26)
+	at com.amazon.identity.auth.device.framework.WrappableHttpURLConnection.connect(WrappableHttpURLConnection.java:2)
+	at com.amazon.identity.auth.device.api.AuthenticatedHttpsURLConnection.connect(AuthenticatedHttpsURLConnection.java:1)
+	at com.audible.dcp.CommandRequest.p(Unknown Source:199)
+	at com.audible.dcp.CommandRequest.h(Unknown Source:0)
+	at com.audible.dcp.CommandRequest$1.run(Unknown Source:25)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 15:27:18中国标准时间]  [29873]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Exception when reading server response from https://todo-ta-g7g.amazon.com/FionaTodoListProxy/getItems?software_rev=1129775104&device_lto=480&os_version=9&device_model=KFKAWI&reason=Customer
+	java.net.SocketTimeoutException :: failed to connect to todo-ta-g7g.amazon.com/100.52.165.66 (port 443) from /172.16.8.65 (port 55006) after 30000ms
+	at libcore.io.IoBridge.connectErrno(IoBridge.java:185)
+	at libcore.io.IoBridge.connect(IoBridge.java:129)
+	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:137)
+	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+	at java.net.Socket.connect(Socket.java:621)
+	at com.android.okhttp.internal.Platform.connectSocket(Platform.java:145)
+	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:141)
+	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:112)
+	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:184)
+	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:126)
+	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:95)
+	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:281)
+	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:224)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:461)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:127)
+	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.connect(DelegatingHttpsURLConnection.java:89)
+	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.connect(HttpsURLConnectionImpl.java:26)
+	at com.amazon.identity.auth.device.framework.WrappableHttpURLConnection.connect(WrappableHttpURLConnection.java:2)
+	at com.amazon.identity.auth.device.api.AuthenticatedHttpsURLConnection.connect(AuthenticatedHttpsURLConnection.java:1)
+	at com.audible.dcp.CommandRequest.p(Unknown Source:199)
+	at com.audible.dcp.CommandRequest.h(Unknown Source:0)
+	at com.audible.dcp.CommandRequest$1.run(Unknown Source:25)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 15:27:18中国标准时间]  [29873]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Exception when reading server response
+	java.net.SocketTimeoutException :: failed to connect to todo-ta-g7g.amazon.com/100.52.165.66 (port 443) from /172.16.8.65 (port 55006) after 30000ms
+	at libcore.io.IoBridge.connectErrno(IoBridge.java:185)
+	at libcore.io.IoBridge.connect(IoBridge.java:129)
+	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:137)
+	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+	at java.net.Socket.connect(Socket.java:621)
+	at com.android.okhttp.internal.Platform.connectSocket(Platform.java:145)
+	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:141)
+	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:112)
+	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:184)
+	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:126)
+	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:95)
+	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:281)
+	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:224)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:461)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:127)
+	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.connect(DelegatingHttpsURLConnection.java:89)
+	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.connect(HttpsURLConnectionImpl.java:26)
+	at com.amazon.identity.auth.device.framework.WrappableHttpURLConnection.connect(WrappableHttpURLConnection.java:2)
+	at com.amazon.identity.auth.device.api.AuthenticatedHttpsURLConnection.connect(AuthenticatedHttpsURLConnection.java:1)
+	at com.audible.dcp.CommandRequest.p(Unknown Source:199)
+	at com.audible.dcp.CommandRequest.h(Unknown Source:0)
+	at com.audible.dcp.CommandRequest$1.run(Unknown Source:25)
+	at java.lang.Thread.run(Thread.java:764)
+[12/13/2026 15:27:21中国标准时间]  [29873]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Unable to fetch library items due to: failed to connect to api.audible.com/3.170.221.119 (port 443) from /172.16.8.65 (port 41962) after 30000ms
+[12/13/2026 15:27:21中国标准时间]  [29873]  [E]  [AsyncAppender-Worker-ASYNC_SIFT_LOG_LOCATION/7919]Failed to refresh library due to: failed to connect to api.audible.com/3.170.221.119 (port 443) from /172.16.8.65 (port 41962) after 30000ms

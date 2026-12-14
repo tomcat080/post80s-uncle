@@ -1,0 +1,32 @@
+[2026-12-13 16:58:25.002669] Waiting for bootrom
+[2026-12-13 17:00:45.812856] Found port = /dev/cu.usbmodem142100
+[2026-12-13 17:00:45.993220] Handshake
+
+* * * If you have a short attached, remove it now * * *
+* * * Press Enter to continue * * *
+
+Exception in thread Thread-1:
+Traceback (most recent call last):
+  File "/Users/tom-mbp162/Library/Application Support/Doubao/sandbox_runtime/bases/e74152cd379ba45d7ca7f16dfa51b727/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Volumes/mac/TARGET-20261126/FireHD8-8th/tools/amonet-full/amonet/modules/load_payload.py", line 91, in run
+    input()
+    ~~~~~^^
+OSError: [Errno 5] Input/output error
+Traceback (most recent call last):
+  File "/Volumes/mac/TARGET-20261126/FireHD8-8th/tools/amonet-full/amonet/modules/main.py", line 216, in <module>
+    main()
+    ~~~~^^
+  File "/Volumes/mac/TARGET-20261126/FireHD8-8th/tools/amonet-full/amonet/modules/main.py", line 114, in main
+    load_payload(dev, "../brom-payload/build/payload.bin")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/mac/TARGET-20261126/FireHD8-8th/tools/amonet-full/amonet/modules/load_payload.py", line 99, in load_payload
+    dev.write32(0x10007008, 0x1971) # low-level watchdog kick
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/mac/TARGET-20261126/FireHD8-8th/tools/amonet-full/amonet/modules/common.py", line 160, in write32
+    self.check(self.dev.read(2), b'\x00\x01') # arg check
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/mac/TARGET-20261126/FireHD8-8th/tools/amonet-full/amonet/modules/common.py", line 87, in check
+    raise RuntimeError("ERROR: Serial protocol mismatch")
+RuntimeError: ERROR: Serial protocol mismatch

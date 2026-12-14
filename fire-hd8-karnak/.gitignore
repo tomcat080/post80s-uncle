@@ -1,0 +1,13 @@
+# 大二进制和可重新下载的镜像不进档案库
+*.zip
+*.tar.gz
+*.tgz
+*.img
+*.bin
+*.apk
+*.dat
+*.dat.br
+*.new.dat
+*.new.dat.br
+*.system.transfer.list
+*.vendor.transfer.list

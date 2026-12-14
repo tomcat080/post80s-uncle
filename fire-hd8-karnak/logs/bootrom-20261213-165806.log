@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Volumes/mac/TARGET-20261126/FireHD8-8th/tools/amonet-full/amonet/modules/main.py", line 213, in <module>
+    main()
+    ~~~~^^
+  File "/Volumes/mac/TARGET-20261126/FireHD8-8th/tools/amonet-full/amonet/modules/main.py", line 102, in main
+    check_modemmanager()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/Volumes/mac/TARGET-20261126/FireHD8-8th/tools/amonet-full/amonet/modules/main.py", line 12, in check_modemmanager
+    pids = [pid for pid in os.listdir('/proc') if pid.isdigit()]
+                           ~~~~~~~~~~^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc'

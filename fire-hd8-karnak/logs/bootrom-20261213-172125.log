@@ -1,0 +1,34 @@
+[2026-12-13 17:21:26.119895] Waiting for bootrom
+[2026-12-13 17:25:32.845068] Found port = /dev/cu.usbmodem142401
+[2026-12-13 17:25:32.853092] Handshake
+
+* * * If you have a short attached, remove it now * * *
+* * * Press Enter to continue * * *
+
+Exception in thread Thread-1:
+Traceback (most recent call last):
+  File "/Users/tom-mbp162/Library/Application Support/Doubao/sandbox_runtime/bases/e74152cd379ba45d7ca7f16dfa51b727/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Volumes/mac/TARGET-20261126/FireHD8-8th/tools/amonet-full/amonet/modules/load_payload.py", line 91, in run
+    input()
+    ~~~~~^^
+OSError: [Errno 5] Input/output error
+Traceback (most recent call last):
+  File "/Volumes/mac/TARGET-20261126/FireHD8-8th/tools/amonet-full/amonet/modules/main.py", line 216, in <module>
+    main()
+    ~~~~^^
+  File "/Volumes/mac/TARGET-20261126/FireHD8-8th/tools/amonet-full/amonet/modules/main.py", line 114, in main
+    load_payload(dev, "../brom-payload/build/payload.bin")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/mac/TARGET-20261126/FireHD8-8th/tools/amonet-full/amonet/modules/load_payload.py", line 99, in load_payload
+    dev.write32(0x10007008, 0x1971) # low-level watchdog kick
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/mac/TARGET-20261126/FireHD8-8th/tools/amonet-full/amonet/modules/common.py", line 152, in write32
+    self.check(self.dev.read(1), b'\xd4') # echo cmd
+               ~~~~~~~~~~~~~^^^
+  File "/Volumes/mac/TARGET-20261126/FireHD8-8th/tools/mac-check/venv/lib/python3.14/site-packages/serial/serialposix.py", line 595, in read
+    raise SerialException(
+        'device reports readiness to read but returned no data '
+        '(device disconnected or multiple access on port?)')
+serial.serialutil.SerialException: device reports readiness to read but returned no data (device disconnected or multiple access on port?)

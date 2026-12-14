@@ -1,0 +1,3 @@
+package:/data/app/com.zhiliao.musically.livewallpaper-jHx1ArARPm7ovvY3aYZ8dA==/base.apk=com.zhiliao.musically.livewallpaper
+package:/data/app/com.amazon.iris-ztUx23llzg2tJy0E_bWoMg==/base.apk=com.amazon.iris
+package:/data/app/com.amazon.zico-iprLOk1hKZ1X5fUyzOZfWQ==/base.apk=com.amazon.zico
