@@ -1,5 +1,5 @@
 2e44411f1684834d40759c65dfe470ce5cec2c8aac2ffc94f77791d2328eb784  ./.gitignore
-a4fb3d465f6b61d99597fb1d6478626bf73cf4985b0704d2e2cb2252239d34ce  ./README.md
+9825e71c0698543d71f18596d25c1aaa638c733183949041a358e1b4331262f0  ./README.md
 519a602dda186e2ab576d661852cea7b81e57d15fcefd8c962d909cc24c6a147  ./app-store-screenshots/appgallery-after-agree-20261214-204051.png
 385160deaf927730acfef85aa2712c8943077e6531d9fca1c81e705e5a6fd6a2  ./app-store-screenshots/hms-done-20261214-204815.png
 51c1bb4849efef6559bdf993dce286fe5d08d2c6a9c85630a9f27327e79b75fc  ./app-store-screenshots/latest-home-20261214-204311.png
@@ -49,6 +49,12 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./backup-metad
 faf64aeca01c311b01dba902be84616f0233c0a82722ec2e6c9f86ca56900101  ./backup-metadata/sdcard/Android/data/com.audible.application.kindle/files/Audible.log
 f378f9bcec9a5a031eb5200bac7de955dc725fc74abe97df1428f60da99083a8  ./backup-metadata/sdcard/Android/data/com.audible.application.kindle/files/AudibleLph.log
 0c9e97550a20fd39d293982cf2fd0d74641bc1d480ee8ddd9d0d7a2ae7e11436  ./backup-metadata/third-party-apk-paths.txt
+8f46f47bcd5b464cbb606aa72fa4de7b05d6b258740e9e23f6966612d03d1f33  ./backup-release/README.md
+d8595adeaaa40e319c834c155419a64e9c8ebb3437c0a9301e71a6e5ec3050e1  ./backup-release/SHA256SUMS.release.txt
+24a78cddfc5a22ba4f3c92fdf7607bec8a8c7830159f17a2e77a6bde71d9105b  ./backup-release/SHA256SUMS.source.txt
+844c820c446da65ed1051dedc64f0a43317da833414bb1af31f1a5ea14ee4d49  ./backup-release/release-notes.md
+188cbbd1c19bc23e87b61d8005ac15c294ba48c815abdac1b794560282207fb8  ./backup-release/release.json
+4a857b3b38dde4006f5670c8eb2d7ccaa1bcb5ccd1b3e418281fd450f507344b  ./backup-release/upload-release.sh
 6e0405fac2ccb3e19b0d8b02ae70e9c94340477677ca88ae02a958a137fd0b62  ./docs/Mac解锁环境检查-20261213.md
 d20c14add613e1916b80562de42add7c6a52264a44d82f7e59b1afc428035dac  ./docs/OPPO软件商店无GMS测试记录-20261214.md
 a502d54db6a38c913e44dc4e9ac4cf7a13380aabaa27e30e2af07ca529642fed  ./docs/Windows-MTKClient卡点分析-20261213.md
@@ -64,7 +70,7 @@ c2eef3e97a27b0ebf04ee774da7c556a2b18f036e3032fc4d870d3171658217f  ./logs/bootrom
 bfbb1ef4d5cab2647bb3603d408642329e18644222afbdedd803ef73789ab105  ./logs/bootrom-20261213-172424.log
 a57048eaa72dc8624924ceb5183ab03ee6d79bb890cd2e15d0d6b79488881f66  ./logs/bootrom-20261213-172649.log
 ae470ab2fc58ab9d43b88e469fa0633d6efde3387fffe21fb041c46f108d199f  ./logs/los-sideload-20261213-173813.log
-d4947ad06555f198202e7e9b95296c31d67b75aa3bf1a3482e38d5dab1199245  ./manifest/large-artifacts.md
+c2836b45f096c1737bcc66d45b4426906eaea889364361420363cc95ad80d97c  ./manifest/large-artifacts.md
 48fec00da9d53cfa44d7d9752455cea0c7bfd94db81892adb8744be1ed6ad880  ./pages/README.md
 6212e0b951bca033b4f76fdbe86c1b41f45093419873abe4248487a9cc528743  ./pages/app.js.snapshot
 3fb326d5f1808f8600e55a1187e82cbf6e8a39600fbd58fef1ae44f8cc5a9157  ./pages/fire-hd8-karnak-clk.png

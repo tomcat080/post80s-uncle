@@ -272,7 +272,13 @@ adb connect 172.16.11.97:5555
 - mtk-su：`r18`、`r19`、`r20`
 - 应用商店：华为初始 APK、OPPO 32 位旧包、OPPO arm64-only 新包
 
-仍不进 Git 的大文件是 840 MB ROM 和 646 MiB TWRP 数据备份；哈希、原路径和说明见 [`manifest/large-artifacts.md`](manifest/large-artifacts.md)。
+840 MB LOS ROM 不重复上传，可从原编译者 Release 下载；646 MiB TWRP 数据备份和 207 MiB 完整工作目录归档已上传到**私有 GitHub Release**：
+
+- 私有备份仓库：<https://github.com/tomcat080/fire-hd8-karnak-backup>
+- Release：<https://github.com/tomcat080/fire-hd8-karnak-backup/releases/tag/fire-hd8-karnak-data-20261214>
+- 发布元数据、哈希和上传脚本：[`backup-release/`](backup-release/)
+
+哈希、原路径和说明见 [`manifest/large-artifacts.md`](manifest/large-artifacts.md)。
 
 关键文件仍在 Mac 外置盘：
 
@@ -282,8 +288,9 @@ adb connect 172.16.11.97:5555
 
 其中包括：
 
-- `downloads/lineage-24.0-20261212-UNOFFICIAL-karnak.zip`
-- `backup-20261213/twrp-data-data.tar.gz`
+- `downloads/lineage-24.0-20261212-UNOFFICIAL-karnak.zip`（可重新下载）
+- `backup-20261213/twrp-data-data.tar.gz`（已上传私有 Release）
+- `backup-20261213/github-release/fire-hd8-karnak-workdir-excl-rom-and-data-20261214.tar.gz`（已上传私有 Release）
 - `tools/amonet-full/`
 - `tools/run-bootrom-mac.command`
 
