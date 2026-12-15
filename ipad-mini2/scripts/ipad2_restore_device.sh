@@ -68,13 +68,14 @@ sleep 12
 if $NC/launchctl list 2>/dev/null | $NU/grep -q SpringBoard; then ok "SpringBoard 已重启"; else bad "SpringBoard 未起来"; fi
 
 echo ">>> [5/5] WiFi dropbear (0.0.0.0:22)"
-# 已有则不重复起
-if $NC/ps -A 2>/dev/null | $NU/grep -q "dropbear -p 22"; then
-  ok "dropbear 22 已在运行"
+# 用 bash /dev/tcp 探测端口（实测可用）；busybox ps 对 dropbear 输出不稳，设备也没有 awk/nc
+probe22() { timeout 2 bash -c 'exec 3<>/dev/tcp/127.0.0.1/22' 2>/dev/null; }
+if probe22; then
+  ok "22 端口在监听"
 else
   nohup /binpack/usr/sbin/dropbear -p 22 -S /binpack/bin/bash -r /private/var/dropbear_rsa_host_key >/dev/null 2>&1 &
-  sleep 1
-  if $NC/ps -A 2>/dev/null | $NU/grep -q "dropbear -p 22"; then ok "dropbear 22 已启动"; else bad "dropbear 22 启动失败"; fi
+  sleep 2
+  if probe22; then ok "dropbear 22 已启动"; else bad "dropbear 22 启动失败(可插 USB 重跑本脚本)"; fi
 fi
 
 echo ""
