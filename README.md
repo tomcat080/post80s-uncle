@@ -9,7 +9,7 @@
 
 ## 目录约定
 
-按**设备**分一级目录，每个设备内部再按**折腾方向**分二级目录；二进制一律走 Releases，仓库里只留"清单 + 链接 + 还原步骤"。
+按**设备**分一级目录，每个设备内部再按**折腾方向**分二级目录；二进制一律走 Releases，仓库里只留“清单 + 链接 + 还原步骤”。
 
 ```
 <设备>/                     # 一级：一台机器一个目录
@@ -57,8 +57,8 @@ images/                     # 只放跨项目复用的素材
 ├── r36s-arkos/     # R36S / R40S PRO（RK3326）ArkOS4Clone 双前端打通 + 无线 SSH 运维
 │   ├── README.md
 │   ├── scripts/    # 自写脚本 + SSH/SCP expect 封装
-│   ├── docs/        # BIOS 清单 / 缺口扫描 / USB 拓扑
-│   └── assets/      # 板级 DTB + 脱敏配置快照（无整盘镜像）
+│   ├── docs/       # BIOS 清单 / 缺口扫描 / USB 拓扑
+│   └── assets/     # 板级 DTB + 脱敏配置快照（无整盘镜像）
 ├── redmi-4/        # 红米 4（prada / MSM8937）postmarketOS + 自编 mainline 内核，黑屏排障
 │   ├── README.md
 │   ├── scripts/     # 开机现场抓日志、屏幕唤醒守护、镜像构建脚本
@@ -74,6 +74,11 @@ images/                     # 只放跨项目复用的素材
 │   ├── backup-release/ # 私有 GitHub Release 元数据、哈希和上传脚本
 │   ├── backup-metadata/ # 包列表、属性、分区链接等备份元数据（不含 646MB 数据 tar）
 │   └── manifest/    # 复制文件 SHA256 与大文件冷备清单
+├── ipad-mini2/     # iPad mini 2（iPad4,4 / j85ap）：12.5.8 绕激活进桌面
+│   ├── README.md   # 设备总览 + 方向索引
+│   └── activation-bypass/  # 绕激活：三道门卫诊断、SpringBoard patch、黑屏排障
+│       ├── README.md
+│       └── scripts/patch_springboard.py
 ├── firmware/       # 跨机型通用原厂包 / 工具链
 └── images/         # 跨项目通用素材
 ```
@@ -94,6 +99,7 @@ images/                     # 只放跨项目复用的素材
 | R36S / R40S PRO（RK3326） | ArkOS4Clone 双前端打通：ES + MinUI、BIOS/素材回填、无线 SSH 运维 | ES 为主可切 MinUI，SSH 直连传文件改配置；本机型无整盘镜像，自制脚本/配置/DTB 随仓库走 | [详情](r36s-arkos/README.md) |
 | 红米 4（prada / MSM8937） | postmarketOS v25.12 + 自编 mainline 内核 `7.1.3-msm89x7`；显示 / 触屏 / USB 网络可用，开机黑屏以用户态守护绕过 | pmOS 运行中，内核黑屏根因未解；含开机抓日志、屏幕唤醒守护与镜像构建脚本 | [详情](redmi-4/README.md) |
 | Amazon Fire HD 8 2018（karnak） | Fire OS 7.3.3.1 免拆机失败后 CLK 短接 BROM，amonet 降级 RPMB/写引导，TWRP 备份数据并刷入 LOS24；K2P 静态 IP + WiFi ADB；华为/OPPO 商店无 GMS 基础验证 | LOS24/Android 17 运行中，未刷 GApps；短接时序、日志、备份哈希和应用商店兼容结论已归档 | [详情](fire-hd8-karnak/README.md) |
+| iPad mini 2（iPad4,4 / j85ap / A7） | 12.5.8 绕激活进桌面：删 Setup.app + `ForceNoBuddy`（破门卫①）+ SpringBoard 单指令 patch `cbz→b`（破门卫②）+ 清缓存解黑屏死循环 | **已进桌面**（2026-12-15）；真激活仍 Unactivated（albert `drmHandshake` 500）；SMB 常驻待做 | [详情](ipad-mini2/activation-bypass/README.md) |
 
 ## 各机型 Release（刷机包都在这）
 
@@ -123,6 +129,7 @@ images/                     # 只放跨项目复用的素材
   - 音频/WiFi 封存后另发 [aud_stable](https://github.com/tomcat080/post80s-uncle/releases/tag/poco-f1-ios16-aud-stable-v1)：`sweetwlan=0`，不启动音频 stage；sha256 `b7475097…`，含 `SHA256SUMS.txt`。
   - 12.1GB 根文件系统与 21.4GB raw 镜像**不进 GitHub**（单文件上限 2GB，且体积/带宽不划算），冷备在 `rock-tom@172.16.14.177:~/backups/beryllium-poco-f1-ios16-20261119/`（67GiB / 165 文件，SHA 逐件核对通过）；重建方法见 [ios16/docs/04](poco-f1/ios16/docs/04-内核重建通道.md)。
 - **Fire HD 8 2018（karnak）**：840 MB LOS24 ROM 不重复托管，直接引用原编译者 `sonseh` 的 [GitHub 仓库](https://github.com/sonseh/fire-hd8-karnak-lineage) 与 [24.0-20261212 Release](https://github.com/sonseh/fire-hd8-karnak-lineage/releases/tag/24.0-20261212)；amonet、mtk-su 和应用 APK 等小型原始包已归档在 [`fire-hd8-karnak/artifacts/`](fire-hd8-karnak/artifacts/)。646 MiB TWRP 数据备份、207 MiB 完整工作目录归档与 53 MiB LOS24 可访问数据备份已上传到[私有备份仓库 Release](https://github.com/tomcat080/fire-hd8-karnak-backup/releases/tag/fire-hd8-karnak-data-20261214)，公开仓库只保留元数据和哈希。
+- **iPad mini 2（iPad4,4 / j85ap）**：本次无大镜像；SpringBoard patch 脚本、完整施工记录（三道门卫诊断 + 四个修复 + 回滚方法）随仓库走，见 [`ipad-mini2/activation-bypass/`](ipad-mini2/activation-bypass/README.md)。设备侧原版备份在设备 `/var/tmp/SpringBoard.bak`（11852848 B）。
 
 ## 关于这些记录
 
@@ -132,4 +139,4 @@ images/                     # 只放跨项目复用的素材
 
 ---
 
-*最后更新：2026-12-14*
+*最后更新：2026-12-15*
