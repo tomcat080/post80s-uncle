@@ -100,6 +100,7 @@ images/                     # 只放跨项目复用的素材
 | 红米 4（prada / MSM8937） | postmarketOS v25.12 + 自编 mainline 内核 `7.1.3-msm89x7`；显示 / 触屏 / USB 网络可用，开机黑屏以用户态守护绕过 | pmOS 运行中，内核黑屏根因未解；含开机抓日志、屏幕唤醒守护与镜像构建脚本 | [详情](redmi-4/README.md) |
 | Amazon Fire HD 8 2018（karnak） | Fire OS 7.3.3.1 免拆机失败后 CLK 短接 BROM，amonet 降级 RPMB/写引导，TWRP 备份数据并刷入 LOS24；K2P 静态 IP + WiFi ADB；华为/OPPO 商店无 GMS 基础验证 | LOS24/Android 17 运行中，未刷 GApps；短接时序、日志、备份哈希和应用商店兼容结论已归档 | [详情](fire-hd8-karnak/README.md) |
 | iPad mini 2（iPad4,4 / j85ap / A7） | 12.5.8 绕激活进桌面：删 Setup.app + `ForceNoBuddy`（破门卫①）+ SpringBoard 单指令 patch `cbz→b`（破门卫②）+ 清缓存解黑屏死循环 | **已进桌面**（2026-12-15）；真激活仍 Unactivated（albert `drmHandshake` 500）；SMB 常驻待做 | [详情](ipad-mini2/activation-bypass/README.md) |
+| 小米 5S Plus（natrium / MSM8976 Pro） | 工程固件满血真 root；BL 官方解锁被查找手机锁定、原生 aboot 路线判死；用户态 Samba 4.25.4 共享 `/sdcard`，静态 IP + WiFi ADB | SMB 运行中，写 10.3 MB/s / 读 5.5 MB/s；119M 二进制库树按 deb 清单可重建，仓库只留配置/脚本/shim/清单 | [详情](natrium-mi5splus/README.md) |
 
 ## 各机型 Release（刷机包都在这）
 
@@ -139,4 +140,4 @@ images/                     # 只放跨项目复用的素材
 
 ---
 
-*最后更新：2026-12-15*
+*最后更新：2026-12-20*
