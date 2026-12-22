@@ -101,6 +101,7 @@ images/                     # 只放跨项目复用的素材
 | Amazon Fire HD 8 2018（karnak） | Fire OS 7.3.3.1 免拆机失败后 CLK 短接 BROM，amonet 降级 RPMB/写引导，TWRP 备份数据并刷入 LOS24；K2P 静态 IP + WiFi ADB；华为/OPPO 商店无 GMS 基础验证 | LOS24/Android 17 运行中，未刷 GApps；短接时序、日志、备份哈希和应用商店兼容结论已归档 | [详情](fire-hd8-karnak/README.md) |
 | iPad mini 2（iPad4,4 / j85ap / A7） | 12.5.8 绕激活进桌面：删 Setup.app + `ForceNoBuddy`（破门卫①）+ SpringBoard 单指令 patch `cbz→b`（破门卫②）+ 清缓存解黑屏死循环 | **已进桌面**（2026-12-15）；真激活仍 Unactivated（albert `drmHandshake` 500）；SMB 常驻待做 | [详情](ipad-mini2/activation-bypass/README.md) |
 | 小米 5S Plus（natrium / MSM8976 Pro） | 工程固件满血真 root；BL 官方解锁被查找手机锁定、原生 aboot 路线判死；用户态 Samba 4.25.4 共享 `/sdcard`，静态 IP + WiFi ADB | SMB 运行中，写 10.3 MB/s / 读 5.5 MB/s；119M 二进制库树按 deb 清单可重建，仓库只留配置/脚本/shim/清单 | [详情](natrium-mi5splus/README.md) |
+| 积成 iES-F50-D30（三遥 DTU 通信/交换板，LPC3250） | 串口/网络通道盘点：后门+gepon 登录、2323 免密 root、SNMP 团体与私有 OID 离线反查；Web/SSH 判定不可行 | 主线收口：SNMP 仅暴露系统组+社区表，三遥业务点视图锁死 noAccess；维护入口走 23 CLI / 2323 ash | [详情](ies-f50-d30/README.md) |
 
 ## 各机型 Release（刷机包都在这）
 
@@ -140,4 +141,4 @@ images/                     # 只放跨项目复用的素材
 
 ---
 
-*最后更新：2026-12-20*
+*最后更新：2026-12-22*
