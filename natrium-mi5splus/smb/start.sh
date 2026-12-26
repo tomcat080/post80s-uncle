@@ -4,6 +4,12 @@ P=/data/local/tmp/samba
 . "$P/env.sh"
 CONF="$P/usr/etc/samba/smb.conf"
 
+# samba-dcerpcd 的 pidfile 路径 = piddir + progname全路径 + .pid，
+# bionic 下 getprogname() 返回全路径，中间目录必须预建，否则 dcerpcd
+# 启动即退（rpc_host_pidfile_create failed: No such file or directory），
+# 导致 IPC$/srvsvc 管道 Broken pipe、共享枚举失败。
+mkdir -p "$P/usr/var/run/samba/data/data/com.termux/files/usr/libexec/samba"
+
 # 等待 wlan0 拿到 IPv4 地址（最多 30 秒）
 i=0
 while [ "$i" -lt 30 ]; do
