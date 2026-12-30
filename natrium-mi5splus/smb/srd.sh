@@ -7,6 +7,8 @@ PATH=/system/bin:/system/xbin:/sbin:/vendor/bin
 PIDF=/data/local/tmp/srd.pid
 LOG=/data/local/tmp/srd.log
 D=/data/local/tmp/srd.xml
+SEG=${SRD_SEG:-600}          # 每段时长(秒)，默认600=10分钟，可用SRD_SEG覆盖
+DIR=/sdcard/Recordings       # 分段归档目录
 APP=com.android.soundrecorder/.SoundRecorder
 RID=com.android.soundrecorder:id
 
@@ -46,10 +48,11 @@ grant(){ # 运行时权限弹窗（麦克风/存储）自动点允许
 start_rec(){
   wake; appfg; grant
   saveleft
-  if is_rec; then log "已在录音"; return 0; fi
+  if is_rec; then log "已在录音"; SEGSTART=$(date +%s); return 0; fi
+  input keyevent 13           # 工程版AAC编码键（每次启动app需重按）
   if has recordButton; then
     tapid recordButton; sleep 3
-    if is_rec; then log "录音开始"; return 0; fi
+    if is_rec; then log "录音开始"; SEGSTART=$(date +%s); return 0; fi
   fi
   log "启动录音失败"
   return 1
@@ -61,6 +64,14 @@ stop_rec(){
   if has acceptButton; then tapid acceptButton; sleep 1; log "录音停止并保存"
   elif is_rec; then log "停止失败(仍在录音)"
   else log "停止:当前无录音"; fi
+}
+
+archive(){
+  mkdir -p "$DIR"
+  for f in /sdcard/recording*; do
+    [ -f "$f" ] || continue
+    mv "$f" "$DIR/$(date +%Y%m%d_%H%M%S).${f##*.}" && log "归档 ${f##*/} -> $DIR"
+  done
 }
 
 inwin(){ h=$(date +%H); h=${h#0}; [ -z "$h" ] && h=0; [ "$h" -ge 8 ] && [ "$h" -lt 17 ]; }
@@ -80,14 +91,27 @@ log "守护启动 pid=$$"
 REC=0
 # 启动时若不在窗口但发现有录音在跑（守护曾中途重启），兜底停掉
 if ! inwin; then
-  if is_rec; then stop_rec; fi
+  if is_rec; then stop_rec; archive; fi
   input keyevent KEYCODE_SLEEP
 fi
 while true; do
   if inwin; then
-    if [ $REC -eq 0 ]; then start_rec && REC=1; fi
+    if [ $REC -eq 0 ]; then
+      if start_rec; then REC=1; SEGSTART=$(date +%s); fi
+    else
+      if ! is_rec; then
+        log "检测到录音丢失，立即重启"
+        start_rec && SEGSTART=$(date +%s)
+      fi
+      now=$(date +%s)
+      if is_rec && [ $((now - SEGSTART)) -ge $SEG ]; then
+        log "到 $SEG 秒，切下一段"
+        stop_rec; archive
+        if start_rec; then SEGSTART=$(date +%s); else REC=0; fi
+      fi
+    fi
   else
-    if [ $REC -eq 1 ]; then stop_rec; REC=0; input keyevent KEYCODE_SLEEP; fi
+    if [ $REC -eq 1 ]; then stop_rec; archive; REC=0; input keyevent KEYCODE_SLEEP; fi
   fi
   sleep 30
 done
