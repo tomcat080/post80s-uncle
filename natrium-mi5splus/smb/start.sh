@@ -24,3 +24,8 @@ sleep 1
 
 "$P/usr/bin/nmbd" -D -s "$CONF"
 "$P/usr/bin/smbd" -D -s "$CONF"
+
+# WiFi ADB(5555) 防火墙：仅放行 Mac(172.16.14.227)，其余同网段一律丢弃。
+# 先追加 DROP 再把 ACCEPT 插到最顶，保证顺序正确；-C 幂等防重复。
+iptables -C INPUT -p tcp --dport 5555 -j DROP 2>/dev/null || iptables -A INPUT -p tcp --dport 5555 -j DROP
+iptables -C INPUT -p tcp --dport 5555 -s 172.16.14.227 -j ACCEPT 2>/dev/null || iptables -I INPUT 1 -p tcp --dport 5555 -s 172.16.14.227 -j ACCEPT
