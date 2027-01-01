@@ -1,3 +1,4 @@
 
 # Wrangler local cache
 .wrangler/
+.DS_Store

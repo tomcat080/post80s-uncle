@@ -258,6 +258,59 @@ Firefox OS = Boot to Gecko (B2G)，Mozilla 2016 年 2.6 后停止手机端开发
 3. **bootstrap 首次解包**：Termux 首次启动把 bootstrap 解到 `usr-staging` 再迁移到 `usr` 并跑 second stage/postinst，老机需等待约 1 分钟，期间 `usr/bin` 暂为空属正常。
 4. **下载源**：buildbot 经代理走 http 返回 Bad Gateway，改 `https://buildbot.libretro.com/...` 正常；代理 12334 当时可用（约 2.1MB/s）。
 
+## 七、C 底层/固件考古 与 D 系统调优（2027-01-01 第三轮实读）
+
+### 7.1 C 组：官方固件与线刷源现状
+
+- 本机 boot 指纹为官方 5.1.1 `10.7.A.0.228`（索尼 yuga 最高正式版）。
+- **官方直连渠道已下架**：XperiFirm v5.8.1 走索尼公开 API；索尼 2023-06 起把 2013-2014 设备移出公开列表，yuga(2013) 不在其中；旧固件服务器删除后无法再从官方拉取。
+- 现存 FTF 只能找第三方存档：xperifirm 论坛资源、hovatek、onfix、4pda、xperiablog forum resources；历史版本含 10.7.A.0.228(5.1.1)、10.6.A.454、10.5.1.A.0.292/283、10.5.A.0.230、10.4.B.0.569、10.3.1（4.1.2/4.3）。
+- 线刷工具：老版 **Flashtool 0.9.34.0**（Win/Linux/Mac）；Sony Emma/Companion 已不支持老机。流程：取固件 → Flashtool `Tools→Bundles→Create` 打包 FTF → Flashmode（关机，按住音量下插 USB，绿灯）刷入。
+- 兜底：引导链 sbl*/aboot/tz/rpm、TA、基带 EFS 共 21 分区已备份 62MB，砖机可回写。
+
+### 7.2 C 组：下载/救砖模式与按键
+
+- APQ8064 属 msm8k 后平台，支持 **EDL（QHSUSB DLOAD，USB PID 0x9008）**，Sahara + firehose 协议；半砖 0x900E 可回 9008。
+- 进法：EDL 线短接 D+/GND 强重启；或拆机短接 eMMC DAT0/GND（前提 XBL/SBL 未坏）；eMMC 机还可 SALT + SD 卡离线救砖（卡容量≥内部存储、Class10/UHS）。
+- 正常模式按键（pmOS wiki 核实）：fastboot=拔线按住音量上插 USB（蓝灯）；recovery=开机反复按音量上；卡死后音量上+电源振一次；关机振三次。
+- 救砖工具：QPST/QFIL、edl-unbrick（firehose/sahara）；yuga 无独立 recovery，刷 pmOS 会覆盖 FOTAkernel 里的 recovery。
+
+### 7.3 C 组：解锁标记 / TA / DRM
+
+- 已刷非官方 LOS，bootloader 必然已解锁（签名校验不通过无法启动）。
+- 属性：`ro.bootloader=s1`、`ro.secure=1`、`ro.adb.secure=1`；cmdline `ta_info=1,16,256`、`s1boot=S1_Boot_Lagan_1.1_10`、`androidboot.selinux=permissive`。
+- 索尼解锁走 developer.sony.com 输 IMEI 取码；**解锁动作清 TA 中 DRM 密钥（Widevine L1、Bravia），永久不可恢复**。
+- 现状：无独立 widevine/wvm 包（LOS 精简），DRM HAL 1.0/mediadrm/keystore 在跑；无 GApps，DRM 播放价值低。TA p1 已备份留作离线考古。
+
+### 7.4 D 组：调优基线（实读 2027-01-01）
+
+| 项 | 实测现状 |
+|---|---|
+| 内存 | MemTotal 1.84G，空闲约 343MB，Cached 881MB，SwapCached 0；`/proc/swaps` 空，**无 zram、无 swap** |
+| CPU | 4×Krait 1.5G；present/possible 0-3；当前 online=0（mpdecision 按负载热插拔，空闲只留 1 核）；governor=interactive；可用 msm-dcvs/interactive/conservative/ondemand/userspace/powersave/performance；频率 384M–1512000（1.512G） |
+| IO | bfq（可用 noop/deadline/row/cfq/fiops/bfq） |
+| GPU | Adreno320 档位 128/200/320/400MHz，待机 27MHz；旧 kgsl 驱动，用 pwrlevel/min_pwrlevel/max_pwrlevel，无标准 devfreq governor |
+| 低内存 | lmkd running，minfree 18432,23040,27648,32256,36864,46080 页（约 72/90/108/126/144/180MB） |
+| 内核 | 3.4.113；lsmod 空，无 /proc/config.gz |
+
+### 7.5 D 组：可调项与结论
+
+1. **zram/压缩交换：当前内核不支持**。kallsyms 无 zram/zsmalloc 符号，`/dev/zram0` 不存在；不换内核开不了 zram。最缺的内存兜底在现有 LOS16 内核上是死路，要 zram 只能换编译了 ZRAM+zsmalloc 的第三方内核。
+2. **CPU 热插拔**：mpdecision 在跑、空闲只留 1 核；可停 mpdecision 并手动 online cpu2/3（`echo 1 > .../cpuN/online`）强制四核常驻，性能优先但发热/耗电上升；老电池建议保留自动调度。
+3. **governor**：interactive 平衡；想更流畅可改 performance（常驻高频，费电发热）；msm-dcvs 是高通官方调度。节点 root 可写。
+4. **IO scheduler**：bfq 适合多任务；老 eMMC 轻负载可试 noop/row 降开销，差异主观。
+5. **GPU**：待机已压到 27MHz，上限 400MHz；旧驱动调 pwrlevel，不建议拉满。
+6. **lmk minfree**：可放宽后台保留或收紧保前台；当前默认偏保守。
+7. **超频**：频率表最高 1.512G，表内无 1.7G（8064T/骁龙600）档；3.4 内核频点表不支持，软超需改内核/调频表，稳定性与发热风险高，老电池不建议。
+8. **持久化**：`/sys` 改动重启失效；固化需写 init.rc/属性/开机脚本，或换内核级参数。
+
+### 7.6 D 组：可逆低风险实操（临时验证，重启还原）
+
+- 强制四核：`stop mpdecision` → `echo 1 > /sys/devices/system/cpu/cpu2/online`、`cpu3/online`；恢复：`start mpdecision`。
+- 调度：`echo performance > /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor`（各核或 policy0）。
+- IO：`echo noop > /sys/block/mmcblk0/queue/scheduler`。
+- 不换内核前提下，D 组能做的就是调度器/IO/后台精简；2GB 无 zram 的内存瓶颈是硬约束，靠 lmk + 少装后台 App 缓解。
+
 ## 四、出处
 
 - cm-b2g releases（recovery / 全量 / nightly 资产）：https://github.com/cm-b2g/b2g-updates/releases

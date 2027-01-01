@@ -80,7 +80,7 @@ images/                     # 只放跨项目复用的素材
 │   └── activation-bypass/  # 绕激活：三道门卫诊断、SpringBoard patch、黑屏排障
 │       ├── README.md
 │       └── scripts/patch_springboard.py
-├── xperia-z-yuga/  # Sony Xperia Z（yuga / C6603 / APQ8064）：LOS9 实测档案 + 芯片辨析 + UT/PM/安卓版本对比 + 同芯家族资源 + 专用机方向 + 索尼 B2G 机型清单与镜像核对
+├── xperia-z-yuga/  # Sony Xperia Z（yuga / C6603 / APQ8064）：LOS9 实测档案 + 芯片辨析 + UT/PM/安卓版本对比 + 同芯家族资源 + 专用机方向 + 索尼 B2G 机型清单与镜像核对 + 固件考古/EDL救砖/TA-DRM 现状 + 系统调优基线与结论
 │   └── README.md
 ├── firmware/       # 跨机型通用原厂包 / 工具链
 └── images/         # 跨项目通用素材
@@ -106,7 +106,7 @@ images/                     # 只放跨项目复用的素材
 | iPad mini 2（iPad4,4 / j85ap / A7） | 12.5.8 绕激活进桌面：删 Setup.app + `ForceNoBuddy`（破门卫①）+ SpringBoard 单指令 patch `cbz→b`（破门卫②）+ 清缓存解黑屏死循环 | **已进桌面**（2026-12-15）；真激活仍 Unactivated（albert `drmHandshake` 500）；SMB 常驻待做 | [详情](ipad-mini2/activation-bypass/README.md) |
 | 小米 5S Plus（natrium / MSM8976 Pro） | 工程固件满血真 root；BL 官方解锁被查找手机锁定、原生 aboot 路线判死；用户态 Samba 4.25.4 共享 `/sdcard`，静态 IP + WiFi ADB | SMB 运行中，写 10.3 MB/s / 读 5.5 MB/s；119M 二进制库树按 deb 清单可重建，仓库只留配置/脚本/shim/清单 | [详情](natrium-mi5splus/README.md) |
 | 积成 iES-F50-D30（三遥 DTU 通信/交换板，LPC3250） | 串口/网络通道盘点：后门+gepon 登录、2323 免密 root、SNMP 团体与私有 OID 离线反查；Web/SSH 判定不可行 | 主线收口：SNMP 仅暴露系统组+社区表，三遥业务点视图锁死 noAccess；维护入口走 23 CLI / 2323 ash | [详情](ies-f50-d30/README.md) |
-| Sony Xperia Z（yuga / C6603 / APQ8064） | LOS 16（Android 9）实测建档；实锤 APQ8064 四核与小米2同芯；UT 最高 16.04、PM 更弱；安卓天花板 LOS20 非官方 BETA；盘点同芯家族资源与 5 类专用机方向；已开 root、21 分区只读备份留底；侧载 RetroArch ra32 1.10.2 + Termux 0.118.3；核对索尼 10 款 cm-b2g Firefox OS 机型资产存活 | 纯 32 位 armv7；本机无 B2G 移植；索尼家族 LOS 树全停 Android 9，跨厂参照 mako/aries；root 靠 persist.sys.root_access=3；大包安装需 push+pm install；honami/amami 缺 20160224 全量包，seagull 该版疑似残缺 | [详情](xperia-z-yuga/README.md) |
+| Sony Xperia Z（yuga / C6603 / APQ8064） | LOS 16（Android 9）实测建档；实锤 APQ8064 四核与小米2同芯；UT 最高 16.04、PM 更弱；安卓天花板 LOS20 非官方 BETA；盘点同芯家族资源与 5 类专用机方向；已开 root、21 分区只读备份留底；侧载 RetroArch ra32 1.10.2 + Termux 0.118.3；核对索尼 10 款 cm-b2g Firefox OS 机型资产存活；C 组核官方 FTF 已下架/EDL(9008) 救砖/TA-DRM 现状，D 组实测内核无 zram 支持、mpdecision 热插拔、频率表无 1.7G 超频档 | 纯 32 位 armv7；本机无 B2G 移植；索尼家族 LOS 树全停 Android 9，跨厂参照 mako/aries；root 靠 persist.sys.root_access=3；大包安装需 push+pm install；honami/amami 缺 20160224 全量包，seagull 该版疑似残缺 | [详情](xperia-z-yuga/README.md) |
 
 ## 各机型 Release（刷机包都在这）
 
