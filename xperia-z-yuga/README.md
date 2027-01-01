@@ -311,6 +311,37 @@ Firefox OS = Boot to Gecko (B2G)，Mozilla 2016 年 2.6 后停止手机端开发
 - IO：`echo noop > /sys/block/mmcblk0/queue/scheduler`。
 - 不换内核前提下，D 组能做的就是调度器/IO/后台精简；2GB 无 zram 的内存瓶颈是硬约束，靠 lmk + 少装后台 App 缓解。
 
+## 八、最终收线（收口，2027-01-01）
+
+### 8.1 本机定位
+
+高通 S4 Pro **APQ8064 四核 + Adreno320 + 2GB** 的 2013 年老机，折腾到此收口。已落地：root 持久化、21 分区只读备份留底、RetroArch ra32 / Termux 0.118.3 侧载并离线留档；安卓/Linux/UT/PM/B2G/同芯资源/专用机/固件考古/调优基线全部盘点完毕。
+
+**最终用途建议**：留作轻量专用机——PS1 及以下复古游戏、本地音乐/FM、相框时钟天气站、终端/SSH/串口；不追新系统、不超频、不为换内核再投入。
+
+### 8.2 明确死路（不再投入）
+
+- Android 14/15、日用 Ubuntu Touch / Plasma Mobile / Droidian / Sailfish：无成熟成品。
+- Firefox OS（B2G）：本机 yuga 无移植。
+- zram/压缩交换：当前 3.4 内核不带 zram/zsmalloc，不换内核开不了。
+- 超频到 1.7G：频率表无此档，需改内核频点表，发热/稳定性风险高。
+- N64 / DC / PSP 以上模拟器；现代主流 App（多 arm64 或高 SDK，装不上）。
+- 不指望 OTA / 上游维护：个人开发者一锤子买卖。
+
+### 8.3 备份落点（三处）
+
+| 位置 | 内容 |
+|---|---|
+| 本地 `/Volumes/mac/TARGET-20261126/xperia-z-yuga/` | 21 分区镜像 62MB + MANIFEST(md5) + 复现脚本 + RetroArch/Termux apk 留档 + 本地 README |
+| GitHub `tomcat080/post80s-uncle` · `xperia-z-yuga/` | 全量实测档案、方向盘点、踩坑记录（本文件） |
+| CF Pages `zhengba-lab.pages.dev/tutorial-xperia-z-yuga.html` | 镜像可读版本 |
+
+### 8.4 风险与兜底
+
+- 电池老化、防水胶圈已失效，勿再泡水；电池失效会慢闪红灯/开不了机，先拆背盖重插或换电。
+- 砖机兜底：已备引导链 sbl*/aboot/tz/rpm、TA、基带 EFS 镜像；可走 fastboot 或 EDL(9008) 回写。yuga 无独立 recovery，recovery 在 FOTAkernel/boot。
+- 另一台 `172.16.13.54:5555` 为非目标机，全程未触碰。
+
 ## 四、出处
 
 - cm-b2g releases（recovery / 全量 / nightly 资产）：https://github.com/cm-b2g/b2g-updates/releases
