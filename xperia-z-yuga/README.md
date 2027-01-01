@@ -140,12 +140,104 @@ Firefox OS = Boot to Gecko (B2G)，Mozilla 2016 年 2.6 后停止手机端开发
 
 ---
 
+## 五、补充深挖（2027-01-01 第二轮实读）
+
+### 5.1 芯片身份辨析：S4 Pro APQ8064，与小米 2 同芯
+
+属性里 `ro.product.board=MSM8960`、`ro.board.platform=msm8960` 是高通 S4 系列平台/内核名沿用，**不代表 die 是双核 MSM8960**。本机实锤为 **骁龙 S4 Pro APQ8064，4×Krait 1.5GHz + Adreno 320**：
+
+| 证据 | 本机实测 | 说明 |
+|---|---|---|
+| CPU 核心数 | cpuinfo 4 个 processor，implementer 0x51 | 四核，排除双核 S4 Plus |
+| GPU | `Adreno (TM) 320`，OpenGL ES 3.0，kgsl-3d0 270MHz | Adreno 320 属 S4 Pro/8064；双核 MSM8960(S4 Plus) 配 Adreno 225 |
+| 平台代号 | Hardware `fusion3` | 索尼 APQ8064 平台 |
+| 官方规格 | Xperia Z：APQ8064 四核 1.5G + Adreno320 + 2GB | 与实读吻合 |
+
+| 机型 | SoC | CPU | GPU | RAM | 区别 |
+|---|---|---|---|---|---|
+| Xperia Z（本机） | APQ8064 | 4×Krait 1.5G | Adreno320 | 2GB | 1080p 5"，带 LTE |
+| 小米 2（Mi2） | APQ8064 | 4×Krait 1.5G | Adreno320 | 2GB | **同芯**；720p 4.3"，WCDMA |
+| 小米 2S | APQ8064T（骁龙600） | 4×Krait 1.7G | Adreno320 | 2GB | 超频版，非本机 |
+| 小米 2A | MSM8960T Pro | 双核 | Adreno320 | 1GB | 双核，非本机 |
+
+### 5.2 Ubuntu Touch / Plasma Mobile 可达版本
+
+- **Ubuntu Touch**：yuga 最高只到 Halium 7.1 底座 → **UT 16.04（xenial，armhf）**；无 Halium 9/10/11 设备树，20.04 起要求 Halium 9+，24.04 noble 无路径。移植源：LNJ2 的 `android_device_sony_yuga`、`android_kernel_sony_apq8064`（halium-7.1 分支）；上游 issue open、无维护、无 OTA。自编译复测：短信/彩信/移动数据可用，通话接通无声，相机崩，WiFi 有 workaround。
+- **Plasma Mobile**：与 UT 同一 Halium 7.1 底座只换桌面；2018 年初 Neon Qt5/KWin-Wayland 老镜像曾点亮桌面，后登录冻结、UI 异常；KDE 官方已弃用 Halium 转向主线内核；pmOS yuga 目前仅 Weston。**本机 UT 16.04 略优于 PM**，两者都非日用级。
+
+### 5.3 安卓 9（现状） vs 安卓 13（LOS20 BETA）
+
+- 本机 Android 9 基线：111 个包，空闲约 625MB，`/system` 899MB。
+- Android 13 在 2GB RAM / Krait 1.5G / Adreno320 上**不会更快**，属于用流畅度换兼容性；13 已知：相机偶发、蓝牙后期修复、系统 codec 本地音视频读不出需第三方解码、无硬件加密、SELinux permissive。**求稳留 Android 9**；想要新 App 兼容性再评估 13。
+
+### 5.4 A 组：同芯（APQ8064）家族与可借资源
+
+**同芯机型**（APQ8064，4×Krait1.5，Adreno320，LPDDR2）：
+- 索尼：`yuga`(Z)、`odin`(ZL)、`dogo`(ZR)、`pollux`/`pollux_windy`(Tablet Z)
+- 其他厂：Nexus4 `mako`(LG)、小米2 `aries`、LG Optimus G、Oppo Find5、HTC Droid DNA/J Butterfly、Asus PadFone2、Pantech Vega No.6/R3、Sharp SH-02E、ZTE Nubia Z5/Z5mini、Panasonic P-02E、Xperia UL
+
+**索尼家族 LOS 设备树现状**（直连 GitHub API 实读 2027-01-01，全部停 `lineage-16.0` / Android 9）：
+
+| 仓库 | 分支 | 最后推送 | 备注 |
+|---|---|---|---|
+| LineageOS/android_kernel_sony_apq8064 | lineage-16.0 | 2022-11-20 | yuga/odin/dogo/pollux 共享下游内核 3.4.113 |
+| LineageOS/android_device_sony_yuga | lineage-16.0 | 2019-10-19 | 与本机构建日期吻合 |
+| LineageOS/android_device_sony_odin | lineage-16.0 | 2022-11-20 | ZL |
+| LineageOS/android_device_sony_dogo | lineage-16.0 | 2019-10-19 | ZR |
+| LineageOS/android_device_sony_pollux | lineage-16.0 | 2019-03-04 | Tablet Z |
+| sonyxperiadev/device-sony-yuga | master | 2014-12-15 已归档 | 老 AOSP 树 |
+
+**跨厂参照（比索尼家族活跃）**：
+- **Nexus4 mako**：LOS18.1（voron00，2024-01）、CarbonROM Android10、DivestOS Android11（已停更）、derveror1 非官方 LOS23.2（Android16，3.4.113 内核，相机/蓝牙/WiFi/传感器可用，通话与移动数据待验证）；pmOS mako 用主线 linux-next/stable/lts，当前黑屏中。
+- **Mi2/2S aries**：AOSP11（tiger-cave）、MoKee Android10、AOSP9/8/7.1；2S 另有国人 LOS20(Android13)，需先把 system 扩容到 2GB；pmOS Mi2 为 downstream armhf，3D/音频多半坏。
+- **可借什么**：平台兼容 patch、camera stack 思路、SELinux 策略、vendor blob 适配方法、老机高分屏调优、system 扩容方案。注意 mako 相机传感器与本机不同，blob 不能直接搬；mi2/2S 包与 yuga 不通用。
+
+**主线内核**：`apq8064-mainline/linux` v5.10 分支；mainline DTS 已含 `qcom-apq8064-sony-xperia-yuga.dtb`；yuga 主线显示/充电未通，mako 主线进展可作参照。
+
+### 5.5 B 组：固定用途专用机（现有 Android 9 落地）
+
+**本机兼容性基线**（ADB 实读 2027-01-01）：
+
+| 项目 | 实测 |
+|---|---|
+| ABI | 纯 32 位 `armeabi-v7a`（无 arm64）；只能装带 32 位包、minSdk≤28 的老 APK |
+| OTG 内核驱动 | usb-storage(U盘)、usbhid(键鼠/手柄)、snd-usb-audio(USB声卡)、asix/smsc75xx(USB网卡)、usbserial(串口)；控制器 msm_hsusb |
+| 自带应用 | Jelly 浏览器、Eleven 音乐、Snap 相机、图库、日历、计算器、邮箱、FM 收音机、`com.android.terminal` 终端、DocumentsUI、AudioFX、天气 provider、桌钟/锁屏时钟、phototable 相框屏保、NFC、蓝牙栈（地址 4C:21:D0:35:90:73，当前关闭） |
+| 音频 | 扬声器 + 3.5mm + USB headset；蓝牙 A2DP 待实测 |
+| root | 无（shell uid=2000，无 su）；电池 97% good，4.188V，27.7℃；`/data` 剩 11G |
+
+**方向矩阵**：
+
+| 用途 | 选型 / 自带能力 | 可行性 |
+|---|---|---|
+| 复古游戏掌机 | RetroArch `ra32`（32 位 buildbot 包）多核心；专用：Snes9x EX+、MD.emu、GBA.emu / MyOldBoy（含 armv7）、ePSXe / FPse（PS1）；Mupen64Plus FZ（N64，8064 勉强）。OTG 接 USB/蓝牙手柄，BIOS 自备 | PS1 及以下流畅；N64/DC/PSP 以上不指望 |
+| 本地音乐 / 收音机 | 自带 Eleven + FM 收音；OTG 接 USB DAC 声卡；本地播放不依赖网络 | 高，自带即可用 |
+| 相框 / 时钟 / 天气站 | 自带 phototable 屏保 + deskclock + lockclock + weather provider，插电常亮全屏 | 高，自带即可用 |
+| 终端 / SSH / 串口小终端 | 自带 `com.android.terminal`；可装 Termux GitHub/F-Droid armv7（`apt-android-7` 变体，Android 9 支持）；USB 串口接设备调试 | 中 |
+| 副屏 / 监控小屏 / 热点 | OTG USB 网卡；浏览器全屏看监控面板；蓝牙热点（RIL 待实测） | 中 |
+
+**限制**：现代主流 App 多已 arm64 或要求高 SDK，装不上；无 root 不能超频/换内核；N64 及以上模拟器不投入。
+
+### 5.6 其他补充方向
+
+- **全分区只读备份**：先把 boot、tz、rpm、modem、TA、aboot 等分区只读导出留底包（砖机兜底，不写设备）。
+- **固件考古**：原厂 4.1.2 / 5.1.1 `10.7.A.0.228` FTF 留底；研究 TA 残留里 DRM 密钥能否抢救。
+- **系统调优**：zram/swap、CPU governor、IO 调度、Adreno 调频；小幅超频到 1.7G 档有发热/稳定性风险，老电池谨慎。
+- **硬件**：换电池、修 USB 口/背板、MHL 外接显示器、传感器/相机 HAL 二次开发。
+- **不换内核的 Linux**：现有安卓里 chroot/proot 跑 armhf Debian 根文件；无 Sailfish OS、无其他完整发行版成品。
+
+---
+
 ## 四、出处
 
 - cm-b2g releases（recovery / 全量 / nightly 资产）：https://github.com/cm-b2g/b2g-updates/releases
 - postmarketOS sony-yuga：https://wiki.postmarketos.org/wiki/Sony_Xperia_Z_(sony-yuga)
 - LineageOS wiki yuga（最高 15.1）：https://wiki.lineageos.org/devices/yuga/install/
 - Halium yuga：https://docs.halium.org/en/latest/supplementary/devices/yuga.html
+- postmarketOS Nexus4 mako（同芯参照）：https://wiki.postmarketos.org/wiki/Lg-mako-(Google-Nexus-4)
+- postmarketOS 小米2 aries（同芯参照）：https://wiki.postmarketos.org/wiki/Xiaomi_Mi_2
+- APQ8064 主线内核：https://github.com/apq8064-mainline/linux
+- RetroArch Android 安装（ra32 32 位包）：https://docs.libretro.com/guides/install-android/
 - Firefox OS 移植机型列表（Wikipedia）：https://en.wikipedia.org/wiki/Firefox_OS
 
 ---
