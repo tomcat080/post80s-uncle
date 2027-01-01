@@ -228,6 +228,36 @@ Firefox OS = Boot to Gecko (B2G)，Mozilla 2016 年 2.6 后停止手机端开发
 
 ---
 
+## 六、本轮实操记录（root / 分区备份 / 侧载 App，2027-01-01）
+
+### 6.1 开启 root
+
+- userdebug 包默认禁用 `adb root`。开发者选项对应的持久属性是 `persist.sys.root_access`，取值：`0=Disabled`、`1=Apps only`、`2=ADB only`、`3=Apps and ADB`。
+- 命令行 `setprop persist.sys.root_access 3` 后 `adb root`，即得 `uid=0(root)`；本机 `/system/xbin/su` 存在（LOS extras_su）。**注意：误设 1（Apps only）不含 ADB 位，adb root 仍被拒。**
+- 报错对照：`root access is disabled by system setting - enable in Settings -> System -> Developer options`。
+
+### 6.2 全分区只读备份（砖机兜底）
+
+- 落点：`/Volumes/mac/TARGET-20261126/xperia-z-yuga/`，镜像在 `partitions/`，共 21 个、62MB，逐分区大小+md5 校验见 `MANIFEST.txt`；复现脚本 `backup_partitions.sh`。
+- 已备：TA、引导链 sbl1/sbl2/s1sbl2/sbl3、aboot、tz、rpm 及 alt_* 备份槽、LTALabel、boot、m9kefs1/2/3（基带 EFS）、FOTAKernel。
+- 未备：system(约2GB，可重刷)、cache、userdata、ramdump、apps_log。
+- 踩坑：设备端 toybox `dd` 不认 `K/M` 块大小后缀，`bs` 必须用纯字节（如 `bs=4194304`）；导出用 `adb exec-out dd ... > img`，不写设备分区。
+- m9kefs1 为基带 EFS，运行中被改写过一次，按当前快照二次读取一致校验通过。
+
+### 6.3 已侧载应用（均 armeabi-v7a，Android 9）
+
+| 应用 | 包名 | 版本 | 大小 | 说明 |
+|---|---|---|---|---|
+| RetroArch | `com.retroarch.ra32` | 1.10.2_GIT（minSdk16/targetSdk28） | 174.7MB | buildbot stable 1.10.2 `RetroArch_ra32.apk`；主菜单启动正常，core/BIOS 需在 App 内按需下载 |
+| Termux | `com.termux` | 0.118.3（minSdk24/targetSdk28） | 32.25MB | GitHub release `armeabi-v7a`；bootstrap 首次解包到 `usr`，bash 4.3.42(armv7l) 就位；进 App 后 `pkg update` 拉仓库 |
+
+### 6.4 安装踩坑记录
+
+1. **streamed install 挂起**：174MB 直接 `adb install` 推完后 base.apk 残留在 `/data/app/vmdl*.tmp` 未提交、CPU 空闲不继续；改为 `adb push` 到 `/data/local/tmp` 再设备侧 `pm install -r` 成功。
+2. **Termux 后台 service 限制**：经 monkey 后台拉起报 `Not allowed to start service ... TermuxService`（Android 9 后台起服务限制）；亮屏后 `am start -n com.termux/.app.TermuxActivity` 前台拉起正常。
+3. **bootstrap 首次解包**：Termux 首次启动把 bootstrap 解到 `usr-staging` 再迁移到 `usr` 并跑 second stage/postinst，老机需等待约 1 分钟，期间 `usr/bin` 暂为空属正常。
+4. **下载源**：buildbot 经代理走 http 返回 Bad Gateway，改 `https://buildbot.libretro.com/...` 正常；代理 12334 当时可用（约 2.1MB/s）。
+
 ## 四、出处
 
 - cm-b2g releases（recovery / 全量 / nightly 资产）：https://github.com/cm-b2g/b2g-updates/releases
