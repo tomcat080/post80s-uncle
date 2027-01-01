@@ -80,6 +80,8 @@ images/                     # 只放跨项目复用的素材
 │   └── activation-bypass/  # 绕激活：三道门卫诊断、SpringBoard patch、黑屏排障
 │       ├── README.md
 │       └── scripts/patch_springboard.py
+├── xperia-z-yuga/  # Sony Xperia Z（yuga / C6603 / APQ8064）：LOS9 实测档案 + 折腾方向 + 索尼 B2G 机型清单与镜像核对
+│   └── README.md
 ├── firmware/       # 跨机型通用原厂包 / 工具链
 └── images/         # 跨项目通用素材
 ```
@@ -104,6 +106,7 @@ images/                     # 只放跨项目复用的素材
 | iPad mini 2（iPad4,4 / j85ap / A7） | 12.5.8 绕激活进桌面：删 Setup.app + `ForceNoBuddy`（破门卫①）+ SpringBoard 单指令 patch `cbz→b`（破门卫②）+ 清缓存解黑屏死循环 | **已进桌面**（2026-12-15）；真激活仍 Unactivated（albert `drmHandshake` 500）；SMB 常驻待做 | [详情](ipad-mini2/activation-bypass/README.md) |
 | 小米 5S Plus（natrium / MSM8976 Pro） | 工程固件满血真 root；BL 官方解锁被查找手机锁定、原生 aboot 路线判死；用户态 Samba 4.25.4 共享 `/sdcard`，静态 IP + WiFi ADB | SMB 运行中，写 10.3 MB/s / 读 5.5 MB/s；119M 二进制库树按 deb 清单可重建，仓库只留配置/脚本/shim/清单 | [详情](natrium-mi5splus/README.md) |
 | 积成 iES-F50-D30（三遥 DTU 通信/交换板，LPC3250） | 串口/网络通道盘点：后门+gepon 登录、2323 免密 root、SNMP 团体与私有 OID 离线反查；Web/SSH 判定不可行 | 主线收口：SNMP 仅暴露系统组+社区表，三遥业务点视图锁死 noAccess；维护入口走 23 CLI / 2323 ash | [详情](ies-f50-d30/README.md) |
+| Sony Xperia Z（yuga / C6603 / APQ8064） | LOS 16（Android 9）实测建档；安卓天花板 LOS20 非官方 BETA；pmOS 把玩级；盘点索尼 10 款 cm-b2g Firefox OS 机型并核对 release 资产存活 | 空机无 GApps、无 root（可开 ADB root）；本机无 B2G 移植；honami/amami 缺 20160224 全量包，seagull 该版疑似残缺 | [详情](xperia-z-yuga/README.md) |
 
 ## 各机型 Release（刷机包都在这）
 
@@ -143,4 +146,4 @@ images/                     # 只放跨项目复用的素材
 
 ---
 
-*最后更新：2026-12-30*
+*最后更新：2027-01-01*
