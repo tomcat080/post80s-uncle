@@ -8,11 +8,6 @@
 # start.sh 内部已等待 wlan0 拿到 IP，后台启动不阻塞开机流程。
 nohup /system/bin/sh /data/local/tmp/samba/start.sh >/data/local/tmp/samba/boot.log 2>&1 &
 # --- end samba autostart ---
-# --- natrium recorder daemon autostart hook ---
-# 定时录音守护（每天08:00-17:00自动录，脚本自身按时间窗起停）
-nohup /system/bin/sh /data/local/tmp/srd.sh >/dev/null 2>&1 &
-# --- end recorder autostart ---
-
 HERE=/persist/coresight
 ENABLE_FILE=$HERE/enable
 
