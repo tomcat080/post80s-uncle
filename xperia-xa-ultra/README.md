@@ -2,7 +2,7 @@
 
 > 设备代号 `ukulele` · 型号 F3216（双卡版）· 联发科 MT6755V/B（Helio P10）
 > 记录时间：2027-01-02 · 接入方式：Mac 本机 USB ADB / fastboot（序列号 `WUJ01N3AA2`）
-> **结论先行：已 root**——路线 A（自提取 .86 固件注入 `ro.secure=0`）实机验证可开机；路线 B（Magisk v25.2 修补 boot）最终打通，`su -c id` = `uid=0(context=u:r:magisk:s0)`，Magisk 25.2 (25200) 运行中。TWRP 已刷入 fotakernel 但软件入口进不去；adbd 恒降权谜题未终判（不影响 root）。
+> **结论先行：已 root**——路线 A（自提取 .86 固件注入 `ro.secure=0`）实机验证可开机；路线 B（Magisk v25.2 修补 boot）最终打通，`su -c id` = `uid=0(context=u:r:magisk:s0)`，Magisk 25.2 (25200) 运行中。TWRP 软件入口已破解——这台机的 LK 无视一切 recovery 触发（见第四节），破法是把 TWRP 刷进 boot 分区直进（ramdisk 无条件拉起 recovery，实测成功），fotakernel 留档一份；31 个关键分区 624MB 已只读兜底备份；adbd 恒降权谜题未终判（不影响 root）。
 
 ---
 
@@ -37,7 +37,7 @@
 ## 三、路线 B：Magisk v25.2 修补 boot（最终打通）
 
 1. **素材**：社区包 `.182` boot 镜像（mega 协议下载破解：`g.api.mega.co.nz/cs` 的 g 请求 + packed node key `raw[0:16] XOR raw[16:32]` 解 AES-CTR）与 TWRP 附件本地留存；TWRP 结构与自封 boot 同构（page2048、同 addrs、gzip Image+DTB，ramdisk 是 LineageOS 14.1 UNOFFICIAL ukulele eng 底子）。
-2. **TWRP 状态**：`fastboot flash fotakernel recovery-XAU-3.1.1-0.img` OKAY（17558 KB），但 `adb reboot recovery` 直接进正常系统（stock init 不认 recovery 原因）、`fastboot boot` 报 OKAY 起来仍是系统——软件入口两路都不通，物理入口未试；原厂 `fotakernel.sin` 回退件在 `fw86/`。
+2. **TWRP 状态与入口破解**：`fastboot flash fotakernel recovery-XAU-3.1.1-0.img` OKAY（17558 KB），但**这台机的 LK 把所有 recovery 触发都无视了**——`adb reboot recovery`（安卓侧重启原因）进系统；`fastboot reboot recovery`（LK 自己的命令，回 OKAY）还是进系统；`fastboot boot` 报 OKAY 起来仍是系统；**连 misc 分区都不存在**，BCB 方案无从谈起。破法：解包 TWRP ramdisk 发现 `init.recovery.service.rc` 里 `service recovery /sbin/recovery` 无 `disabled`，主 init.rc `on boot → class_start default` 会无条件拉起——于是 `fastboot flash boot TWRP镜像`，重启直进 TWRP 3.1.1-0（adb 状态显示 `recovery` banner，root shell 可用，实测成功）。原厂 `fotakernel.sin` 回退件在 `fw86/`；当前布局：boot=Magisk（系统+root 在用），fotakernel=TWRP（待命），要进 TWRP 就刷 boot 切换（约30秒），物理组合键入口未测。
 3. **修补**：Magisk v25.2 App 内「选择并修补一个文件」→ 选 `/sdcard/Download/boot_86.img` → 产物 `magisk_patched-25200_ifaJP.img`（13,477,888 B，`0c387e1e42585308a6f7864e38aed825d18ffa4922b56c317b8f4b92f046c16e`）。核验：kernel 重压缩后 Image 解出 19,251,224 B 与原一致、尾部 78,706 B DTB 完整；ramdisk 含 magisk cpio，`ro.secure=0` / `ro.debuggable=1` 保留。
 4. **刷入**：`fastboot flash boot` OKAY → 开机 → magiskd 起、`/sbin/su` 存在。
 5. **授权坑**：首次 `su` 弹窗超时被拒后，Magisk 把 shell（uid 2000）落成 deny 策略，后续请求直接拒绝不再弹窗；在 Magisk「超级用户」页把 `com.android.shell` 开关打开即通。
@@ -50,10 +50,15 @@
 - adb push 到 `/sdcard/Download` 的文件 **MediaStore 不索引**，DocumentsUI「下载内容/最近」里是空的；要走「显示根目录 → 本机存储 → Download」用文件系统视图选中。
 - Magisk 授权弹窗有超时，超时即落 deny 策略；自动化点按必须在**同一会话内**轮询等弹窗出现再点「允许」，adb 客户端一断弹窗跟着自毁。
 - 屏幕熄灭时 `uiautomator dump` 报 `could not get idle state`；RGBA PNG 直接 Read 显示全黑，要 `sips` 转 jpeg。
-- `adb reboot bootloader` 可正常进 fastboot；`adb reboot recovery` 不行（见上）。
+- `adb reboot bootloader` 可正常进 fastboot；`adb reboot recovery`、`fastboot reboot recovery`、`fastboot boot`、BCB 全部无效（见第三节，LK 无视 recovery 路径 + 无 misc 分区）。
+- TWRP 的 adb 设备状态是字面量 `recovery` 而非 `device`，轮询 `adb devices` 只匹配 `device` 会误判"没起来"。
+- 这台机 `/data` 出厂强制加密（forceencrypt/dm-0）但从未设过锁屏密码，TWRP 会弹 Enter Password——Cancel 即可用 TWRP（看不到 /data 文件），或试留空点勾 / `default_password`；回系统后此弹窗消失。
+- TWRP 里 adbd 直接是 root + Permissive，`dd 分区 → /tmp(tmpfs) → adb pull` 即可做只读分区备份（sync 协议走原始字节，不经过 pty 不怕 CRLF 污染）。
 
 ## 五、当前状态与下一步
 
-- **在用**：Magisk 修补版 boot（sha256 `0c387e…`），原厂与注入版均留档可回退。
+- **在用**：Magisk 修补版 boot（sha256 `0c387e…`），系统 36.1.A.1.86 + root 在线；原厂与注入版均留档可回退。
+- **TWRP**：boot 分区可随时切换直进（实测），fotakernel 常驻一份；物理组合键入口未测。
+- **兜底备份**：`backups/twrp-partdump-20270102/`——31 个关键分区 624MB 只读 dump + SHA256SUMS（ta/ltalabel、nvram/nvdata/protect1/2/proinfo、md1*、lk/lk2、seccfg、para、boot、fotakernel、tee1/2、keystore、oem 全量等）。
 - **可回退**：`fastboot flash boot fw86/extracted/kernel.img`（原厂）；fotakernel 回退件同目录。
-- 待办：adbd 降权谜题终判（`setprop service.adb.root 1` 未测完）；TWRP 物理入口（音量下+电源）未验证；插卡/蓝牙/相机等日常项随缘测。
+- 待办：adbd 降权谜题终判（`setprop service.adb.root 1` 未测完）；物理组合键入口验证；下一步折腾候选——Magisk 模块生态、LOS14.1（7.1.2）升级、postmarketOS sony-ukulele 移植（pmOS wiki 已有条目，需自编）、社区 .182 内核对比（WiFi NVRAM 风险，nvram 已备份）；插卡/蓝牙/相机日常项随缘测。
