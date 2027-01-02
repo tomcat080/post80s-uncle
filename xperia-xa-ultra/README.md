@@ -55,10 +55,46 @@
 - 这台机 `/data` 出厂强制加密（forceencrypt/dm-0）但从未设过锁屏密码，TWRP 会弹 Enter Password——Cancel 即可用 TWRP（看不到 /data 文件），或试留空点勾 / `default_password`；回系统后此弹窗消失。
 - TWRP 里 adbd 直接是 root + Permissive，`dd 分区 → /tmp(tmpfs) → adb pull` 即可做只读分区备份（sync 协议走原始字节，不经过 pty 不怕 CRLF 污染）。
 
-## 五、当前状态与下一步
+## 五、共存方案：boot=系统 / fotakernel=TWRP 同机共存（2027-01-02 分析，组合键待实测）
+
+### 5.1 当前分区布局（已是设计好的共存结构）
+
+| 分区 | 内容 | 镜像头核验 |
+|---|---|---|
+| p23 `boot`（40MB） | **Magisk 修补版**（系统+root 在用），回退件本地 `magisk_patched.img`（k 8,010,147 / r 5,344,015） | — |
+| p5 `fotakernel`（40MB） | **TWRP 3.1.1-0 常驻待命** | dump 头字段 k 8,065,530 / r 9,908,959，与源件 `recovery-XAU-3.1.1-0.img` 完全一致 |
+
+> 勘误：兜底备份里的 `boot.img` 是「TWRP 刷进 boot 直进」那段时期的快照（头字段同 TWRP：k 8,065,530 / r 9,908,959），**不是当前 boot**；当前 boot 的回退件是 `magisk_patched.img`，别拿备份快照去刷。
+
+### 5.2 LK 静态分析证据（dump `lk.img` / `lk2.img` 字符串层）
+
+- LK 内部确有 **recovery/FOTA 加载分支**：`mboot_android_load_recoveryimg_hdr`、`> Recovery image size`、`Booting FOTA/recovery kernel...`、`Somc Recovery/FOTA boot`、分区名 `fotakernel`。
+- bootmode 枚举：`[COLDBOOT]` / `[FASTBOOT]` / `[FOTA]` / `[RECOVERY]` / `[FOTA CRASH]`，另有 `[ONKEY PRESSED]`、`[WATCHDOG BYPASS POWER KEY]`、`[TOOL BYPASS POWER KEY]` 等原因态。
+- LK 内存在按键检测模块：`mtk detect key function key = %d`、`key %d is pressed`、`KPOC+PWRKEY => change boot mode`、`Reset keys pressed long enough`。
+- **软件触发全死（已实测）**：无 misc 分区→BCB 不存在；`adb reboot recovery` / `fastboot reboot recovery` / `fastboot boot` 全被 LK 无视回系统。LK 字符串层能看到 `boot-recovery` 原因串，但本机无 misc 可读，这条路在硬件上不成立。
+- 未终判：LK 的 RECOVERY 分支到底由「物理按键」还是「warmboot 原因寄存器」触发——字符串层看到两类模块都在，但未做代码级交叉引用（LK 为位置相关二进制，字符串不取绝对地址字面量，基址枚举未命中，放弃硬解）。
+
+### 5.3 社区同机型组合键（XDA F31xx/F32xx、DroidViews、4PDA 一致记载）
+
+**前提：先拔掉 USB 线**（插线会被按键模式抢走，见下）。
+
+1. 关机状态下，按住 **电源 + 音量下**，到机器震动；
+2. 松手后立刻同时按住 **音量上 + 音量下** 不放，直到进入 TWRP；
+3. 进 TWRP 后再插线连电脑（adb 状态字面量 `recovery`）。
+
+插线时的按键语义（4PDA）：**音量下 + 插线 = flashmode 绿灯**（索尼 S1 下载模式）；**音量上 + 插线 = fastboot 蓝灯**。之前「怎么按都进绿灯」就是线一直插着、音量下被抢进了 flashmode。
+
+### 5.4 待实测与兜底
+
+- **待实测**：本机拔线后按 5.3 组合键，能否落到 p5 的 TWRP（社区 F31/F32 家族有效；本机 BL 已解锁、fotakernel=TWRP 已就位，理论上同路径）。本轮会话重启类操作受限，未上机验证。
+- **未确认点**：`fastboot flash recovery <img>` 在本机 LK 命令表里实际写到哪个分区（`getvar partition-size:recovery` 为空、by-name 无 recovery 条目，但写回 OKAY，疑似别名到 fotakernel）。
+- **兜底方案③（未构建，组合键失效才启用）**：把 TWRP 的 `/sbin` 工具树 + `recovery` 二进制并入 Magisk ramdisk，init 加早期分支——开机按住指定音量键则拉起 TWRP，否则走正常系统；单镜像双入口，不依赖 LK 触发。代价是 ramdisk 改造有 bootloop 风险（有 31 分区备份 + fastboot 回退件兜底）。
+- 保底现状：boot 分区刷切（约 30 秒，电脑操作）进 TWRP / 切回系统，已验证可用。
+
+## 六、当前状态与下一步
 
 - **在用**：Magisk 修补版 boot（sha256 `0c387e…`），系统 36.1.A.1.86 + root 在线；原厂与注入版均留档可回退。
-- **TWRP**：boot 分区可随时切换直进（实测），fotakernel 常驻一份；物理组合键入口未测。
-- **兜底备份**：`backups/twrp-partdump-20270102/`——31 个关键分区 624MB 只读 dump + SHA256SUMS（ta/ltalabel、nvram/nvdata/protect1/2/proinfo、md1*、lk/lk2、seccfg、para、boot、fotakernel、tee1/2、keystore、oem 全量等）。
-- **可回退**：`fastboot flash boot fw86/extracted/kernel.img`（原厂）；fotakernel 回退件同目录。
-- 待办：adbd 降权谜题终判（`setprop service.adb.root 1` 未测完）；物理组合键入口验证；下一步折腾候选——Magisk 模块生态、LOS14.1（7.1.2）升级、postmarketOS sony-ukulele 移植（pmOS wiki 已有条目，需自编）、社区 .182 内核对比（WiFi NVRAM 风险，nvram 已备份）；插卡/蓝牙/相机日常项随缘测。
+- **TWRP**：boot 分区可随时刷切直进（实测），fotakernel 常驻一份；物理组合键入口见 5.3，待上机实测。
+- **兜底备份**：`backups/twrp-partdump-20270102/`——31 个关键分区 624MB 只读 dump + SHA256SUMS（ta/ltalabel、nvram/nvdata/protect1/2/proinfo、md1*、lk/lk2、seccfg、para、boot、fotakernel、tee1/2、keystore、oem 全量等）。注意其中 `boot.img` 是 TWRP 时期快照（见 5.1 勘误）。
+- **可回退**：`fastboot flash boot magisk_patched.img`（当前 Magisk 版）；原厂回退件 `fw86/extracted/kernel.img`；fotakernel 回退件同目录。
+- 待办：adbd 降权谜题终判（`setprop service.adb.root 1` 未测完）；拔线组合键进 TWRP 实测；下一步折腾候选——Magisk 模块生态、LOS14.1（7.1.2）升级、postmarketOS sony-ukulele 移植（pmOS wiki 已有条目：已能开机、USB SSH 可用、触屏 ELAN ektf3249、需 msm-fb-refresher，无预构建包需自编）、社区 .182 内核对比（WiFi NVRAM 风险，nvram 已备份）；插卡/蓝牙/相机日常项随缘测。
