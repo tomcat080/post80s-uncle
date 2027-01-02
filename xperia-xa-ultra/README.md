@@ -93,10 +93,26 @@
 
 脚本动作：`adb reboot bootloader` → 等 fastboot 上线 → `fastboot flash boot` 对应镜像 → `fastboot reboot`。进 TWRP 用 `downloads/recovery-XAU-3.1.1-0.img`；回系统用 `magisk_patched.img`。fotakernel 分区常驻 TWRP 不动。
 
-### 5.5 保留的未来备选
+**免电脑回系统（TWRP 内 adb shell，已预置镜像）**：Magisk 修补版已提前放到 `/cache/magisk_patched.img`（13,477,888 B，SHA256 `0c387e1e…`）。TWRP 里 adb root 直接 dd 回 boot 再重启即可，不用连 Mac：
 
-- **方案③（未构建）**：TWRP `/sbin` + recovery 并入 Magisk ramdisk，init 早期分支按系统侧写入的标记拉起 TWRP，可做到无电脑软件入口；受限于单镜像只能带一个内核（TWRP 内核 3.18.48 与原厂 3.18.35 不同），有 ramdisk 改造/bootloop 风险。flash-switch 够用前不动它。
+```sh
+adb shell
+dd if=/cache/magisk_patched.img of=/dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/boot
+reboot
+```
+
+注意 `/cache` 会在恢复出厂/清缓存时被清，镜像丢失后用脚本 `system` 分支经电脑补回。
+
+### 5.5 两个方向的可行性边界（用户诉求拆解）
+
+- **TWRP → 进系统**：可行。电脑走脚本 `system`；免电脑走上面 TWRP 内 dd 回 boot。
+- **系统 ADB → 直进 TWRP**：**不改 boot ramdisk 做不到**。已实测全死的通道：`adb reboot recovery`、`fastboot reboot recovery`、`fastboot boot`、BCB/misc（无此分区）；LK 是 S1 boot，系统侧写的标记/属性它不读，社区同机型也没有 ADB 直进 TWRP 的先例。
+- **完整共存（双向扳机互通）只能走方案③**：boot 镜像内同时带系统 init 与 TWRP 环境，系统 root 写标记文件（`/cache` 或 persist），ramdisk 早期 init 自检标记→拉起 TWRP；TWRP 清标记→重启回系统，两个方向都不依赖 LK、不依赖电脑。风险：单内核（TWRP 用户land 在原厂 3.18.35 内核上的显示/触摸/解密兼容性未验证）、ramdisk 改造有 bootloop 风险；31 分区备份 + fastboot 回退件兜底。
+
+### 5.6 保留的未来备选
+
 - **未确认点**：`fastboot flash recovery <img>` 在本机 LK 命令表里实际写到哪个分区（`getvar partition-size:recovery` 为空、by-name 无 recovery 条目，写回 OKAY，疑似别名到 fotakernel）。
+- LK 字符串层能看到 FOTA / RECOVERY / FASTBOOT 等 bootmode 枚举与 warmboot reason 翻译模块，但未做代码级交叉引用；其他重启原因串（如 fwupgrade 类）是否能映射到 fotakernel，未上机实测。
 
 ## 六、当前状态与下一步
 
